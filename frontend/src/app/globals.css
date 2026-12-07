@@ -603,29 +603,6 @@ body {
   to { opacity: 1; }
 }
 
-.question-reminder {
-  max-width: 34rem;
-  margin: 0 auto 1.25rem;
-  border: 1px solid var(--line);
-  border-radius: 0.45rem;
-  padding: 0.65rem 0.95rem;
-  background: #d8b8790b;
-  text-align: center;
-}
-
-.question-reminder .eyebrow {
-  font-size: 0.65rem;
-}
-
-.question-reminder p {
-  margin-top: 0.2rem;
-  color: var(--text);
-  font-size: 0.85rem;
-  line-height: 1.6;
-  overflow-wrap: anywhere;
-  white-space: pre-wrap;
-}
-
 .tarot-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -846,7 +823,7 @@ body {
   color: var(--gold);
 }
 
-:is(.wordmark, .brand-mark, .deck-frame, .reading-surface, .question-reminder, .topic-option,
+:is(.wordmark, .brand-mark, .deck-frame, .reading-surface, .topic-option,
   .question-form textarea, .exit-button, .slot-label) {
   transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease,
     box-shadow 220ms ease, transform 220ms var(--lift-ease);
@@ -910,7 +887,7 @@ body {
       drop-shadow(0 0 0.25rem #d8b87985);
   }
 
-  :is(.reading-surface, .question-reminder):hover {
+  .reading-surface:hover {
     border-color: #d8b87966;
     box-shadow: 0 0.95rem 2.5rem #10091680, 0 0 1.25rem #d8b8790d;
   }
@@ -1044,7 +1021,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   :is(.wordmark, .brand-mark, .button, .button-star, .button-arrow, .deck-frame, .deck-art,
-    .deck-card-hit, .deck-card-art, .reading-surface, .question-reminder, .topic-option,
+    .deck-card-hit, .deck-card-art, .reading-surface, .topic-option,
     .question-form textarea, .exit-button, .slot-label, .card-float, .card-inner, .card-side) {
     transition: none;
   }

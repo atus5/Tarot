@@ -29,7 +29,7 @@ backend/
 README.md                           Cách chạy, kiểm tra và phạm vi bản mẫu
 ```
 
-Frontend dùng Next.js App Router, TypeScript và Tailwind CSS. Chỉ đưa phần có tương tác sang client component. Backend dùng Java 21, Spring Boot, Maven Wrapper. Spring Boot là nơi duy nhất quyết định lá nào được rút, thứ tự, vị trí và chiều lá. Next.js gọi API qua đường dẫn cùng origin; cấu hình rewrite tới backend qua biến môi trường phía server, mặc định http://localhost:8080. Không nhân đôi logic rút bài ở frontend. Chọn các phiên bản ổn định tương thích với toolchain và ghi phiên bản thực dùng vào README.
+Frontend dùng Next.js App Router, TypeScript và Tailwind CSS. Chỉ đưa phần có tương tác sang client component. Backend dùng Java 21, Spring Boot, Maven Wrapper. Spring Boot là nơi duy nhất quyết định lá nào được rút, thứ tự, vị trí và chiều lá. Trình duyệt gọi API cùng origin. Route handler phía máy chủ của Next.js chuyển tiếp mã chủ đề tới backend qua biến môi trường riêng, mặc định http://localhost:8080. Không nhân đôi logic rút bài ở frontend. Chọn các phiên bản ổn định tương thích với toolchain và ghi phiên bản thực dùng vào README.
 
 ## Nhận diện và giọng văn
 
@@ -41,7 +41,7 @@ Frontend dùng Next.js App Router, TypeScript và Tailwind CSS. Chỉ đưa ph�
 
 ## Dữ liệu khách
 
-Ô nhập chỉ giữ bản nháp trong bộ nhớ của trang. Giai đoạn này backend chỉ nhận mã chủ đề; nếu khách viết câu hỏi, hiển thị nó trên thiết bị như lời nhắc để họ đối chiếu khi đọc bài. Giải thích đúng hành vi này cạnh ô nhập, ví dụ “Câu hỏi chỉ hiện trên thiết bị của bạn trong lượt xem này.” Người dùng hiểu nghĩa bài ở bản mẫu được soạn theo lá và vị trí.
+Ô nhập chỉ dùng để khách tự viết câu hỏi trước khi trải. Xóa giá trị khi bắt đầu lượt xem hoặc rời trang. Câu hỏi tự do không có trong trạng thái React, dữ liệu lượt trải hoặc request. Thông báo cạnh ô nhập cần nói rõ máy chủ chỉ nhận mã chủ đề.
 
 Không đưa câu hỏi hoặc lời giải vào URL, cookie, web storage, analytics, công cụ quay lại phiên hay log. Nút kết thúc xóa trạng thái phiên ở client. Chỉ dùng câu chuyện giả trong fixture và kiểm thử. Khi tích hợp dịch vụ ngoài ở giai đoạn sau, rà soát lại thông báo quyền riêng tư trước khi đổi đường đi của dữ liệu.
 

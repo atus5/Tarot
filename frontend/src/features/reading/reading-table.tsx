@@ -61,7 +61,7 @@ function CardTile({
   );
 }
 
-export function ReadingTable({ reading, question }: { reading: Reading; question: string }) {
+export function ReadingTable({ reading }: { reading: Reading }) {
   const [{ revealed, selected }, setOpen] = useState<OpenCards>({ revealed: [], selected: null });
   const allOpen = revealed.length === reading.cards.length;
   const active = selected === null ? null : reading.cards[selected];
@@ -83,13 +83,6 @@ export function ReadingTable({ reading, question }: { reading: Reading; question
 
   return (
     <>
-      {question && (
-        <div className="question-reminder">
-          <span className="eyebrow">Câu hỏi của bạn</span>
-          <p>{question}</p>
-        </div>
-      )}
-
       <ol className="tarot-grid">
         {reading.cards.map((card, index) => (
           <CardTile

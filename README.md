@@ -5,12 +5,12 @@ Lá & Trăng là website Tarot tiếng Việt dành cho một lượt chiêm ngh
 ## Trải nghiệm
 
 - **Rút 3 lá** bắt đầu lượt Tổng quan theo ba vị trí Quá khứ, Hiện tại và Tương lai.
-- **Mình có một câu hỏi** cho phép chọn chủ đề Tổng quan, Tình cảm hoặc Công việc. Câu hỏi tùy chọn chỉ hiện trên thiết bị trong lượt xem đó.
+- **Mình có một câu hỏi** cho phép chọn chủ đề Tổng quan, Tình cảm hoặc Công việc. Câu hỏi tùy chọn nằm trong ô nhập và được xóa khi bắt đầu trải.
 - Lật bài theo thứ tự hoặc chọn bất kỳ lá nào. Mỗi lá có hình minh họa và lời giải theo chiều xuôi, chiều ngược và vị trí. Tổng kết tự hiện sau lá thứ ba.
 
 ## Chạy local trên Windows
 
-Dùng JDK 21 và Node.js 24 hoặc 26 với npm. Đặt `JAVA_HOME` trỏ đến JDK 21. Ứng dụng dùng Spring Boot 3.5.16, Maven 3.9.16 qua Maven Wrapper, Next.js 16.5.1, React 19.3.1, TypeScript 5.9.3 và Tailwind CSS 4.3.5.
+Dùng JDK 21 và Node.js 24 hoặc 26 với npm. Đặt `JAVA_HOME` trỏ đến JDK 21. Ứng dụng dùng Spring Boot 4.2.0, Maven 3.9.16 qua Maven Wrapper, Next.js 16.5.1, React 19.3.1, TypeScript 5.9.3 và Tailwind CSS 4.3.5.
 
 Mở hai terminal PowerShell từ thư mục gốc. Lần đầu, Maven Wrapper và npm tải các gói phụ thuộc. Sau khi cài gói, lượt trải chạy hoàn toàn trên máy. [Tài liệu Maven Wrapper](https://maven.apache.org/tools/wrapper/) · [Tài liệu cài đặt Next.js](https://nextjs.org/docs/app/getting-started/installation)
 
@@ -31,7 +31,7 @@ npm.cmd run dev
 
 Mở [trang chủ Lá & Trăng](http://localhost:3000) hoặc [mở thẳng biểu mẫu trải bài](http://localhost:3000/trai-bai). Dừng từng tiến trình bằng `Ctrl+C` trong terminal tương ứng. Để mở bản production local, dùng `npm.cmd run build` rồi `npm.cmd run start` trong `frontend`.
 
-Next.js chuyển tiếp `/api/readings` đến `http://localhost:8080` theo mặc định. Khi chạy backend tại một origin khác, đặt `TAROT_API_ORIGIN` trong `frontend/.env.local` trước khi khởi động dev hoặc build. `frontend/.env.example` là mẫu cấu hình. Bản mặc định dùng hai cổng local và các gói nhúng sẵn font tiếng Việt.
+Route handler phía server của Next.js chuyển tiếp `/api/readings` đến `http://localhost:8080` theo mặc định. Khi chạy backend tại một origin khác, đặt `TAROT_API_ORIGIN` trong môi trường hoặc trong `frontend/.env.local` trước khi khởi động. `frontend/.env.example` liệt kê biến cần cấu hình. Bản mặc định dùng hai cổng local và các gói nhúng sẵn font tiếng Việt.
 
 ## API và dữ liệu mẫu
 
@@ -42,7 +42,14 @@ $body = @{ topic = 'GENERAL' } | ConvertTo-Json -Compress
 Invoke-RestMethod -Uri 'http://localhost:3000/api/readings' -Method Post -ContentType 'application/json' -Body $body
 ```
 
-Bộ mẫu có **6 lá** gồm Mặt Trăng, Ngôi Sao, Mặt Trời, Ẩn Sĩ, Sức Mạnh và Tiết Chế. Mỗi lá có lời giải xuôi, ngược và lời gợi mở riêng ở từng vị trí của mỗi chủ đề. Tổng kết dùng cả ba lá vừa rút. Câu hỏi chỉ nằm trong bộ nhớ trang để khách đối chiếu khi đọc. Tải lại hay kết thúc sẽ xóa phiên đang xem.
+Bộ mẫu có **6 lá** gồm Mặt Trăng, Ngôi Sao, Mặt Trời, Ẩn Sĩ, Sức Mạnh và Tiết Chế. Mỗi lá có lời giải xuôi, ngược và lời gợi mở riêng ở từng vị trí của mỗi chủ đề. Tổng kết dùng cả ba lá vừa rút. Tải lại hay kết thúc sẽ xóa phiên đang xem.
+
+## Bảo mật và dữ liệu
+
+- Câu hỏi tự do chỉ có ở ô nhập và được xóa trước khi gửi request. DevTools của trình duyệt có thể đọc nội dung đang hiển thị và phản hồi trang cần dùng để lật bài.
+- Giữ khóa dịch vụ trong môi trường phía server hoặc kho bí mật. Git bỏ qua các tệp `.env*` thật và một số định dạng khóa riêng. Thư mục `public` dành cho tài sản hiển thị. Next.js từ chối cấu hình có tệp bí mật trong đó hoặc biến `NEXT_PUBLIC_` có tên khóa, token hay mật khẩu. [Biến môi trường của Next.js](https://nextjs.org/docs/app/guides/environment-variables)
+- Bản production dùng CSP có nonce cho JavaScript và tắt source map trình duyệt. Thông báo lỗi từ API dùng mã cố định. API chỉ chuyển tiếp mã chủ đề và chọn các trường cần dùng khi trả kết quả. [CSP của Next.js](https://nextjs.org/docs/app/guides/content-security-policy)
+- API giới hạn JSON đầu vào ở 1 KiB và 60 lượt gọi hợp lệ/phút trên mỗi tiến trình Next.js. Cổng public cần HTTPS và hạn mức tại reverse proxy hoặc nền tảng triển khai, đặc biệt khi chạy nhiều tiến trình. [OWASP API4](https://api-security.owasp.org/editions/2023/en/0xa4-unrestricted-resource-consumption/)
 
 ## Cây thư mục
 

@@ -15,7 +15,7 @@ type Session =
 
 export function ReadingSession({ automatic }: { automatic: boolean }) {
   const router = useRouter();
-  const [question, setQuestion] = useState("");
+  const questionDraft = useRef<HTMLTextAreaElement>(null);
   const [topic, setTopic] = useState<ReadingTopic>("GENERAL");
   const [session, setSession] = useState<Session>({ step: automatic ? "drawing" : "question" });
   const pending = useRef<AbortController | null>(null);
@@ -37,6 +37,11 @@ export function ReadingSession({ automatic }: { automatic: boolean }) {
   }, []);
 
   useEffect(() => {
+    const draft = questionDraft.current;
+    function clearDraft() {
+      if (draft) draft.value = "";
+    }
+    window.addEventListener("pagehide", clearDraft);
     let mounted = true;
     if (automatic) {
       // React's development effect rehearsal cleans up before this task can start.
@@ -45,6 +50,8 @@ export function ReadingSession({ automatic }: { automatic: boolean }) {
       });
     }
     return () => {
+      window.removeEventListener("pagehide", clearDraft);
+      clearDraft();
       mounted = false;
       pending.current?.abort();
       pending.current = null;
@@ -53,13 +60,13 @@ export function ReadingSession({ automatic }: { automatic: boolean }) {
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (questionDraft.current) questionDraft.current.value = "";
     void start(topic);
   }
 
   function endSession() {
     pending.current?.abort();
     pending.current = null;
-    setQuestion("");
     setTopic("GENERAL");
     setSession({ step: "ended" });
     router.replace("/");
@@ -93,18 +100,17 @@ export function ReadingSession({ automatic }: { automatic: boolean }) {
                 </label>
                 <textarea
                   id="reading-question"
+                  ref={questionDraft}
                   rows={3}
-                  value={question}
                   autoComplete="off"
                   autoCorrect="off"
                   spellCheck={false}
-                  onChange={(event) => setQuestion(event.target.value)}
                   aria-describedby="question-privacy"
                   placeholder="Điều gì đang ở trong tâm trí bạn?"
                 />
                 <p className="form-note" id="question-privacy">
-                  Câu hỏi chỉ hiện trên thiết bị của bạn trong lượt xem này. Lời giải dựa trên
-                  ý nghĩa của lá và vị trí trong lượt trải.
+                  Câu hỏi chỉ dùng để bạn suy nghĩ và được xóa khỏi ô nhập khi bắt đầu trải.
+                  Máy chủ chỉ nhận chủ đề bạn chọn.
                 </p>
               </div>
 
@@ -153,7 +159,7 @@ export function ReadingSession({ automatic }: { automatic: boolean }) {
           )}
 
           {session.step === "spread" && (
-            <ReadingTable key={session.reading.readingId} reading={session.reading} question={question.trim()} />
+            <ReadingTable key={session.reading.readingId} reading={session.reading} />
           )}
 
           {!isQuestion && (
