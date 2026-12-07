@@ -1,0 +1,111 @@
+# Tarot · Lá & Trăng
+
+Lá & Trăng là website Tarot tiếng Việt dành cho một lượt chiêm nghiệm bằng ba lá, với giao diện cho điện thoại và máy tính.
+
+## Trải nghiệm
+
+- **Rút 3 lá** bắt đầu lượt Tổng quan theo ba vị trí Quá khứ, Hiện tại và Tương lai.
+- **Mình có một câu hỏi** cho phép chọn chủ đề Tổng quan, Tình cảm hoặc Công việc. Câu hỏi tùy chọn chỉ hiện trên thiết bị trong lượt xem đó.
+- Lật bài theo thứ tự hoặc chọn bất kỳ lá nào. Mỗi lá có hình minh họa và lời giải theo chiều xuôi, chiều ngược và vị trí. Tổng kết tự hiện sau lá thứ ba.
+
+## Chạy local trên Windows
+
+Dùng JDK 21 và Node.js 24 hoặc 26 với npm. Đặt `JAVA_HOME` trỏ đến JDK 21. Ứng dụng dùng Spring Boot 3.5.16, Maven 3.9.16 qua Maven Wrapper, Next.js 16.5.1, React 19.3.1, TypeScript 5.9.3 và Tailwind CSS 4.3.5.
+
+Mở hai terminal PowerShell từ thư mục gốc. Lần đầu, Maven Wrapper và npm tải các gói phụ thuộc. Sau khi cài gói, lượt trải chạy hoàn toàn trên máy. [Tài liệu Maven Wrapper](https://maven.apache.org/tools/wrapper/) · [Tài liệu cài đặt Next.js](https://nextjs.org/docs/app/getting-started/installation)
+
+### Terminal 1 · Spring Boot trên cổng 8080
+
+```powershell
+Set-Location .\backend
+.\mvnw.cmd spring-boot:run
+```
+
+### Terminal 2 · Next.js trên cổng 3000
+
+```powershell
+Set-Location .\frontend
+npm.cmd ci
+npm.cmd run dev
+```
+
+Mở [trang chủ Lá & Trăng](http://localhost:3000) hoặc [mở thẳng biểu mẫu trải bài](http://localhost:3000/trai-bai). Dừng từng tiến trình bằng `Ctrl+C` trong terminal tương ứng. Để mở bản production local, dùng `npm.cmd run build` rồi `npm.cmd run start` trong `frontend`.
+
+Next.js chuyển tiếp `/api/readings` đến `http://localhost:8080` theo mặc định. Khi chạy backend tại một origin khác, đặt `TAROT_API_ORIGIN` trong `frontend/.env.local` trước khi khởi động dev hoặc build. `frontend/.env.example` là mẫu cấu hình. Bản mặc định dùng hai cổng local và các gói nhúng sẵn font tiếng Việt.
+
+## API và dữ liệu mẫu
+
+`POST /api/readings` nhận một trường `topic` với mã `GENERAL`, `LOVE` hoặc `WORK`. API trả về `readingId`, `topic`, đúng ba `cards` theo thứ tự trải và `summary`. Mỗi lá có `id`, `nameVi`, `position`, `orientation`, `imagePath` và `interpretation`. Chủ đề sai nhận HTTP 400 với mã `INVALID_TOPIC`. JSON sai hoặc chứa trường ngoài hợp đồng nhận HTTP 400 với mã `INVALID_REQUEST`. Phản hồi thành công và lỗi dữ liệu đặt `Cache-Control: no-store`.
+
+```powershell
+$body = @{ topic = 'GENERAL' } | ConvertTo-Json -Compress
+Invoke-RestMethod -Uri 'http://localhost:3000/api/readings' -Method Post -ContentType 'application/json' -Body $body
+```
+
+Bộ mẫu có **6 lá** gồm Mặt Trăng, Ngôi Sao, Mặt Trời, Ẩn Sĩ, Sức Mạnh và Tiết Chế. Mỗi lá có lời giải xuôi, ngược và lời gợi mở riêng ở từng vị trí của mỗi chủ đề. Tổng kết dùng cả ba lá vừa rút. Câu hỏi chỉ nằm trong bộ nhớ trang để khách đối chiếu khi đọc. Tải lại hay kết thúc sẽ xóa phiên đang xem.
+
+## Cây thư mục
+
+```text
+frontend/
+  src/app/                Trang chủ, trang trải bài, layout và CSS
+  src/features/reading/   Chọn chủ đề, bàn bài, lời giải và tổng kết
+  src/lib/readings.ts     Hợp đồng và client HTTP
+  public/art/             Hình minh họa trang chủ
+  public/cards/           Mặt lưng chung và sáu mặt bài
+  package-lock.json
+backend/
+  .mvn/wrapper/
+  mvnw.cmd
+  pom.xml
+  src/main/java/vn/latrang/tarot/
+    deck/                 Nạp bộ bài
+    reading/              Controller, DTO và quy tắc rút bài
+  src/main/resources/deck/cards.vi.json
+  src/test/java/vn/latrang/tarot/ReadingApiTest.java
+README.md
+```
+
+## Kiểm tra đã chạy
+
+### Backend
+
+Từ `backend`, chạy `.\mvnw.cmd test`. Tám kiểm thử bao phủ quy tắc rút ba lá khác nhau, thứ tự cho cả ba chủ đề, lời giải đúng lá và chiều, tổng kết, mã lỗi 400 và tiêu đề `no-store`.
+
+### Frontend
+
+Từ `frontend`, chạy `npm.cmd ci`, sau đó chạy `npm.cmd run typecheck`, `npm.cmd run lint` và `npm.cmd run build`.
+
+### Trình duyệt
+
+Mở Network trong Chromium và đi qua cả hai nhánh ở độ rộng desktop hoặc mobile. Bấm đúp nút rút tạo một POST có đúng `topic`. Đối chiếu từng lá hiển thị với response của Spring Boot. Lật đủ ba lá và xem lại lá đầu tạo 0 POST mới. Khi kết thúc rồi rút lại, lượt mới có `readingId` khác, câu hỏi trống và bàn bài bắt đầu ở 0/3.
+
+Dừng Spring Boot để kiểm tra trạng thái lỗi. Sau khi chạy lại backend, bấm **Thử lại** để nhận ba lá với cùng chủ đề.
+
+## Hình minh họa
+
+Tám ảnh được tạo bằng ImageGen tích hợp. Bản WebP lưu ở `frontend/public/art/deck.webp` và `frontend/public/cards/`. Font Playfair Display và Be Vietnam Pro được đóng gói với frontend.
+
+<details>
+<summary>Prompt tạo hình</summary>
+
+**Bộ bài trên trang chủ**
+
+> Use case: product-mockup. Generate a single square decorative hero image for the Vietnamese Tarot website Lá & Trăng. Beautiful dark and tactile still-life of exactly three actual antique tarot cards in a close, centered fan, viewed almost flat from above, all edges within the frame. The large central card is upright and shows carefully engraved gold crescent moon with a few pinpoint stars above a rocky terraced mountain landscape, starlit sky, plum-black ink and muted antique gold intaglio lines. Two slightly angled cards behind have distinct subtle old gold botanical geometry and simple gold borders on dark plum covers. True layered paper and fine shadow, richly textured printmaking, small worn details. Background uniform very dark black plum #191622 with a subtle circular warm glow, a softly visible old circular celestial chart etching around the fan, tiny star marks, and very quiet understated botanical flourishes in outer corners. Minimal, high-end collector's deck with generous breathing room at edges. Rich warm brass highlights, no bright orange, no lavender text. Sharp purposeful details around the cards, softened edges blending into dark purple. The principal arrangement occupies the inner 73% of the square. No text, lettering, numerals or watermark anywhere.
+
+**Mặt lưng**
+
+> Use case: illustration-story. The back of one Tarot card. Center a single large embossed antique gold crescent surrounded by a sparse ring of tiny stars. Two fine botanical sprigs curve upward symmetrically from its base. A fine double-line rectangular frame with a tiny star at each end. Background is softly mottled dark plum-black paper #231b2e; linework in muted antique gold #d8b879. Luminous but understated. Clean, elegant ink engraving with very fine stipple. There is a little empty space above and below the motif. Portrait 2:3. The real printed artwork must be flat, orthographic and continue edge to edge of the entire canvas. No card mockup, no perspective, no background surrounding the card, no empty margins outside the artwork, no text or numerals.
+
+**Sáu mặt bài**
+
+> Use case: illustration-story. Paint one standalone major arcana Tarot face for the Lá & Trăng deck. [Motif] Hand-printed antique botanical and celestial copperplate engraving with fine hatch marks, lightly grained ink and restrained vintage color. Portrait format 2:3. Flat full-bleed image artwork, no decorative border, preserve the subject in the middle 78 percent of the width so it survives a very slight portrait crop. Large legible silhouettes with room to breathe, exquisite engraved detail, grounded vintage collectible feel. A few subtle stars or flecks of paper only as appropriate to the subject. No mockup, no photorealism, no letters, words, numerals, logos, or watermark anywhere.
+
+- Mặt Trăng — An oversized ivory moon reflected in a winding river, between two distant steep mountains and dark reeds. Clouds and stars overhead. Midnight ink blue and muted cool silver with soft antique gold linework. Quiet mystery.
+- Ngôi Sao — A shining eight-pointed gold star above a spring. Below, a small robed, kneeling figure pours water from a low pitcher into the spring, with reeds, faint concentric ripples and an open meadow. Muted sage green and cyan-tinted midnight ink with antique gold linework. A clear, hopeful light.
+- Mặt Trời — A radiant antique golden sun with a single disc and long etched rays over a field of two large sunflowers and distant low hills. Ochre, honey, warm parchment and brown ink with true gold detailing. The open joy of morning.
+- Ẩn Sĩ — A solitary cloaked traveler on a high rocky pass, face mostly in shadow, holding up a small bright lantern on the left against a far mountain range seen in dusk. Dusky gray plum with old gold hatch marks. Intimacy, stillness, a light just ahead.
+- Sức Mạnh — A calm figure in a muted rust red robe gently rests one hand against a regal golden lion, surrounded by dry meadow and low hills. No aggression, both face subtly toward each other. Earthy red and parchment, elegant antique gold contour lines. Compassionate resolve.
+- Tiết Chế — A pair of ornate gold goblets with a clear ribbon of water flowing from one to the other, encircled by ripples and two slender iris stems. A gentle gold halo behind them, open muted deep teal background. Grace and balance.
+
+</details>

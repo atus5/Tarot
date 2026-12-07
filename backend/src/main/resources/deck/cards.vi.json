@@ -1,0 +1,194 @@
+[
+  {
+    "id": "the-moon",
+    "nameVi": "Mặt Trăng",
+    "imagePath": "/cards/the-moon.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Mặt Trăng gợi cảm giác đi qua một nơi quen vào ban đêm. Cảm xúc cho bạn biết điều gì đáng chú ý. Hãy cho mình thêm thời gian để tìm hiểu những gì còn mơ hồ.",
+        "takeaway": "Chừa một khoảng cho điều bạn còn đang tìm hiểu."
+      },
+      "REVERSED": {
+        "interpretation": "Khi Mặt Trăng ở chiều ngược, một nỗi lo có thể dễ gọi tên hơn. Hãy thử viết ra điều bạn đã quan sát được và điều bạn đang tự suy đoán.",
+        "takeaway": "Gọi tên nỗi lo và đối chiếu nó với những gì bạn quan sát được."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Nhìn về chuyện đã qua, có điều gì đến bây giờ bạn mới hiểu mình đã cảm thấy thế nào?",
+        "Trong tình huống hiện tại, chi tiết nào bạn muốn tìm hiểu thêm trước khi kết luận?",
+        "Nếu sắp gặp một điều còn mơ hồ, bạn có thể xác nhận điều gì đầu tiên?"
+      ],
+      "LOVE": [
+        "Bạn mong được nghe điều gì để cảm thấy an tâm hơn trong một mối quan hệ?",
+        "Có khoảng im lặng nào bạn đang tự diễn giải? Bạn muốn hỏi về nó bằng lời nào?",
+        "Thử chọn một câu hỏi nhẹ nhàng để mở đầu cuộc trò chuyện mà bạn đang cân nhắc."
+      ],
+      "WORK": [
+        "Khi thông tin còn ít, lần nào trực giác đã giúp bạn biết nên đặt câu hỏi ở đâu?",
+        "Giả định nào về công việc có thể kiểm chứng bằng một dữ kiện cụ thể?",
+        "Bạn có thể hỏi ai để làm rõ phần việc còn khiến mình phân vân?"
+      ]
+    }
+  },
+  {
+    "id": "the-star",
+    "nameVi": "Ngôi Sao",
+    "imagePath": "/cards/the-star.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Ngôi Sao là lời mời dưỡng lại niềm tin bằng những việc nhỏ có thể lặp lại. Bạn có thể bắt đầu từ một điều đem lại cảm giác nhẹ nhõm và cho nó một chỗ trong ngày.",
+        "takeaway": "Dành chỗ cho một việc nhỏ giúp bạn lấy lại niềm tin."
+      },
+      "REVERSED": {
+        "interpretation": "Ngôi Sao ở chiều ngược gợi đến lúc hy vọng cần được chăm chút. Hãy chọn một điều tử tế với bản thân mà bạn có thể làm ngay, vừa với năng lượng hôm nay.",
+        "takeaway": "Chọn một cách chăm sóc bản thân vừa với sức của mình hôm nay."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Lần trước khi cần lấy lại tinh thần, thói quen hoặc người nào từng giúp bạn?",
+        "Điều gì đang cho bạn một chút hy vọng ngay trong ngày hôm nay?",
+        "Bạn muốn giữ nhịp cho thói quen nào trong vài ngày tới để cảm thấy vững hơn?"
+      ],
+      "LOVE": [
+        "Trong một mối quan hệ, cử chỉ nhỏ nào làm bạn thấy được quan tâm?",
+        "Bạn đang cần được lắng nghe ở chỗ nào, và bạn muốn nói rõ nhu cầu đó ra sao?",
+        "Nếu muốn nuôi dưỡng sự gần gũi, bạn có thể mời người kia cùng làm điều giản dị nào?"
+      ],
+      "WORK": [
+        "Dấu hiệu tiến bộ nào từng giúp bạn tin vào khả năng học thêm của mình?",
+        "Mục tiêu nào vẫn khiến bạn muốn tiếp tục khi nhìn vào khối việc hôm nay?",
+        "Hãy chọn một việc nhỏ có thể làm xong trong tuần để thấy mình đang tiến lên."
+      ]
+    }
+  },
+  {
+    "id": "the-sun",
+    "nameVi": "Mặt Trời",
+    "imagePath": "/cards/the-sun.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Mặt Trời gợi sự rõ ràng và niềm vui được nhìn thấy. Hãy ghi nhận một điều bạn đã làm tốt, theo cách giản dị mà bạn sẵn lòng chia sẻ với người khác.",
+        "takeaway": "Ghi nhận một điều cụ thể mà bạn đã làm tốt."
+      },
+      "REVERSED": {
+        "interpretation": "Mặt Trời ở chiều ngược hướng sự chú ý về niềm vui dễ bị bỏ qua khi ngày quá bận. Bạn có thể đặt lại nhịp và để dành thời gian cho một điều thực sự làm mình vui.",
+        "takeaway": "Để dành thời gian cho một niềm vui mà bạn hay bỏ qua."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Có kỷ niệm vui nào cho bạn thấy rõ hơn mình trân trọng điều gì?",
+        "Bạn muốn dừng lại để ghi nhận kết quả nào vừa đạt được?",
+        "Trong lịch sắp tới, bạn có thể dành một khoảng cụ thể cho điều mình thích ở đâu?"
+      ],
+      "LOVE": [
+        "Bạn thấy mình được là chính mình nhất khi chia sẻ với người khác điều gì?",
+        "Khoảnh khắc vui nào gần đây giữa hai người xứng đáng được nhắc lại?",
+        "Bạn có thể chủ động đề nghị một việc cả hai cùng thích vào dịp nào?"
+      ],
+      "WORK": [
+        "Thành quả nào trong công việc cho bạn thấy mình phát huy tốt ở môi trường nào?",
+        "Điều gì bạn muốn trao đổi thẳng và rõ hơn để mọi người dễ phối hợp?",
+        "Bạn có thể chia sẻ một kết quả còn ít người biết với đồng đội vào lúc nào?"
+      ]
+    }
+  },
+  {
+    "id": "the-hermit",
+    "nameVi": "Ẩn Sĩ",
+    "imagePath": "/cards/the-hermit.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Chiếc đèn của Ẩn Sĩ chỉ soi một đoạn đường ngắn. Một khoảng yên có thể giúp bạn nghe rõ mình coi trọng điều gì và nhận ra bước vừa tầm trước mắt.",
+        "takeaway": "Chọn một khoảng yên để nhận ra bước vừa tầm của mình."
+      },
+      "REVERSED": {
+        "interpretation": "Ẩn Sĩ ở chiều ngược mời bạn để ý đến thời điểm đã nghĩ đủ lâu. Một góc nhìn từ người đáng tin có thể giúp bạn nhìn thấy điều mình đang bỏ sót.",
+        "takeaway": "Chia sẻ một băn khoăn với người có thể lắng nghe."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Quyết định nào trước đây trở nên rõ hơn sau khi bạn cho mình thời gian suy nghĩ?",
+        "Nếu có mười phút yên tĩnh hôm nay, bạn muốn ngồi lại với câu hỏi nào?",
+        "Bạn muốn tự suy xét thêm hay hẹn một cuộc trò chuyện để tìm góc nhìn mới?"
+      ],
+      "LOVE": [
+        "Bạn cần kiểu thời gian riêng nào để thấy thoải mái khi ở cạnh người khác?",
+        "Khi bạn cần ở một mình, người kia có đang hiểu rõ khoảng lặng đó có ý nghĩa gì với bạn?",
+        "Hãy thử hẹn một thời điểm cụ thể để nói chuyện sau khi đã có đủ thời gian suy nghĩ."
+      ],
+      "WORK": [
+        "Bạn thường làm tốt phần nào khi có thể tập trung sâu?",
+        "Bạn đã suy nghĩ đủ lâu về vấn đề nào để bắt đầu hỏi ý kiến người có kinh nghiệm?",
+        "Việc nào xứng đáng có một khoảng tập trung riêng trên lịch tuần này?"
+      ]
+    }
+  },
+  {
+    "id": "strength",
+    "nameVi": "Sức Mạnh",
+    "imagePath": "/cards/strength.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Sức Mạnh gợi cách giữ vững giới hạn bằng sự bình tĩnh. Bạn có thể nói rõ điều mình cần trong khi vẫn chừa chỗ để người đối diện trình bày.",
+        "takeaway": "Nói rõ một giới hạn của mình bằng lời điềm tĩnh."
+      },
+      "REVERSED": {
+        "interpretation": "Sức Mạnh ở chiều ngược mời bạn xem lại phần sức lực còn lại của mình. Một quãng nghỉ, một lời từ chối hoặc một lần nhờ giúp đều là lựa chọn đáng cân nhắc.",
+        "takeaway": "Chọn một việc có thể nhờ giúp hoặc tạm gác lại."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Khi nào bạn từng giữ được bình tĩnh trước một chuyện khiến mình dễ phản ứng vội?",
+        "Giới hạn nào bạn muốn nói ra để việc hôm nay trở nên vừa sức hơn?",
+        "Bạn có thể chuẩn bị câu nói nào để nhắc mình giữ nhịp khi gặp việc khó?"
+      ],
+      "LOVE": [
+        "Trong những lúc bất đồng, bạn mong được người kia đối xử ra sao?",
+        "Có nhu cầu nào bạn thường giấu đi dù có thể nói ra một cách nhẹ nhàng?",
+        "Hãy nghĩ đến một lời đề nghị rõ ràng mà bạn sẵn sàng nói trong cuộc trò chuyện tới."
+      ],
+      "WORK": [
+        "Tình huống nào cho thấy sự kiên trì của bạn đã giúp cả nhóm vượt qua một việc khó?",
+        "Khối việc hiện tại có phần nào đã đến lúc thương lượng lại phạm vi?",
+        "Chọn một việc để phân chia lại hoặc xin thêm thời gian trong lần trao đổi tiếp theo."
+      ]
+    }
+  },
+  {
+    "id": "temperance",
+    "nameVi": "Tiết Chế",
+    "imagePath": "/cards/temperance.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Tiết Chế gợi hình ảnh san nước giữa hai chiếc cốc. Một điều chỉnh nhỏ có thể tạo nhịp dễ duy trì cho cả hai điều bạn đang muốn chăm sóc.",
+        "takeaway": "Thử điều chỉnh một phần nhỏ để giữ nhịp cho điều quan trọng."
+      },
+      "REVERSED": {
+        "interpretation": "Tiết Chế ở chiều ngược mời bạn quan sát chỗ thời gian hoặc sức lực đang dồn quá nhiều. Hãy thử giảm bớt một cam kết và xem khoảng trống ấy thay đổi ngày của bạn ra sao.",
+        "takeaway": "Giảm nhẹ một cam kết để xem bạn cần dùng phần sức ấy ở đâu."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Cách sắp xếp nào từng giúp bạn giữ sức cho hai điều cùng quan trọng?",
+        "Điều gì đang chiếm nhiều thời gian hơn mức bạn muốn trong những ngày này?",
+        "Bạn muốn thử đổi phần nào của lịch trong một tuần rồi xem lại?"
+      ],
+      "LOVE": [
+        "Bạn muốn cân bằng thời gian dành cho nhau và thời gian riêng theo nhịp nào?",
+        "Trong một thỏa thuận chung, phần nào đang cần được hai người điều chỉnh?",
+        "Hãy chọn một thay đổi nhỏ cả hai có thể thử rồi cùng hỏi nhau xem có phù hợp."
+      ],
+      "WORK": [
+        "Bạn từng phối hợp được hai cách làm khác nhau như thế nào khi chúng đều có ích?",
+        "Lịch làm việc hiện tại còn đủ chỗ cho những việc cần suy nghĩ sâu ở đâu?",
+        "Bạn có thể thử đổi thứ tự hai việc nào vào ngày mai để giảm việc phải chuyển qua lại?"
+      ]
+    }
+  }
+]
