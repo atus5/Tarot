@@ -12,5 +12,7 @@ public record TarotCard(
         Map<Orientation, Meaning> meanings,
         Map<ReadingTopic, List<String>> reflections
 ) {
-    public record Meaning(String interpretation, String takeaway) {}
+    public record Meaning(String interpretation, String takeaway, Guidance guidance) {}
+
+    public record Guidance(String focus, String action, String movingOn) {}
 }

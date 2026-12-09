@@ -1,0 +1,140 @@
+import type { Reading } from "@/lib/readings";
+
+const concerns = [
+  {
+    id: "moving-on",
+    pattern: /\b(?:move on|buong (?:bo|duoc) (?:mot |1 )?(?:nguoi(?: (?:ay|do|kia|cu|yeu cu))?|anh ay|co ay|moi tinh|moi quan he)|(?:buoc tiep|vuot qua) sau (?:khi )?(?:chia tay|ly hon)|vuot qua (?:noi buon |cam giac )?(?:sau |vi )?(?:chia tay|that tinh)|(?:bot|ngung|het) (?:nho|nghi (?:ve|den)) (?:nguoi (?:ay|do|kia|cu|yeu cu)|anh ay|co ay|ho))\b/,
+    step: "Nỗi nhớ một người từng quan trọng thường nguôi dần theo thời gian. Bạn có thể bắt đầu bằng cách để ý lúc nỗi nhớ hay quay lại và chọn một việc nhỏ để chăm mình trong lúc đó.",
+  },
+  {
+    id: "reconnect",
+    pattern: /\b(?:(?:co nen|muon|lieu co the) (?:quay lai|tai hop|yeu lai)(?! (?:lam|hoc|cong viec|truong))|(?:quay lai|tai hop|noi lai lien lac|nhan tin) (?:voi |cho )?(?:nguoi (?:yeu )?cu|ban trai cu|ban gai cu|vo cu|chong cu|nyc|ny cu))\b/,
+    step: "Nếu đang cân nhắc quay lại, hãy viết ra điều khiến hai người xa nhau và một dấu hiệu thực tế cho thấy điều đó đã thay đổi. Dấu hiệu ấy có thể giúp bạn chọn có nên kết nối lại.",
+  },
+  {
+    id: "separation",
+    pattern: /\b(?:co nen (?:chia tay|ly hon|li hon|dung lai|ket thuc moi quan he)|muon (?:chia tay|ly hon|li hon)|co nen o lai trong moi quan he)\b/,
+    step: "Khi cân nhắc tiếp tục hay dừng một mối quan hệ, hãy viết một điều bạn cần để thấy được tôn trọng và điều thực tế có thể thay đổi. Bạn có thể dựa vào đó để chọn bước vừa sức.",
+  },
+  {
+    id: "trust",
+    pattern: /\b(?:ngoai tinh|cap bo|cam sung|nguoi thu ba|phan boi|lua doi|noi doi|giau giem|mat (?:long|niem) tin|khong (?:con )?tin (?:tuong|vo|chong|nguoi yeu)|nghi ngo (?:vo|chong|nguoi yeu))\b/,
+    step: "Khi lòng tin đang lung lay, bạn có thể viết riêng điều mình biết rõ, điều còn muốn làm rõ và giới hạn cần giữ. Chọn một câu hỏi cụ thể để trao đổi khi bạn thấy sẵn sàng.",
+  },
+  {
+    id: "career-change",
+    pattern: /\b(?:nghi viec|bo viec|nhay viec|doi (?:cong viec|viec|nghe)|chuyen (?:viec|nghe|nganh|bo phan|cho lam)|nhan (?:viec moi|loi moi lam viec)|cong viec moi)\b/,
+    step: "Với quyết định đổi việc, hãy chọn một tiêu chí quan trọng như thời gian, thu nhập hay cơ hội học hỏi. Tìm một thông tin thực tế để so công việc hiện tại với hướng bạn đang cân nhắc.",
+  },
+  {
+    id: "job-search",
+    pattern: /\b(?:tim viec|xin viec|chua co viec|that nghiep|ung tuyen|phong van|nop (?:don|ho so))\b/,
+    step: "Với việc tìm việc, bạn có thể chọn một yêu cầu trong tin tuyển dụng và chuẩn bị một ví dụ ngắn về kinh nghiệm liên quan. Đó là một bước có thể làm ngay trong lúc chờ phản hồi.",
+  },
+  {
+    id: "workload",
+    pattern: /\b(?:qua tai|qua nhieu viec|lam viec qua suc|ap luc (?:o cho lam|cong viec)|deadline|tang ca|kien suc (?:vi viec|vi cong viec))\b/,
+    step: "Nếu việc đang dồn lại, hãy chọn một đầu việc có thể dời hoặc san sẻ. Nói rõ thời hạn hiện tại và đề nghị một cách chia lại việc mà bạn thực sự làm được.",
+  },
+  {
+    id: "workplace",
+    pattern: /\b(?:dong nghiep|cap tren|quan ly (?:cua toi|cua minh)|sep (?:cua toi|cua minh|ghet|khong|mang)|bi danh gia o cho lam|thang chuc|tang luong)\b/,
+    step: "Với chuyện ở chỗ làm, hãy ghi một tình huống cụ thể và điều bạn muốn thay đổi. Dùng ví dụ đó để hỏi người liên quan về kỳ vọng hoặc bước tiếp theo.",
+  },
+  {
+    id: "study",
+    pattern: /\b(?:thi cu|ky thi|thi rot|thi truot|on thi|hoc hanh|bai tap|chon (?:nganh|truong)|tot nghiep|diem so)\b/,
+    step: "Với chuyện học, hãy chọn phần đang làm bạn vướng nhất và thử một buổi học ngắn. Ghi điều đã hiểu và một câu cụ thể bạn cần hỏi thêm.",
+  },
+  {
+    id: "money",
+    pattern: /\b(?:tai chinh|tien bac|thieu tien|mat tien|chi tieu|tiet kiem|tra no|khoan no|no nan|vay tien)\b/,
+    step: "Với chuyện tiền bạc, hãy ghi khoản đang khiến bạn lo, mốc cần xử lý và số liệu còn thiếu. Bắt đầu từ phần bạn có thể kiểm tra được hôm nay.",
+  },
+  {
+    id: "after-breakup",
+    pattern: /\b(?:chia tay|ly hon|li hon|nguoi yeu cu|ban trai cu|ban gai cu|vo cu|chong cu|nyc|ny cu)\b/,
+    step: "Khi một chuyện tình vẫn còn khiến bạn bận lòng, hãy gọi tên điều bạn còn tiếc và chọn một việc nhỏ giúp mình ổn hơn hôm nay. Cho mình thời gian trước khi quyết định có liên lạc lại.",
+  },
+  {
+    id: "family",
+    pattern: /\b(?:gia dinh|bo me|ba me|cha me|me chong|me vo|cham con|nuoi con|anh chi em|nguoi than)\b/,
+    step: "Với chuyện trong gia đình, hãy chọn một việc cụ thể bạn muốn mọi người hiểu hoặc san sẻ. Bạn có thể bắt đầu bằng một lời đề nghị vừa sức với mình và với người nghe.",
+  },
+  {
+    id: "conflict",
+    pattern: /\b(?:cai nhau|cai va|mau thuan|bat dong|gian nhau|gian toi|gian minh|bi hieu lam|xin loi|lam lanh)\b/,
+    step: "Sau một bất đồng, bạn có thể tách điều đã xảy ra khỏi cách mỗi người hiểu chuyện đó. Chọn một điểm muốn làm rõ rồi nói về cảm nhận của mình bằng một câu cụ thể.",
+  },
+  {
+    id: "connection",
+    pattern: /\b(?:to tinh|crush|hen ho|thich (?:anh ay|co ay|ban ay|nguoi ay|mot nguoi)|co tinh cam|yeu tham|mo long|tim nguoi yeu|co thich (?:toi|minh|em)|lam quen|quen (?:mot|1) nguoi|quen nguoi moi|(?:muon|nen|lam sao de) quen (?:anh|co|ban) ay)\b/,
+    step: "Khi muốn hiểu một kết nối mới, bạn có thể mở lời bằng một lời mời đơn giản. Để ý cách hai người thực sự đáp lại nhau qua thời gian.",
+  },
+  {
+    id: "decision",
+    pattern: /\b(?:co nen|nen chon|phan van|tien thoai luong nan|hai lua chon|chon cach nao|dung hay tiep tuc|nen quyet dinh)\b/,
+    step: "Hãy viết hai lựa chọn bạn đang cân nhắc và một tiêu chí thật sự quan trọng với mình. Chọn điều bạn còn cần tìm hiểu để có thể so hai hướng rõ hơn.",
+  },
+  {
+    id: "conversation",
+    pattern: /\b(?:noi (?:chuyen|voi|the nao|ra sao)|mo loi|bay to|chia se voi|hoi thang|nen nhan (?:tin|gi))\b/,
+    step: "Nếu điều khó là mở lời, hãy chọn một điểm mình muốn người kia hiểu. Bạn có thể viết thử một câu về điều đã xảy ra và điều mình mong được trao đổi.",
+  },
+  {
+    id: "uncertainty",
+    pattern: /\b(?:tai sao|vi sao|khong hieu|chua ro|lam sao de biet|chuyen gi dang xay ra)\b/,
+    step: "Chọn một điều bạn chưa hiểu và viết nó thành câu hỏi cụ thể. Tìm một dấu hiệu hoặc một người có thể giúp bạn kiểm tra cách mình đang hiểu chuyện đó.",
+  },
+  {
+    id: "overwhelm",
+    pattern: /\b(?:dang lo|lo qua|bat an|lo lang|met moi|cang thang|mat phuong huong|buon qua|roi boi|khong biet lam (?:gi|sao))\b/,
+    step: "Nếu có nhiều điều đang khiến bạn bận lòng, bạn có thể chọn điều cấp thiết nhất và viết một việc nhỏ mình làm được trong hôm nay. Để những việc còn lại sang lần nhìn lại tiếp theo.",
+  },
+] as const;
+
+export type QuestionConcern = (typeof concerns)[number]["id"];
+
+export function normalizeQuestion(question: string): string {
+  return question.toLowerCase().normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .replace(/đ/g, "d")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+export function identifyQuestionConcern(question: string): QuestionConcern | undefined {
+  const normalized = normalizeQuestion(question);
+  const mentionsSomeone = /\bquen (?:di |duoc )?(?:(?:mot |1 )?(?:nguoi|moi tinh|moi quan he)|(?:anh|co|ban) ay|vo cu|chong cu|ho|nyc)\b/.test(normalized);
+  const explicitlyForgetting = /(?:^|[^\p{L}])quên(?=[^\p{L}]|$)/iu.test(question.normalize("NFC"));
+  if (mentionsSomeone && (explicitlyForgetting || /\bquen di\b/.test(normalized))) return "moving-on";
+
+  const withoutAccents = !/[đĐ]|\p{M}/u.test(question.normalize("NFD"));
+  if (withoutAccents && /\b(?:lam sao de|lam cach nao de|muon|cach de|khong the) quen (?:duoc )?(?:(?:mot|1) nguoi\b(?! moi\b)|nguoi yeu cu\b|nyc\b)/.test(normalized)) {
+    return "moving-on";
+  }
+
+  return concerns.find(({ pattern }) => pattern.test(normalized))?.id;
+}
+
+export function stepForConcern(concern?: QuestionConcern): string | undefined {
+  return concerns.find(({ id }) => id === concern)?.step;
+}
+
+export function guidanceForQuestion(reading: Reading, concern?: QuestionConcern): string | undefined {
+  const step = stepForConcern(concern);
+  if (!step) return reading.guidance;
+
+  if (concern === "moving-on") {
+    const note = reading.cards?.[1]?.followUp?.movingOn;
+    return note ? step + " " + note : step;
+  }
+
+  const parts = reading.guidanceParts;
+  const reflection = parts
+    ? "Khi cân nhắc bước này, hãy nhìn lại " + parts.firstFocus + " và xem việc " + parts.action
+      + " có ích cho bạn ở chỗ nào. Sau đó, để ý thêm " + parts.lastFocus + " để chọn cách đi tiếp."
+    : reading.guidance;
+
+  return reflection ? step + " " + reflection : step;
+}

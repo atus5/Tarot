@@ -14,6 +14,16 @@ export type DrawnCard = {
   orientation: CardOrientation;
   imagePath: string;
   interpretation: string;
+  followUp?: {
+    focus: string;
+    movingOn: string;
+  };
+};
+
+export type GuidanceParts = {
+  firstFocus: string;
+  action: string;
+  lastFocus: string;
 };
 
 export type Reading = {
@@ -21,6 +31,8 @@ export type Reading = {
   topic: ReadingTopic;
   cards: [DrawnCard, DrawnCard, DrawnCard];
   summary: string;
+  guidance?: string;
+  guidanceParts?: GuidanceParts;
 };
 
 export async function drawReading(topic: ReadingTopic, signal: AbortSignal): Promise<Reading> {

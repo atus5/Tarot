@@ -9,14 +9,21 @@ public record ReadingResponse(
         UUID readingId,
         ReadingTopic topic,
         List<DrawnCard> cards,
-        String summary
+        String summary,
+        String guidance,
+        GuidanceParts guidanceParts
 ) {
+    public record GuidanceParts(String firstFocus, String action, String lastFocus) {}
+
+    public record CardFollowUp(String focus, String movingOn) {}
+
     public record DrawnCard(
             String id,
             String nameVi,
             String position,
             Orientation orientation,
             String imagePath,
-            String interpretation
+            String interpretation,
+            CardFollowUp followUp
     ) {}
 }

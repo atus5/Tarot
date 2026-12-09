@@ -5,8 +5,9 @@ Lá & Trăng là website Tarot tiếng Việt dành cho một lượt chiêm ngh
 ## Trải nghiệm
 
 - **Rút 3 lá** bắt đầu lượt Tổng quan theo ba vị trí Quá khứ, Hiện tại và Tương lai.
-- **Mình có một câu hỏi** cho phép chọn chủ đề Tổng quan, Tình cảm hoặc Công việc. Câu hỏi tùy chọn nằm trong ô nhập và được xóa khi bắt đầu trải.
-- Lật bài theo thứ tự hoặc chọn bất kỳ lá nào. Mỗi lá có hình minh họa và lời giải theo chiều xuôi, chiều ngược và vị trí. Tổng kết tự hiện sau lá thứ ba.
+- **Mình có một câu hỏi** cho phép chọn chủ đề Tổng quan, Tình cảm hoặc Công việc. Trình duyệt nhận diện mối băn khoăn để điều chỉnh gợi ý và xóa câu hỏi gốc khi bắt đầu trải.
+- Lật bài theo thứ tự hoặc chọn bất kỳ lá nào. Mỗi lá có hình minh họa và lời giải theo chiều xuôi, chiều ngược và vị trí. Sau lá thứ ba, phần tổng kết hiện cùng một gợi ý hành động kết nối cả lượt trải.
+- **Hỏi tiếp về lượt trải** xuất hiện sau khi lật đủ ba lá. Bạn có thể hỏi về một lá hoặc bước tiếp theo. Với câu hỏi về chuyện buông bỏ, trang nối lời an ủi với ý nghĩa của từng lá theo chiều đã lật rồi gợi một việc nhỏ có thể làm. Phần này dùng lại lượt trải hiện tại.
 
 ## Chạy local trên Windows
 
@@ -35,7 +36,7 @@ Route handler phía server của Next.js chuyển tiếp `/api/readings` đến 
 
 ## API và bộ bài
 
-`POST /api/readings` nhận một trường `topic` với mã `GENERAL`, `LOVE` hoặc `WORK`. API trả về `readingId`, `topic`, đúng ba `cards` theo thứ tự trải và `summary`. Mỗi lá có `id`, `nameVi`, `position`, `orientation`, `imagePath` và `interpretation`. Chủ đề sai nhận HTTP 400 với mã `INVALID_TOPIC`. JSON sai hoặc chứa trường ngoài hợp đồng nhận HTTP 400 với mã `INVALID_REQUEST`. Phản hồi thành công và lỗi dữ liệu đặt `Cache-Control: no-store`.
+`POST /api/readings` nhận một trường `topic` với mã `GENERAL`, `LOVE` hoặc `WORK`. API trả về `readingId`, `topic`, đúng ba `cards` theo thứ tự trải, `summary` cho từng vị trí, `guidance` cho lời gợi ý chung và `guidanceParts` để trình duyệt điều chỉnh gợi ý theo mối băn khoăn của người xem. Mỗi lá có `id`, `nameVi`, `position`, `orientation`, `imagePath`, `interpretation` và `followUp` với hai trường `focus` và `movingOn` theo chiều đã rút. Chủ đề sai nhận HTTP 400 với mã `INVALID_TOPIC`. JSON sai hoặc chứa trường ngoài hợp đồng nhận HTTP 400 với mã `INVALID_REQUEST`. Phản hồi thành công và lỗi dữ liệu đặt `Cache-Control: no-store`.
 
 ```powershell
 $body = @{ topic = 'GENERAL' } | ConvertTo-Json -Compress
@@ -46,7 +47,7 @@ Bộ bài có **78 lá** gồm 22 lá Ẩn chính và 56 lá Ẩn phụ. Bốn b
 
 ## Bảo mật và dữ liệu
 
-- Câu hỏi tự do chỉ có ở ô nhập và được xóa trước khi gửi request. DevTools của trình duyệt có thể đọc nội dung đang hiển thị và phản hồi trang cần dùng để lật bài.
+- Trình duyệt chọn lời gợi ý biên soạn sẵn theo ý hỏi và ba lá của lượt trải. Câu hỏi ban đầu được xóa khỏi ô nhập khi bắt đầu trải. Câu hỏi tiếp theo được xóa sau khi bấm xem gợi ý. Máy chủ chỉ nhận mã chủ đề lúc rút bài. Câu hỏi ngoài các tình huống nhận diện được dùng lời gợi ý chung của lượt trải.
 - Giữ khóa dịch vụ trong môi trường phía server hoặc kho bí mật. Git bỏ qua các tệp `.env*` thật và một số định dạng khóa riêng. Thư mục `public` dành cho tài sản hiển thị. Next.js từ chối cấu hình có tệp bí mật trong đó hoặc biến `NEXT_PUBLIC_` có tên khóa, token hay mật khẩu. [Biến môi trường của Next.js](https://nextjs.org/docs/app/guides/environment-variables)
 - Bản production dùng CSP có nonce cho JavaScript và tắt source map trình duyệt. Thông báo lỗi từ API dùng mã cố định. API chỉ chuyển tiếp mã chủ đề và chọn các trường cần dùng khi trả kết quả. [CSP của Next.js](https://nextjs.org/docs/app/guides/content-security-policy)
 - API giới hạn JSON đầu vào ở 1 KiB và 60 lượt gọi hợp lệ/phút trên mỗi tiến trình Next.js. Cổng public cần HTTPS và hạn mức tại reverse proxy hoặc nền tảng triển khai, đặc biệt khi chạy nhiều tiến trình. [OWASP API4](https://api-security.owasp.org/editions/2023/en/0xa4-unrestricted-resource-consumption/)
@@ -77,7 +78,7 @@ README.md
 
 ### Backend
 
-Từ `backend`, chạy `.\mvnw.cmd test`. Kiểm thử xác nhận đủ 78 mã lá và dữ liệu của cả hai chiều, quy tắc rút ba lá khác nhau, thứ tự cho cả ba chủ đề, tổng kết, mã lỗi 400 và tiêu đề `no-store`.
+Từ `backend`, chạy `.\mvnw.cmd test`. Kiểm thử xác nhận đủ 78 mã lá với lời giải và gợi ý hỏi tiếp cho cả hai chiều, quy tắc rút ba lá khác nhau, thứ tự cho cả ba chủ đề, tổng kết, mã lỗi 400 và tiêu đề `no-store`.
 
 ### Frontend
 
@@ -86,6 +87,8 @@ Từ `frontend`, chạy `npm.cmd ci`, sau đó chạy `npm.cmd run typecheck`, `
 ### Trình duyệt
 
 Mở Network trong Chromium và đi qua cả hai nhánh ở độ rộng desktop hoặc mobile. Bấm đúp nút rút tạo một POST có đúng `topic`. Đối chiếu từng lá hiển thị với response của Spring Boot. Lật đủ ba lá và xem lại lá đầu tạo 0 POST mới. Khi kết thúc rồi rút lại, lượt mới có `readingId` khác, câu hỏi trống và bàn bài bắt đầu ở 0/3.
+
+Sau khi lật đủ ba lá, hỏi “Làm sao để quên một người?” rồi hỏi “Giờ mình nên làm gì trước?”. Kiểm tra gợi ý bám vào chuyện buông bỏ và đúng chiều của ba lá đã lật. Hai câu hỏi được xử lý trong trình duyệt, số request rút bài giữ nguyên.
 
 Dừng Spring Boot để kiểm tra trạng thái lỗi. Sau khi chạy lại backend, bấm **Thử lại** để nhận ba lá với cùng chủ đề.
 

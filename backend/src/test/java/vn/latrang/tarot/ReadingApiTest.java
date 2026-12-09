@@ -53,9 +53,16 @@ class ReadingApiTest {
             assertThat(card.meanings().values()).allSatisfy(meaning -> {
                 assertThat(meaning.interpretation()).isNotBlank();
                 assertThat(meaning.takeaway()).isNotBlank();
+                assertThat(meaning.guidance().focus()).isNotBlank();
+                assertThat(meaning.guidance().action()).isNotBlank();
+                assertThat(meaning.guidance().movingOn()).isNotBlank();
             });
             assertThat(card.meanings().get(Orientation.UPRIGHT).interpretation())
                     .isNotEqualTo(card.meanings().get(Orientation.REVERSED).interpretation());
+            assertThat(card.meanings().get(Orientation.UPRIGHT).guidance())
+                    .isNotEqualTo(card.meanings().get(Orientation.REVERSED).guidance());
+            assertThat(card.meanings().get(Orientation.UPRIGHT).guidance().movingOn())
+                    .isNotEqualTo(card.meanings().get(Orientation.REVERSED).guidance().movingOn());
             assertThat(card.reflections()).containsOnlyKeys(ReadingTopic.values());
             for (var topic : ReadingTopic.values()) {
                 assertThat(card.reflections().get(topic)).hasSize(topic.positions().size())
@@ -81,6 +88,7 @@ class ReadingApiTest {
         var cards = json.get("cards");
         var ids = new ArrayList<String>();
         var summaryParts = new ArrayList<String>();
+        var guidanceParts = new ArrayList<String>();
         assertThat(cards).hasSize(3);
         for (int index = 0; index < cards.size(); index++) {
             var drawn = cards.get(index);
@@ -94,10 +102,23 @@ class ReadingApiTest {
             assertThat(drawn.get("imagePath").asText()).isEqualTo(source.imagePath());
             assertThat(drawn.get("interpretation").asText())
                     .isEqualTo(meaning.interpretation() + "\n\n" + source.reflections().get(topic).get(index));
+            var followUp = drawn.get("followUp");
+            assertThat(followUp.size()).isEqualTo(2);
+            assertThat(followUp.get("focus").asText()).isEqualTo(meaning.guidance().focus());
+            assertThat(followUp.get("movingOn").asText()).isEqualTo(meaning.guidance().movingOn());
             summaryParts.add(position + " · " + source.nameVi() + "\n" + meaning.takeaway());
+            guidanceParts.add(index == 1 ? meaning.guidance().action() : meaning.guidance().focus());
         }
         assertThat(ids).doesNotHaveDuplicates();
         assertThat(json.get("summary").asText()).isEqualTo(String.join("\n\n", summaryParts));
+        assertThat(json.get("guidance").asText()).contains(guidanceParts.toArray(String[]::new))
+                .doesNotContain("\n");
+        var publicParts = json.get("guidanceParts");
+        assertThat(publicParts.isObject()).isTrue();
+        assertThat(publicParts.size()).isEqualTo(3);
+        assertThat(publicParts.get("firstFocus").asText()).isEqualTo(guidanceParts.get(0));
+        assertThat(publicParts.get("action").asText()).isEqualTo(guidanceParts.get(1));
+        assertThat(publicParts.get("lastFocus").asText()).isEqualTo(guidanceParts.get(2));
     }
 
     @ParameterizedTest
@@ -109,10 +130,12 @@ class ReadingApiTest {
                 .andExpect(jsonPath("$.code").value("INVALID_TOPIC"));
     }
 
-    @Test
-    void rejectsUnexpectedRequestFields() throws Exception {
+    @ParameterizedTest
+    @ValueSource(strings = {"extra", "question", "guidanceParts"})
+    void rejectsUnexpectedRequestFields(String field) throws Exception {
+        var request = mapper.createObjectNode().put("topic", "GENERAL").put(field, "sample");
         api.perform(post("/api/readings").contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"topic\":\"GENERAL\",\"extra\":\"sample\"}"))
+                        .content(request.toString()))
                 .andExpect(status().isBadRequest())
                 .andExpect(header().string(HttpHeaders.CACHE_CONTROL, "no-store"))
                 .andExpect(jsonPath("$.code").value("INVALID_REQUEST"));

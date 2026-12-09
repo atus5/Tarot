@@ -1,5 +1,5 @@
 import { topicLabels } from "@/lib/readings";
-import type { Reading, ReadingTopic } from "@/lib/readings";
+import type { DrawnCard, GuidanceParts, Reading, ReadingTopic } from "@/lib/readings";
 
 const maxBodyBytes = 1024;
 const timeoutMs = 5_000;
@@ -76,25 +76,53 @@ function backendReadingUrl() {
   return new URL("/api/readings", origin);
 }
 
+function publicGuidanceParts(parts: GuidanceParts | undefined): GuidanceParts | undefined {
+  if (parts === undefined) return undefined;
+  if (!parts || typeof parts !== "object" || Array.isArray(parts)) {
+    throw new Error("Invalid reading guidance parts");
+  }
+
+  const { firstFocus, action, lastFocus } = parts;
+  if ([firstFocus, action, lastFocus].some((part) => typeof part !== "string" || !part.trim())) {
+    throw new Error("Invalid reading guidance parts");
+  }
+  return { firstFocus, action, lastFocus };
+}
+
+function publicCardFollowUp(followUp: DrawnCard["followUp"]): DrawnCard["followUp"] {
+  if (followUp === undefined) return undefined;
+  if (!followUp || typeof followUp !== "object" || Array.isArray(followUp)) {
+    throw new Error("Invalid card follow-up");
+  }
+  const { focus, movingOn } = followUp;
+  if ([focus, movingOn].some((phrase) => typeof phrase !== "string" || !phrase.trim())) {
+    throw new Error("Invalid card follow-up");
+  }
+  return { focus, movingOn };
+}
+
 function publicReading(payload: Reading, topic: ReadingTopic): Reading {
-  const { readingId, cards, summary } = payload;
+  const { readingId, cards, summary, guidance, guidanceParts } = payload;
   if (typeof readingId !== "string" || payload.topic !== topic ||
       !Array.isArray(cards) || cards.length !== 3 || typeof summary !== "string") {
     throw new Error("Invalid reading response");
   }
+  if (guidance !== undefined && (typeof guidance !== "string" || !guidance.trim())) {
+    throw new Error("Invalid reading guidance");
+  }
 
   // Expose the fields this screen uses even if the upstream DTO gains more data.
-  const publicCards = cards.map(({ id, nameVi, position, orientation, imagePath, interpretation }) => {
+  const publicCards = cards.map(({ id, nameVi, position, orientation, imagePath, interpretation, followUp }) => {
     if ([id, nameVi, position, imagePath, interpretation].some((value) => typeof value !== "string") ||
         (orientation !== "UPRIGHT" && orientation !== "REVERSED") ||
         !/^\/cards\/[\w-]+\.(?:webp|avif|png|jpe?g)$/i.test(imagePath)) {
       throw new Error("Invalid reading card");
     }
-    return { id, nameVi, position, orientation, imagePath, interpretation };
+    return { id, nameVi, position, orientation, imagePath, interpretation, followUp: publicCardFollowUp(followUp) };
   }) as Reading["cards"];
 
   if (new Set(publicCards.map((card) => card.id)).size !== 3) throw new Error("Duplicate reading cards");
-  return { readingId, topic, cards: publicCards, summary };
+  return { readingId, topic, cards: publicCards, summary, guidance, guidanceParts: publicGuidanceParts(guidanceParts) };
 }
 
 export async function POST(request: Request) {

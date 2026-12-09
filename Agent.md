@@ -41,7 +41,7 @@ Frontend dùng Next.js App Router, TypeScript và Tailwind CSS. Chỉ đưa ph�
 
 ## Dữ liệu khách
 
-Ô nhập chỉ dùng để khách tự viết câu hỏi trước khi trải. Xóa giá trị khi bắt đầu lượt xem hoặc rời trang. Câu hỏi tự do không có trong trạng thái React, dữ liệu lượt trải hoặc request. Thông báo cạnh ô nhập cần nói rõ máy chủ chỉ nhận mã chủ đề.
+Trình duyệt nhận diện mối băn khoăn trong câu hỏi để điều chỉnh gợi ý sau trải bài. Xóa nội dung gốc khỏi ô nhập khi bắt đầu lượt xem hoặc rời trang. Trong lượt xem chỉ cần giữ mã mối băn khoăn hoặc gợi ý đã soạn. Câu hỏi tự do không có trong trạng thái React, dữ liệu lượt trải hoặc request. Thông báo cạnh ô nhập cần nói rõ máy chủ chỉ nhận mã chủ đề.
 
 Không đưa câu hỏi hoặc lời giải vào URL, cookie, web storage, analytics, công cụ quay lại phiên hay log. Nút kết thúc xóa trạng thái phiên ở client. Chỉ dùng câu chuyện giả trong fixture và kiểm thử. Khi tích hợp dịch vụ ngoài ở giai đoạn sau, rà soát lại thông báo quyền riêng tư trước khi đổi đường đi của dữ liệu.
 

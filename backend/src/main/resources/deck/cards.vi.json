@@ -6,11 +6,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Mặt Trăng gợi cảm giác đi qua một nơi quen vào ban đêm. Cảm xúc cho bạn biết điều gì đáng chú ý. Hãy cho mình thêm thời gian để tìm hiểu những gì còn mơ hồ.",
-        "takeaway": "Chừa một khoảng cho điều bạn còn đang tìm hiểu."
+        "takeaway": "Chừa một khoảng cho điều bạn còn đang tìm hiểu.",
+        "guidance": {
+          "focus": "điều còn mơ hồ trong tình huống này",
+          "action": "tách những gì bạn quan sát được khỏi những gì bạn đang suy đoán",
+          "movingOn": "Khi nhớ, bạn có thể tự lấp những điều chưa biết bằng nhiều câu hỏi về người ấy. Thử viết điều bạn biết chắc và để riêng những điều hiện vẫn còn mơ hồ."
+        }
       },
       "REVERSED": {
         "interpretation": "Khi Mặt Trăng ở chiều ngược, một nỗi lo có thể dễ gọi tên hơn. Hãy thử viết ra điều bạn đã quan sát được và điều bạn đang tự suy đoán.",
-        "takeaway": "Gọi tên nỗi lo và đối chiếu nó với những gì bạn quan sát được."
+        "takeaway": "Gọi tên nỗi lo và đối chiếu nó với những gì bạn quan sát được.",
+        "guidance": {
+          "focus": "một nỗi lo đã bắt đầu gọi tên được",
+          "action": "chọn một nỗi lo và tìm một thông tin có thể xác nhận nó",
+          "movingOn": "Nỗi nhớ đôi khi che một nỗi lo có tên cụ thể, như sợ cô đơn hoặc sợ mất nếp quen. Khi gọi được tên nỗi lo ấy, bạn có thể chọn một cách chăm mình đúng chỗ."
+        }
       }
     },
     "reflections": {
@@ -38,11 +48,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Ngôi Sao là lời mời dưỡng lại niềm tin bằng những việc nhỏ có thể lặp lại. Bạn có thể bắt đầu từ một điều đem lại cảm giác nhẹ nhõm và cho nó một chỗ trong ngày.",
-        "takeaway": "Dành chỗ cho một việc nhỏ giúp bạn lấy lại niềm tin."
+        "takeaway": "Dành chỗ cho một việc nhỏ giúp bạn lấy lại niềm tin.",
+        "guidance": {
+          "focus": "việc nhỏ từng giúp bạn lấy lại hy vọng",
+          "action": "dành ít phút cho một thói quen khiến bạn nhẹ nhõm và xem mình muốn giữ nó thế nào",
+          "movingOn": "Việc dịu đi có thể bắt đầu từ một thói quen nhỏ đem lại chút hy vọng. Hãy dành chỗ cho điều từng giúp bạn thấy nhẹ lòng, kể cả khi hôm nay chỉ làm được vài phút."
+        }
       },
       "REVERSED": {
         "interpretation": "Ngôi Sao ở chiều ngược gợi đến lúc hy vọng cần được chăm chút. Hãy chọn một điều tử tế với bản thân mà bạn có thể làm ngay, vừa với năng lượng hôm nay.",
-        "takeaway": "Chọn một cách chăm sóc bản thân vừa với sức của mình hôm nay."
+        "takeaway": "Chọn một cách chăm sóc bản thân vừa với sức của mình hôm nay.",
+        "guidance": {
+          "focus": "phần niềm tin đang cần được chăm chút",
+          "action": "ghi lại một điều hôm nay bạn đã làm được dù sức còn ít",
+          "movingOn": "Nếu hy vọng còn mỏng, bạn có thể mượn sức từ một người đáng tin. Một lời hỏi thăm hay một buổi gặp ngắn cũng có thể giúp bạn qua một ngày khó."
+        }
       }
     },
     "reflections": {
@@ -70,11 +90,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Mặt Trời gợi sự rõ ràng và niềm vui được nhìn thấy. Hãy ghi nhận một điều bạn đã làm tốt, theo cách giản dị mà bạn sẵn lòng chia sẻ với người khác.",
-        "takeaway": "Ghi nhận một điều cụ thể mà bạn đã làm tốt."
+        "takeaway": "Ghi nhận một điều cụ thể mà bạn đã làm tốt.",
+        "guidance": {
+          "focus": "niềm vui khi một việc trở nên rõ ràng",
+          "action": "chia sẻ một thành quả cụ thể với người đã chứng kiến nỗ lực của bạn",
+          "movingOn": "Một khoảnh khắc vui trong ngày có thể giúp bạn nhìn thấy cuộc sống còn có chỗ cho mình. Hãy để ý một việc nhỏ bạn thực sự muốn làm, dù nỗi nhớ vẫn còn đó."
+        }
       },
       "REVERSED": {
         "interpretation": "Mặt Trời ở chiều ngược hướng sự chú ý về niềm vui dễ bị bỏ qua khi ngày quá bận. Bạn có thể đặt lại nhịp và để dành thời gian cho một điều thực sự làm mình vui.",
-        "takeaway": "Để dành thời gian cho một niềm vui mà bạn hay bỏ qua."
+        "takeaway": "Để dành thời gian cho một niềm vui mà bạn hay bỏ qua.",
+        "guidance": {
+          "focus": "kỳ vọng rằng mình lúc nào cũng phải vui",
+          "action": "gọi tên một niềm vui nhỏ mà bạn vẫn có thể tận hưởng trong hôm nay",
+          "movingOn": "Bạn có quyền có một ngày chưa thấy vui. Thử nhận ra một khoảnh khắc dễ chịu vừa đủ, như nghe một bản nhạc hay ngồi ở nơi có nắng."
+        }
       }
     },
     "reflections": {
@@ -102,11 +132,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Chiếc đèn của Ẩn Sĩ chỉ soi một đoạn đường ngắn. Một khoảng yên có thể giúp bạn nghe rõ mình coi trọng điều gì và nhận ra bước vừa tầm trước mắt.",
-        "takeaway": "Chọn một khoảng yên để nhận ra bước vừa tầm của mình."
+        "takeaway": "Chọn một khoảng yên để nhận ra bước vừa tầm của mình.",
+        "guidance": {
+          "focus": "câu trả lời từng đến trong một khoảng yên tĩnh",
+          "action": "dành mười phút một mình để viết ra điều mình biết và câu hỏi còn lại",
+          "movingOn": "Một khoảng yên có thể giúp bạn nhận ra mình đang nhớ người ấy hay nhớ cảm giác từng có bên họ. Viết riêng một dòng về điều bạn nhận ra."
+        }
       },
       "REVERSED": {
         "interpretation": "Ẩn Sĩ ở chiều ngược mời bạn để ý đến thời điểm đã nghĩ đủ lâu. Một góc nhìn từ người đáng tin có thể giúp bạn nhìn thấy điều mình đang bỏ sót.",
-        "takeaway": "Chia sẻ một băn khoăn với người có thể lắng nghe."
+        "takeaway": "Chia sẻ một băn khoăn với người có thể lắng nghe.",
+        "guidance": {
+          "focus": "ranh giới giữa khoảng riêng và sự cô lập",
+          "action": "gửi một lời hỏi thăm hoặc nhờ một người đáng tin nghe bạn suy nghĩ",
+          "movingOn": "Khoảng riêng sẽ dễ chịu hơn nếu bạn vẫn có người để tìm đến khi thấy cô đơn. Bạn có thể nhắn cho một người đáng tin rằng hôm nay mình cần có người nghe."
+        }
       }
     },
     "reflections": {
@@ -134,11 +174,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Sức Mạnh gợi cách giữ vững giới hạn bằng sự bình tĩnh. Bạn có thể nói rõ điều mình cần trong khi vẫn chừa chỗ để người đối diện trình bày.",
-        "takeaway": "Nói rõ một giới hạn của mình bằng lời điềm tĩnh."
+        "takeaway": "Nói rõ một giới hạn của mình bằng lời điềm tĩnh.",
+        "guidance": {
+          "focus": "sức bền của cách đối diện mềm mỏng",
+          "action": "chọn một lúc bình tĩnh để nói rõ một giới hạn bằng giọng nhẹ nhàng",
+          "movingOn": "Sức mạnh ở đây là dịu với mình khi nỗi nhớ quay lại. Bạn có thể để cảm xúc đi qua một lúc rồi tiếp tục một việc nhỏ trong ngày."
+        }
       },
       "REVERSED": {
         "interpretation": "Sức Mạnh ở chiều ngược mời bạn xem lại phần sức lực còn lại của mình. Một quãng nghỉ, một lời từ chối hoặc một lần nhờ giúp đều là lựa chọn đáng cân nhắc.",
-        "takeaway": "Chọn một việc có thể nhờ giúp hoặc tạm gác lại."
+        "takeaway": "Chọn một việc có thể nhờ giúp hoặc tạm gác lại.",
+        "guidance": {
+          "focus": "áp lực phải tỏ ra mạnh mẽ khi đã mỏi",
+          "action": "bỏ bớt một đòi hỏi với bản thân và nhờ hỗ trợ ở việc đó",
+          "movingOn": "Nếu đã mệt vì gắng tỏ ra ổn, hãy cho mình quyền dừng lại. Bạn có thể nhờ ai đó ở cạnh mà chưa cần kể hết câu chuyện."
+        }
       }
     },
     "reflections": {
@@ -166,11 +216,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Tiết Chế gợi hình ảnh san nước giữa hai chiếc cốc. Một điều chỉnh nhỏ có thể tạo nhịp dễ duy trì cho cả hai điều bạn đang muốn chăm sóc.",
-        "takeaway": "Thử điều chỉnh một phần nhỏ để giữ nhịp cho điều quan trọng."
+        "takeaway": "Thử điều chỉnh một phần nhỏ để giữ nhịp cho điều quan trọng.",
+        "guidance": {
+          "focus": "cách bạn từng dung hòa hai nhu cầu",
+          "action": "điều chỉnh một việc nhỏ trong lịch để cả hai ưu tiên có chỗ",
+          "movingOn": "Bạn có thể chừa một khoảng để nhớ và một khoảng cho sinh hoạt thường ngày. Cả hai phần có thể cùng tồn tại khi bạn đang tìm lại nhịp sống."
+        }
       },
       "REVERSED": {
         "interpretation": "Tiết Chế ở chiều ngược mời bạn quan sát chỗ thời gian hoặc sức lực đang dồn quá nhiều. Hãy thử giảm bớt một cam kết và xem khoảng trống ấy thay đổi ngày của bạn ra sao.",
-        "takeaway": "Giảm nhẹ một cam kết để xem bạn cần dùng phần sức ấy ở đâu."
+        "takeaway": "Giảm nhẹ một cam kết để xem bạn cần dùng phần sức ấy ở đâu.",
+        "guidance": {
+          "focus": "phần nhịp sống đang mất cân bằng",
+          "action": "giảm một việc đang chiếm nhiều sức và xem nhịp ngày thay đổi ra sao",
+          "movingOn": "Nếu chuyện cũ đang chiếm nhiều chỗ trong ngày, thử chỉnh một nếp trước. Chẳng hạn chọn một giờ đi ngủ rồi để việc xem lại tin nhắn sang hôm khác."
+        }
       }
     },
     "reflections": {
@@ -198,11 +258,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Kẻ Khờ đứng trước một lối chưa có dấu chân. Sự tò mò có thể giúp bạn đi bước đầu tiên ngay cả khi chưa biết hết đường.",
-        "takeaway": "Thử một bước nhỏ mà bạn có thể điều chỉnh sau."
+        "takeaway": "Thử một bước nhỏ mà bạn có thể điều chỉnh sau.",
+        "guidance": {
+          "focus": "một hướng mới được mở ra nhờ tò mò",
+          "action": "thử một bước trong phạm vi bạn vẫn có thể đổi ý",
+          "movingOn": "Một điều mới mẻ vừa sức có thể mở thêm chỗ cho cuộc sống của riêng bạn. Hãy thử đổi một lối đi hoặc dành ít phút cho một việc bạn tò mò."
+        }
       },
       "REVERSED": {
         "interpretation": "Bạn có thể đang nhảy vội vì sốt ruột hoặc chờ quá lâu vì sợ sai. Hãy phân biệt một rủi ro đáng thử với một việc cần chuẩn bị thêm.",
-        "takeaway": "Xác định điều cần biết trước khi bước tiếp."
+        "takeaway": "Xác định điều cần biết trước khi bước tiếp.",
+        "guidance": {
+          "focus": "rủi ro khi bắt đầu lúc chưa sẵn sàng",
+          "action": "viết ra một điều cần kiểm tra trước khi nhận lời bắt đầu",
+          "movingOn": "Bạn có thể bắt đầu lại theo nhịp ít rủi ro. Hãy chọn một việc mới có thể dừng bất cứ lúc nào nếu hôm đó bạn thấy quá sức."
+        }
       }
     },
     "reflections": {
@@ -230,11 +300,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Những dụng cụ đã có trên bàn. Lá bài gợi lúc bạn có thể kết hợp một kỹ năng, một nguồn lực và một ý định rõ để bắt tay vào việc.",
-        "takeaway": "Chọn một công cụ có sẵn và dùng cho việc cần làm trước."
+        "takeaway": "Chọn một công cụ có sẵn và dùng cho việc cần làm trước.",
+        "guidance": {
+          "focus": "kỹ năng và nguồn lực bạn đã có sẵn",
+          "action": "dùng công cụ đang có để làm một bản thử ngắn",
+          "movingOn": "Hãy nhìn những gì bạn đang có trong tay, như một người bạn, một thói quen hữu ích hoặc khả năng tự thu xếp thời gian. Chọn một nguồn lực để làm hôm nay dễ qua hơn."
+        }
       },
       "REVERSED": {
         "interpretation": "Nói về khả năng đôi khi dễ hơn thực hiện. Bạn có thể đang rải sức quá rộng hoặc bị thuyết phục bởi một lời hứa thiếu bằng chứng.",
-        "takeaway": "Kiểm tra xem việc làm có đi cùng lời nói hay chưa."
+        "takeaway": "Kiểm tra xem việc làm có đi cùng lời nói hay chưa.",
+        "guidance": {
+          "focus": "khoảng cách giữa một lời hứa và việc thực hiện",
+          "action": "kiểm tra một hành động đã diễn ra trước khi đặt thêm niềm tin vào lời nói",
+          "movingOn": "Khi ký ức đẹp kéo bạn về, hãy nhớ cả những việc đã thực sự xảy ra. Một lời hứa và cách lời hứa đó được giữ là hai chi tiết bạn có thể tự ghi riêng."
+        }
       }
     },
     "reflections": {
@@ -262,11 +342,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Nữ Tư Tế giữ cuốn sách khép lại. Có lúc quan sát yên lặng giúp bạn nhận ra tín hiệu mà mình bỏ qua khi cố có câu trả lời ngay.",
-        "takeaway": "Dành một khoảng yên để nghe điều bạn chưa gọi tên được."
+        "takeaway": "Dành một khoảng yên để nghe điều bạn chưa gọi tên được.",
+        "guidance": {
+          "focus": "tín hiệu bạn nhận ra khi chịu quan sát",
+          "action": "ngồi yên vài phút và ghi lại một điều mình nhận thấy khi bỏ qua tiếng ồn bên ngoài",
+          "movingOn": "Bạn có thể cho mình một khoảng yên để nghe cảm xúc đang nói gì. Một từ như “nhớ”, “tiếc” hoặc “cô đơn” là đủ cho lần đầu gọi tên."
+        }
       },
       "REVERSED": {
         "interpretation": "Tiếng nói bên ngoài có thể lấn át cảm nhận của bạn. Hãy thử tách điều mình trực tiếp biết khỏi điều bị kéo theo bởi kỳ vọng hoặc tin đồn.",
-        "takeaway": "So cảm nhận của mình với một điều có thể kiểm chứng."
+        "takeaway": "So cảm nhận của mình với một điều có thể kiểm chứng.",
+        "guidance": {
+          "focus": "sự khác nhau giữa cảm nhận của mình và kỳ vọng của người khác",
+          "action": "đối chiếu cảm nhận của bạn với một điều có thể xác nhận",
+          "movingOn": "Lời người khác về việc bạn nên quên nhanh hay chậm có thể làm bạn thêm rối. Hãy tự hỏi điều gì thực sự làm ngày hôm nay dễ chịu hơn cho mình."
+        }
       }
     },
     "reflections": {
@@ -294,11 +384,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Hoàng Hậu gợi một khu vườn được chăm đều tay. Sáng tạo và cảm giác đủ đầy có thể đến từ việc nuôi dưỡng điều đang lớn lên từng ngày.",
-        "takeaway": "Cho một việc đang nảy mầm thời gian và sự chăm sóc đều đặn."
+        "takeaway": "Cho một việc đang nảy mầm thời gian và sự chăm sóc đều đặn.",
+        "guidance": {
+          "focus": "điều lớn lên nhờ được chăm đều đặn",
+          "action": "dành một khoảng thời gian cố định cho điều bạn muốn nuôi dưỡng",
+          "movingOn": "Sự chăm sóc đều đặn giúp bạn lấy lại cảm giác được nâng đỡ. Bắt đầu từ một bữa ăn, một cuộc đi bộ hoặc một chỗ nghỉ đủ thoải mái."
+        }
       },
       "REVERSED": {
         "interpretation": "Chăm mọi thứ cùng lúc có thể khiến bạn cạn sức. Hãy để ý nhu cầu cơ thể và chỗ bạn đang cho đi nhiều hơn mình có thể bù lại.",
-        "takeaway": "Dành lại một phần thời gian để chăm mình."
+        "takeaway": "Dành lại một phần thời gian để chăm mình.",
+        "guidance": {
+          "focus": "nhu cầu của mình khi đã cho đi quá nhiều",
+          "action": "dời một việc chăm sóc sang lúc khác và dùng thời gian đó để nghỉ",
+          "movingOn": "Nếu đã dành nhiều sức cho người ấy, bạn có thể giữ lại một phần thời gian để chăm mình. Chọn một nhu cầu của mình và dành chỗ cho nó trong ngày."
+        }
       }
     },
     "reflections": {
@@ -326,11 +426,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Hoàng Đế gợi sự vững chãi của cấu trúc. Ranh giới rõ và một kế hoạch dễ hiểu có thể giúp mọi người biết phần mình phụ trách.",
-        "takeaway": "Đặt một ranh giới hoặc quy tắc đủ rõ để áp dụng."
+        "takeaway": "Đặt một ranh giới hoặc quy tắc đủ rõ để áp dụng.",
+        "guidance": {
+          "focus": "nền tảng mà một trách nhiệm rõ ràng đã tạo ra",
+          "action": "thống nhất ai phụ trách việc gì ở bước gần nhất",
+          "movingOn": "Một ranh giới rõ có thể làm những lúc nhớ bớt rối. Bạn có thể tự chọn khi nào mình sẵn sàng đọc hoặc trả lời tin nhắn, nếu vẫn còn liên lạc."
+        }
       },
       "REVERSED": {
         "interpretation": "Quy tắc hữu ích có thể thành cứng nhắc khi bạn giữ nó bằng mọi giá. Hãy xem chỗ nào cần trật tự và chỗ nào cần được điều chỉnh.",
-        "takeaway": "Nới một quy tắc đang làm khó chính người cần nó."
+        "takeaway": "Nới một quy tắc đang làm khó chính người cần nó.",
+        "guidance": {
+          "focus": "quy tắc đã trở nên cứng nhắc",
+          "action": "thử nới một giới hạn đang làm chậm việc và hẹn lúc đánh giá lại",
+          "movingOn": "Quyết tâm dứt hết trong một ngày có thể khiến bạn thêm áp lực. Hãy thử một giới hạn mềm hơn mà ngày mai bạn vẫn có thể giữ."
+        }
       }
     },
     "reflections": {
@@ -358,11 +468,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Lá bài nói về điều được truyền lại qua người đi trước, thói quen và cộng đồng. Bạn có thể học một nền tảng đã được thử rồi mới tìm cách làm của mình.",
-        "takeaway": "Tìm một người hoặc một tài liệu có thể chỉ cho bạn nền tảng."
+        "takeaway": "Tìm một người hoặc một tài liệu có thể chỉ cho bạn nền tảng.",
+        "guidance": {
+          "focus": "một bài học có ích từ người đi trước",
+          "action": "xin một chỉ dẫn cụ thể về phần nền tảng bạn còn thiếu",
+          "movingOn": "Một nếp quen có thể cho ngày của bạn điểm tựa, như hẹn đi bộ hay ăn tối với người thân. Bạn có thể giữ một việc nhỏ khiến mình thấy có nơi để trở về."
+        }
       },
       "REVERSED": {
         "interpretation": "Một tập quán quen thuộc có thể đã hết phù hợp với điều bạn coi trọng. Hãy xem lại lý do mình vẫn giữ nó và thử một cách làm có chủ ý.",
-        "takeaway": "Chọn phần còn có ích trong một quy tắc cũ."
+        "takeaway": "Chọn phần còn có ích trong một quy tắc cũ.",
+        "guidance": {
+          "focus": "một tập quán cần được cân nhắc lại",
+          "action": "tách phần vẫn hữu ích của một quy ước khỏi phần bạn chỉ giữ vì đã quen",
+          "movingOn": "Mỗi người có một nhịp để nguôi nhớ. Thử gác bớt lời khuyên khiến bạn thấy phải hồi phục cho đúng kỳ hạn của người khác."
+        }
       }
     },
     "reflections": {
@@ -390,11 +510,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Đôi Tình Nhân đặt sự gần gũi bên cạnh lựa chọn. Cảm giác hòa hợp trở nên bền hơn khi điều bạn chọn phản ánh giá trị mình thực sự coi trọng.",
-        "takeaway": "Nói rõ điều bạn muốn gìn giữ trước khi lựa chọn."
+        "takeaway": "Nói rõ điều bạn muốn gìn giữ trước khi lựa chọn.",
+        "guidance": {
+          "focus": "giá trị bạn muốn gìn giữ trong một lựa chọn",
+          "action": "viết ra một tiêu chí mình sẵn lòng giữ khi phải chọn giữa hai hướng",
+          "movingOn": "Việc từng trân trọng một người cho bạn biết mình coi trọng điều gì trong tình cảm. Hãy chọn một giá trị muốn giữ lại để chăm cho những kết nối về sau."
+        }
       },
       "REVERSED": {
         "interpretation": "Bạn có thể thấy mình muốn hai điều khó đi cùng nhau. Gọi tên phần chưa đồng thuận sẽ giúp bạn hiểu điều gì đáng thương lượng.",
-        "takeaway": "Xác định chỗ hai mong muốn đang kéo bạn về hai phía."
+        "takeaway": "Xác định chỗ hai mong muốn đang kéo bạn về hai phía.",
+        "guidance": {
+          "focus": "chỗ hai mong muốn đang kéo về hai phía",
+          "action": "gọi tên điều mình có thể thỏa thuận và điều mình cần giữ",
+          "movingOn": "Bạn có thể vừa nhớ người ấy vừa biết có điều mình cần giữ cho bản thân. Viết hai cảm giác đó riêng ra để cả hai có chỗ được thừa nhận."
+        }
       }
     },
     "reflections": {
@@ -422,11 +552,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Cỗ Xe gợi sức tiến lên khi bạn chọn được hướng và giữ tay lái. Hai lực kéo khác nhau vẫn có thể cùng phục vụ một mục tiêu rõ.",
-        "takeaway": "Chọn một hướng đủ rõ cho chặng đường trước mắt."
+        "takeaway": "Chọn một hướng đủ rõ cho chặng đường trước mắt.",
+        "guidance": {
+          "focus": "hướng đi giúp bạn dồn sức có chủ đích",
+          "action": "chọn một đích gần và đặt dấu hiệu để biết khi nào đã tới",
+          "movingOn": "Hãy chọn một hướng nhỏ cho ngày của mình, chẳng hạn ổn định lại một giờ ăn hay ra ngoài một lúc. Cảm giác tự quyết có thể trở lại từ những việc đơn giản."
+        }
       },
       "REVERSED": {
         "interpretation": "Nỗ lực nhiều có thể thành chạy vòng khi các ưu tiên kéo ngược nhau. Hãy giảm tốc để xem bạn muốn đến đâu và vì sao phải vội.",
-        "takeaway": "Chỉnh lại hướng trước khi dồn thêm sức."
+        "takeaway": "Chỉnh lại hướng trước khi dồn thêm sức.",
+        "guidance": {
+          "focus": "nhịp vội khiến hai ưu tiên kéo ngược nhau",
+          "action": "dừng nhận thêm việc cho đến khi chọn được điều cần đi trước",
+          "movingOn": "Khi một phần muốn tìm lại người ấy và một phần muốn bước tiếp, bạn có thể chậm lại. Chọn một việc giúp mình ổn hôm nay trước khi quyết định chuyện liên lạc."
+        }
       }
     },
     "reflections": {
@@ -454,11 +594,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Bánh Xe gợi những chu kỳ có lúc nhanh lúc chậm. Khi hoàn cảnh đổi, bạn có thể điều chỉnh việc nằm trong tay mình và nhìn thấy một cơ hội mới.",
-        "takeaway": "Nhận ra phần bạn có thể tác động khi tình thế đổi chiều."
+        "takeaway": "Nhận ra phần bạn có thể tác động khi tình thế đổi chiều.",
+        "guidance": {
+          "focus": "một thay đổi đã mở ra cơ hội khác",
+          "action": "chuẩn bị một phương án thay thế ngay cho điều nằm ngoài tầm kiểm soát",
+          "movingOn": "Nỗi nhớ có thể đến theo đợt. Một ngày thấy nặng hơn vẫn có chỗ cho một việc dễ chịu, dù nhỏ như đổi khung giờ hoặc đổi nơi đi dạo."
+        }
       },
       "REVERSED": {
         "interpretation": "Một vòng lặp cũ có thể trở lại khi bạn chỉ chờ vận may thay đổi. Xem lại phản ứng quen thuộc để tìm một điểm đủ nhỏ cho lần làm khác.",
-        "takeaway": "Đổi một phản ứng quen thuộc trong tình huống đang lặp lại."
+        "takeaway": "Đổi một phản ứng quen thuộc trong tình huống đang lặp lại.",
+        "guidance": {
+          "focus": "vòng lặp khiến bạn hay phản ứng theo nếp cũ",
+          "action": "thay một phản ứng quen thuộc và ghi lại điểm khác biệt",
+          "movingOn": "Nếu cứ về cùng một vòng nghĩ, hãy để ý lúc nào vòng đó thường bắt đầu. Bạn có thể đổi một chi tiết trong nếp quen ở đúng thời điểm ấy."
+        }
       }
     },
     "reflections": {
@@ -486,11 +636,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Công Lý gợi việc cân lời nói, dữ kiện và hệ quả. Một lựa chọn công bằng bắt đầu khi bạn sẵn sàng nhìn cả phần mình chịu trách nhiệm.",
-        "takeaway": "Viết ra các dữ kiện và phần trách nhiệm của mình."
+        "takeaway": "Viết ra các dữ kiện và phần trách nhiệm của mình.",
+        "guidance": {
+          "focus": "phần trách nhiệm của mình trong một lựa chọn",
+          "action": "viết các dữ kiện từ hai phía và áp cùng một tiêu chí cho mỗi bên",
+          "movingOn": "Bạn có thể nhìn lại chuyện đã qua bằng sự công bằng với chính mình. Viết một điều thuộc phần bạn có thể học và một điều nằm ngoài quyền lựa chọn của bạn."
+        }
       },
       "REVERSED": {
         "interpretation": "Tiêu chuẩn có thể lệch khi bạn chọn chứng cứ thuận cho điều mình muốn tin. Hãy xem còn tiếng nói nào chưa được nghe hoặc sai sót nào cần sửa.",
-        "takeaway": "Kiểm tra xem mình có áp cùng tiêu chuẩn cho các bên hay chưa."
+        "takeaway": "Kiểm tra xem mình có áp cùng tiêu chuẩn cho các bên hay chưa.",
+        "guidance": {
+          "focus": "một góc nhìn chưa được tính đến",
+          "action": "hỏi người bị ảnh hưởng về một chi tiết bạn có thể đã bỏ qua",
+          "movingOn": "Nếu đang quy hết lỗi về mình, hãy thử nhớ lại các sự việc cụ thể. Một cách kể đầy đủ hơn có thể làm lời tự trách bớt nặng."
+        }
       }
     },
     "reflections": {
@@ -518,11 +678,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Khoảng dừng nhìn qua có vẻ đứng yên. Lá bài gợi thử quan sát từ một góc khác và chấp nhận có việc chưa cần đẩy cho nhanh.",
-        "takeaway": "Tạm dừng và thử diễn đạt tình huống từ một góc nhìn khác."
+        "takeaway": "Tạm dừng và thử diễn đạt tình huống từ một góc nhìn khác.",
+        "guidance": {
+          "focus": "góc nhìn bạn từng bỏ qua",
+          "action": "mô tả lại tình huống như một người quan sát đứng ngoài",
+          "movingOn": "Một khoảng dừng có thể giúp bạn nhìn nỗi nhớ từ góc khác. Thử hỏi mình đang cần người ấy, sự thân thuộc hay cảm giác được lắng nghe."
+        }
       },
       "REVERSED": {
         "interpretation": "Chờ đợi có thể trở thành né tránh nếu bạn đã biết mình cần làm gì. Hãy xác định điều kiện để chấm dứt khoảng dừng và hành động.",
-        "takeaway": "Đặt một mốc để quyết định tiếp tục hay đổi cách làm."
+        "takeaway": "Đặt một mốc để quyết định tiếp tục hay đổi cách làm.",
+        "guidance": {
+          "focus": "khoảng chờ đang có nguy cơ thành trì hoãn",
+          "action": "đặt một mốc cụ thể để quyết định có cần chờ thêm hay bắt đầu",
+          "movingOn": "Nếu mãi đợi một lời giải thích rồi mới cho mình sống tiếp, hãy chọn một việc độc lập với câu trả lời ấy. Bạn có thể bắt đầu bằng một kế hoạch nhỏ cho ngày mai."
+        }
       }
     },
     "reflections": {
@@ -550,11 +720,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Lá bài gợi sự khép lại của một giai đoạn để nhường chỗ cho một nhịp sống khác. Bạn có thể ghi nhận điều đã qua và chọn thứ đáng mang theo.",
-        "takeaway": "Khép lại một việc đã hết vai trò và giữ lấy điều bạn học được."
+        "takeaway": "Khép lại một việc đã hết vai trò và giữ lấy điều bạn học được.",
+        "guidance": {
+          "focus": "bài học có thể mang theo sau một kết thúc",
+          "action": "khép một việc đã hết vai trò và dành chỗ cho hoạt động muốn giữ",
+          "movingOn": "Có những nhịp sống đã khép lại dù ký ức vẫn còn. Bạn có thể giữ một điều mình học được và dành chỗ cho một thói quen mới của riêng mình."
+        }
       },
       "REVERSED": {
         "interpretation": "Buông một điều quen thuộc thường mất thời gian. Nếu bạn đang níu lại một vai trò đã đổi khác, hãy thử thu gọn nó từng phần.",
-        "takeaway": "Chọn một việc nhỏ bạn có thể thôi làm từ hôm nay."
+        "takeaway": "Chọn một việc nhỏ bạn có thể thôi làm từ hôm nay.",
+        "guidance": {
+          "focus": "lý do một điều quen thuộc vẫn được níu lại",
+          "action": "thôi làm một phần nhỏ của thói quen cũ và xem thứ gì cần thay vào đó",
+          "movingOn": "Mỗi lúc chỉ cần thu gọn một thói quen cũ. Nếu thường đọc lại cuộc trò chuyện trước khi ngủ, bạn có thể thử để nó sang hôm khác và chọn việc nhẹ hơn cho buổi tối."
+        }
       }
     },
     "reflections": {
@@ -582,11 +762,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Lá bài soi vào sự ràng buộc có vẻ dễ chịu trong phút chốc. Nhận ra cái giá của một thói quen giúp bạn nhìn rõ quyền lựa chọn mình còn có.",
-        "takeaway": "Gọi tên một thói quen và cái giá bạn đang trả cho nó."
+        "takeaway": "Gọi tên một thói quen và cái giá bạn đang trả cho nó.",
+        "guidance": {
+          "focus": "cái giá của một thói quen dễ chịu nhất thời",
+          "action": "đặt một giới hạn nhỏ để thử lại quyền lựa chọn của mình",
+          "movingOn": "Điều làm dịu nỗi nhớ ngay lập tức đôi khi khiến bạn nghĩ về người ấy lâu hơn. Nếu lướt lại trang của họ làm bạn mệt, hãy thử dời việc đó một khoảng vừa sức."
+        }
       },
       "REVERSED": {
         "interpretation": "Bạn có thể đã nhận ra điều khiến mình mắc kẹt. Một ranh giới nhỏ, giữ được đều đặn, là cách thử lấy lại khoảng tự do.",
-        "takeaway": "Bắt đầu tháo một ràng buộc bằng giới hạn nhỏ mà bạn giữ được."
+        "takeaway": "Bắt đầu tháo một ràng buộc bằng giới hạn nhỏ mà bạn giữ được.",
+        "guidance": {
+          "focus": "khoảng tự do vừa bắt đầu lấy lại được",
+          "action": "nhờ ai đó hỗ trợ giữ giới hạn bạn đã chọn vào lúc dễ bỏ cuộc nhất",
+          "movingOn": "Bạn có thể nhận ra mình còn quyền chọn cách đáp lại nỗi nhớ. Chọn một ranh giới dễ giữ, rồi nhờ một người bạn nhắc bạn về lý do đã chọn nó."
+        }
       }
     },
     "reflections": {
@@ -614,11 +804,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Tòa Tháp gợi khoảnh khắc một cấu trúc không còn đứng vững. Hãy nhìn điều vừa lộ ra và bắt đầu từ phần còn có thể nương vào.",
-        "takeaway": "Ổn định một việc thiết yếu trước khi dựng lại kế hoạch."
+        "takeaway": "Ổn định một việc thiết yếu trước khi dựng lại kế hoạch.",
+        "guidance": {
+          "focus": "điều vừa lộ ra khi một kế hoạch bị xáo trộn",
+          "action": "bảo vệ một phần thiết yếu đang còn vững trước khi sửa phần còn lại",
+          "movingOn": "Khi một điều quen thuộc thay đổi đột ngột, hãy trở về phần đang vững nhất. Bạn có thể ăn đúng một bữa hoặc hẹn gặp người khiến mình thấy được nâng đỡ."
+        }
       },
       "REVERSED": {
         "interpretation": "Bạn có thể cảm thấy nền móng đang lung lay dù bề ngoài ít đổi. Chạm tới một điểm yếu sớm sẽ dễ hơn chờ đến khi mọi việc dồn lại.",
-        "takeaway": "Kiểm tra một điểm yếu đang được che bằng thói quen."
+        "takeaway": "Kiểm tra một điểm yếu đang được che bằng thói quen.",
+        "guidance": {
+          "focus": "điểm yếu có thể xử lý trước khi việc dồn lại",
+          "action": "kiểm tra một giả định nền tảng bằng dữ kiện bạn có sẵn",
+          "movingOn": "Nếu cứ cố tỏ ra mọi việc vẫn như cũ, cảm xúc có thể dồn lại. Hãy để ý việc nhỏ nào đang làm bạn hụt sức và giảm bớt nó trước."
+        }
       }
     },
     "reflections": {
@@ -646,11 +846,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Phán Xét gợi việc nhìn lại bằng sự thành thật rồi quyết định mình muốn đáp lời điều gì. Một nhận ra rõ ràng có thể mở đầu cho lần làm khác.",
-        "takeaway": "Gọi tên bài học chính và chọn một cách áp dụng nó."
+        "takeaway": "Gọi tên bài học chính và chọn một cách áp dụng nó.",
+        "guidance": {
+          "focus": "một bài học đã rõ hơn sau khi nhìn lại",
+          "action": "chọn một hành động cho thấy lần này bạn làm khác đi",
+          "movingOn": "Hãy chọn một điều chuyện cũ đã giúp bạn hiểu hơn về mình. Điều đó có thể đi cùng bạn sang chặng sau, trong khi phần còn lại dần lắng xuống."
+        }
       },
       "REVERSED": {
         "interpretation": "Tự xét mình quá khắt khe có thể che mất điều bạn đã học được. Hãy tập trung vào hành động có thể sửa thay vì lặp lại lời trách.",
-        "takeaway": "Đổi một lời tự trách thành một việc có thể sửa."
+        "takeaway": "Đổi một lời tự trách thành một việc có thể sửa.",
+        "guidance": {
+          "focus": "phần có thể sửa sau một lời tự trách",
+          "action": "đổi câu tự trách thường lặp lại thành một việc có thể hoàn thành",
+          "movingOn": "Khi một lời tự trách quay lại, thử đổi nó thành một điều bạn muốn làm khác nếu gặp chuyện tương tự. Bạn có thể học từ chuyện cũ bằng giọng nhẹ hơn."
+        }
       }
     },
     "reflections": {
@@ -678,11 +888,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Thế Giới nói về một vòng đã đi trọn. Hãy nhìn cách các mảnh kinh nghiệm ghép lại và dành thời gian ghi nhận điều đã hoàn thành.",
-        "takeaway": "Ghi lại điều bạn đã làm được trước khi bắt đầu vòng mới."
+        "takeaway": "Ghi lại điều bạn đã làm được trước khi bắt đầu vòng mới.",
+        "guidance": {
+          "focus": "nỗ lực đã khép lại một chặng đường",
+          "action": "ghi lại một kết quả và một điều muốn mang sang chặng sau",
+          "movingOn": "Bạn có thể đánh dấu việc một chặng đã đi hết theo cách của mình. Một lá thư giữ riêng hoặc vài dòng ghi lại điều đáng nhớ có thể giúp bạn khép dần câu chuyện."
+        }
       },
       "REVERSED": {
         "interpretation": "Một việc tưởng đã xong có thể còn một đầu mối nhỏ. Hoàn tất hoặc quyết định dừng có chủ ý sẽ giúp bạn bớt mang việc cũ theo.",
-        "takeaway": "Khép đầu mối còn dang dở bằng một quyết định rõ."
+        "takeaway": "Khép đầu mối còn dang dở bằng một quyết định rõ.",
+        "guidance": {
+          "focus": "đầu mối còn dang dở trước khi bước tiếp",
+          "action": "chốt một việc bàn giao hoặc định ngày xử lý phần còn mở",
+          "movingOn": "Nếu còn một việc dang dở khiến bạn khó bước tiếp, hãy gọi tên nó. Bạn có thể xử lý phần nằm trong tay mình rồi cho phần còn lại thêm thời gian."
+        }
       }
     },
     "reflections": {
@@ -710,11 +930,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Át Gậy là tia hứng khởi khi một ý tưởng bắt đầu mọc chồi. Một lần thử đơn giản sẽ cho bạn biết đâu là phần khiến mình muốn làm tiếp.",
-        "takeaway": "Cho ý tưởng mới một lần thử vừa sức."
+        "takeaway": "Cho ý tưởng mới một lần thử vừa sức.",
+        "guidance": {
+          "focus": "tia hứng khởi từ một ý tưởng mới",
+          "action": "dành một buổi ngắn để thử phần khiến bạn tò mò nhất",
+          "movingOn": "Một tia hứng thú mới có thể kéo sự chú ý về đời sống của riêng bạn. Thử dành ít phút cho một điều từng làm bạn háo hức."
+        }
       },
       "REVERSED": {
         "interpretation": "Nhiệt tình có thể đến rồi tắt khi việc bắt đầu quá lớn. Hãy thu nhỏ việc đầu tiên hoặc cho mình nghỉ để tìm lại nguồn hứng.",
-        "takeaway": "Thu nhỏ bước khởi đầu đến mức có thể làm ngay."
+        "takeaway": "Thu nhỏ bước khởi đầu đến mức có thể làm ngay.",
+        "guidance": {
+          "focus": "việc khởi đầu trở nên nặng vì phạm vi quá lớn",
+          "action": "chia bước đầu thành một việc có thể làm trong mười phút",
+          "movingOn": "Khi việc bắt đầu lại nghe quá lớn, hãy giảm xuống một việc có thể làm trong vài phút. Bạn có thể chỉ mở một cuốn sách hoặc bước ra ngoài hít thở."
+        }
       }
     },
     "reflections": {
@@ -742,11 +972,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Hai Gậy gợi việc đứng ở một điểm vững và nhìn ra hai hướng. Bạn có thể hình dung xa hơn nếu dành thời gian so các lựa chọn với mục tiêu của mình.",
-        "takeaway": "So hai hướng đi bằng một tiêu chí thật sự quan trọng với bạn."
+        "takeaway": "So hai hướng đi bằng một tiêu chí thật sự quan trọng với bạn.",
+        "guidance": {
+          "focus": "hai hướng đang được bạn cân nhắc",
+          "action": "đặt cả hai hướng cạnh một tiêu chí bạn thực sự coi trọng",
+          "movingOn": "Bạn có thể hình dung một ngày của mình sẽ ra sao nếu bớt dành thời gian chờ người ấy. Chọn một việc nhỏ trong hình dung đó để thử hôm nay."
+        }
       },
       "REVERSED": {
         "interpretation": "Lập kế hoạch mãi có thể giữ bạn trong vùng an toàn. Nếu một lựa chọn còn quá mơ hồ, hãy tìm một thông tin cụ thể để thu hẹp nó.",
-        "takeaway": "Tìm dữ kiện giúp bạn bỏ bớt một lựa chọn."
+        "takeaway": "Tìm dữ kiện giúp bạn bỏ bớt một lựa chọn.",
+        "guidance": {
+          "focus": "một lựa chọn bị trì hoãn vì còn mơ hồ",
+          "action": "tìm một thông tin đủ cụ thể để loại bớt một hướng",
+          "movingOn": "Nếu còn phân vân giữa liên lạc lại và giữ khoảng cách, bạn có thể chọn khoảng thời gian thử được. Sau đó xem nhịp nào làm mình bình tĩnh hơn."
+        }
       }
     },
     "reflections": {
@@ -774,11 +1014,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Một phần việc đã được gửi đi. Ba Gậy gợi nhìn rộng hơn, chuẩn bị đón phản hồi và tự hỏi điều gì cần có cho chặng tiếp theo.",
-        "takeaway": "Đặt mốc xem lại sau khi việc đầu tiên đã được gửi đi."
+        "takeaway": "Đặt mốc xem lại sau khi việc đầu tiên đã được gửi đi.",
+        "guidance": {
+          "focus": "việc đã đưa ra ngoài và đang chờ tín hiệu",
+          "action": "đặt mốc xem lại và dành thời gian chờ để chuẩn bị phần kế tiếp",
+          "movingOn": "Sau khi đã làm phần mình có thể làm, hãy dành chỗ cho điều đang tới trong cuộc sống riêng. Chọn một cuộc hẹn hay hoạt động bạn có thể tự lên lịch."
+        }
       },
       "REVERSED": {
         "interpretation": "Kết quả có thể về chậm hơn dự tính hoặc lộ ra giới hạn của kế hoạch. Hãy xem nguồn lực nào cần bổ sung trước khi mở rộng.",
-        "takeaway": "Chỉnh kế hoạch theo một giới hạn vừa hiện ra."
+        "takeaway": "Chỉnh kế hoạch theo một giới hạn vừa hiện ra.",
+        "guidance": {
+          "focus": "giới hạn vừa lộ ra khi muốn mở rộng",
+          "action": "kiểm tra khâu đang chậm và bổ sung đúng một nguồn lực vào đó",
+          "movingOn": "Đừng vội đặt cả tương lai vào một dự định mới khi còn mệt. Hãy chuẩn bị trước một việc đơn giản cho những buổi bạn hay nghĩ về chuyện cũ."
+        }
       }
     },
     "reflections": {
@@ -806,11 +1056,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Bốn Gậy gợi cảm giác có chỗ thuộc về sau một đoạn nỗ lực. Một buổi gặp hay một dấu mốc nhỏ có thể giúp mọi người cùng ghi nhận điều vừa làm được.",
-        "takeaway": "Đánh dấu một thành quả với người đã cùng góp sức."
+        "takeaway": "Đánh dấu một thành quả với người đã cùng góp sức.",
+        "guidance": {
+          "focus": "cảm giác thuộc về sau một nỗ lực chung",
+          "action": "ghi nhận một cột mốc cùng người đã góp sức",
+          "movingOn": "Bạn có thể tìm lại cảm giác được đón nhận ở nơi quen thuộc, như bữa cơm với người thân hoặc cuộc gặp một người bạn. Cho mình một dịp để được ở cạnh người khác."
+        }
       },
       "REVERSED": {
         "interpretation": "Cảm giác thuộc về có thể chưa đến dù bề ngoài đang vui. Thử chọn một hình thức gặp gỡ hoặc nghỉ ngơi hợp với điều bạn thực sự cần.",
-        "takeaway": "Tạo một khoảng an toàn theo cách thoải mái với bạn."
+        "takeaway": "Tạo một khoảng an toàn theo cách thoải mái với bạn.",
+        "guidance": {
+          "focus": "lý do một không gian tưởng quen vẫn khiến bạn khó thả lỏng",
+          "action": "chọn hình thức gặp gỡ vừa sức để bạn tham gia thoải mái hơn",
+          "movingOn": "Nếu một nơi từng quen khiến bạn khó thả lỏng vì nhiều kỷ niệm, hãy tìm một chỗ dễ ở hơn lúc này. Ngày khác bạn vẫn có thể quay lại nơi cũ nếu muốn."
+        }
       }
     },
     "reflections": {
@@ -838,11 +1098,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Năm Gậy gợi sự cọ xát khi nhiều người cùng muốn tiến. Khác biệt có thể giúp thử ý tưởng tốt hơn nếu mọi người đồng ý về mục tiêu của cuộc trao đổi.",
-        "takeaway": "Nói rõ mục tiêu chung trước khi tranh luận về cách làm."
+        "takeaway": "Nói rõ mục tiêu chung trước khi tranh luận về cách làm.",
+        "guidance": {
+          "focus": "bất đồng từng giúp bạn nhìn ra cách khác",
+          "action": "mở cuộc trao đổi bằng mục tiêu chung trước khi bàn phương án",
+          "movingOn": "Bạn có thể thương, giận và tiếc cùng lúc. Hãy tách từng cảm giác ra và xem điều nào cần được chăm trước."
+        }
       },
       "REVERSED": {
         "interpretation": "Bạn có thể đang tránh bất đồng hoặc mất sức vì một cuộc hơn thua vụn vặt. Xác định điều nào đáng nói thẳng và điều nào có thể bỏ qua.",
-        "takeaway": "Chọn một bất đồng có ảnh hưởng thật để xử lý trước."
+        "takeaway": "Chọn một bất đồng có ảnh hưởng thật để xử lý trước.",
+        "guidance": {
+          "focus": "một cuộc tranh luận đang tốn sức quá mức",
+          "action": "chọn một điểm bất đồng thực sự ảnh hưởng đến kết quả để nói rõ",
+          "movingOn": "Nếu cứ tranh cãi với người ấy trong đầu, bạn có thể tạm gác cuộc đối thoại ấy. Viết một điều mình thực sự cần hiểu rồi cho tâm trí nghỉ một lúc."
+        }
       }
     },
     "reflections": {
@@ -870,11 +1140,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Sáu Gậy là khoảnh khắc tiến bộ được nhìn thấy. Hãy nhận lời ghi nhận và nhớ đến những người hoặc thói quen đã đưa bạn tới đây.",
-        "takeaway": "Ghi nhận thành quả và gọi tên một đóng góp giúp bạn đạt được nó."
+        "takeaway": "Ghi nhận thành quả và gọi tên một đóng góp giúp bạn đạt được nó.",
+        "guidance": {
+          "focus": "dấu hiệu công sức từng được nhìn thấy",
+          "action": "ghi lại một thành quả và nhắc tên người giúp nó thành hiện thực",
+          "movingOn": "Hãy ghi nhận những bước nhỏ đã giúp bạn đứng vững. Có thể hôm nay bạn đã ăn một bữa tử tế, có một lúc thấy nhẹ lòng hoặc trở lại với một việc mình thích."
+        }
       },
       "REVERSED": {
         "interpretation": "Khi thiếu lời khen, bạn có thể vô tình xem nhẹ điều mình đã làm. Đặt lại thước đo bằng sự tiến bộ bạn trực tiếp nhìn thấy.",
-        "takeaway": "Đo tiến bộ bằng một điều cụ thể thay vì chờ được công nhận."
+        "takeaway": "Đo tiến bộ bằng một điều cụ thể thay vì chờ được công nhận.",
+        "guidance": {
+          "focus": "sự tiến bộ có thể thấy dù chưa có lời khen",
+          "action": "tìm một bằng chứng về việc mình đã khá lên và lưu nó lại",
+          "movingOn": "Giá trị của bạn vẫn có chỗ đứng trong cách bạn tự chăm mình. Thử để ý lúc mình bớt chờ một lời hồi âm hoặc đã có thể tự chọn việc muốn làm."
+        }
       }
     },
     "reflections": {
@@ -902,11 +1182,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Bảy Gậy gợi giữ vị trí của mình trước nhiều ý kiến. Nêu lý do và giới hạn thật rõ có thể giúp bạn giữ điều quan trọng mà đỡ phải chống đỡ mọi thứ.",
-        "takeaway": "Giữ một ranh giới bằng lý do ngắn gọn và rõ ràng."
+        "takeaway": "Giữ một ranh giới bằng lý do ngắn gọn và rõ ràng.",
+        "guidance": {
+          "focus": "ranh giới bạn muốn bảo vệ",
+          "action": "nói một lời từ chối có lý do ngắn gọn với việc vượt cam kết",
+          "movingOn": "Một ranh giới nhỏ có thể giúp bạn giữ sức khi còn nhạy cảm. Hãy chọn phần bạn muốn tự quyết, chẳng hạn có tham gia cuộc trò chuyện về người ấy hôm nay hay không."
+        }
       },
       "REVERSED": {
         "interpretation": "Luôn trong thế phòng thủ dễ làm bạn kiệt sức. Hãy phân biệt lời góp ý có ích với áp lực mà bạn có thể từ chối.",
-        "takeaway": "Chọn một cuộc tranh luận bạn có thể bước ra."
+        "takeaway": "Chọn một cuộc tranh luận bạn có thể bước ra.",
+        "guidance": {
+          "focus": "phần sức bị mất vì phải phòng thủ liên tục",
+          "action": "chọn một lời góp ý cần lắng nghe và một cuộc tranh luận có thể rời",
+          "movingOn": "Bạn có thể bớt phải giải thích chuyện cũ với mọi người. Chọn một lời hỏi han hữu ích để đón nhận và một cuộc trao đổi có thể tạm dừng."
+        }
       }
     },
     "reflections": {
@@ -934,11 +1224,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Tám Gậy gợi tốc độ và tin tức đến liên tiếp. Khi việc đã thuận, một thông điệp rõ và một thứ tự ưu tiên sẽ giúp bạn giữ đà.",
-        "takeaway": "Gửi một thông điệp rõ về việc cần đi trước."
+        "takeaway": "Gửi một thông điệp rõ về việc cần đi trước.",
+        "guidance": {
+          "focus": "đà tiến có sau khi gỡ được điểm nghẽn",
+          "action": "báo rõ việc nào đi trước và ai đang chờ thông tin",
+          "movingOn": "Khi ký ức hoặc tin nhắn đến dồn dập, hãy chọn một thứ cần phản hồi và để những thứ khác lại sau. Một việc vừa sức có thể giúp bạn khỏi bị cuốn theo cả loạt suy nghĩ."
+        }
       },
       "REVERSED": {
         "interpretation": "Sự dồn dập có thể khiến thông tin lệch hoặc việc bị trì. Hãy giảm nhịp đủ lâu để kiểm tra ai đang chờ điều gì.",
-        "takeaway": "Xác nhận một việc đang chậm và mốc phản hồi tiếp theo."
+        "takeaway": "Xác nhận một việc đang chậm và mốc phản hồi tiếp theo.",
+        "guidance": {
+          "focus": "mốc phản hồi đang bị lệch hoặc trễ",
+          "action": "hỏi người liên quan họ đang chờ gì và thống nhất mốc kế tiếp",
+          "movingOn": "Nếu đang chờ một lời hồi âm khiến bạn mệt, hãy dành khoảng chờ đó cho một việc của mình. Bạn có thể chọn một lúc cụ thể để xem tin nhắn lại."
+        }
       }
     },
     "reflections": {
@@ -966,11 +1266,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Chín Gậy gợi sự bền bỉ sau nhiều lần mỏi. Kinh nghiệm giúp bạn nhận ra đoạn khó, còn nghỉ đúng lúc giúp bạn đủ sức đi tiếp.",
-        "takeaway": "Giữ sức cho việc còn lại bằng một khoảng nghỉ có chủ ý."
+        "takeaway": "Giữ sức cho việc còn lại bằng một khoảng nghỉ có chủ ý.",
+        "guidance": {
+          "focus": "bài học từ một đoạn đường đã phải kiên trì",
+          "action": "chừa một khoảng nghỉ trước chặng cần sức nhất",
+          "movingOn": "Bạn đã đi qua nhiều ngày khó và vẫn có thể cần nghỉ. Chọn một cách giữ sức cho lúc nỗi nhớ hay quay lại, như hẹn gọi cho bạn thân vào buổi tối."
+        }
       },
       "REVERSED": {
         "interpretation": "Cảnh giác lâu ngày có thể thành kiệt sức hoặc khiến bạn chờ đợi mọi việc xấu đi. Nhìn lại điều kiện hiện tại để biết đâu là hỗ trợ mình cần.",
-        "takeaway": "Nhờ giúp một việc thay vì gồng thêm một mình."
+        "takeaway": "Nhờ giúp một việc thay vì gồng thêm một mình.",
+        "guidance": {
+          "focus": "sự mệt mỏi do cảnh giác quá lâu",
+          "action": "nhờ ai đó chia sẻ một việc cụ thể thay vì tự gánh đoạn còn lại",
+          "movingOn": "Khi mệt vì lúc nào cũng phải dè chừng nỗi nhớ, hãy nhờ ai đó đỡ một việc nhỏ. Bạn có thể cho mình một khoảng không cần gồng."
+        }
       }
     },
     "reflections": {
@@ -998,11 +1308,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Mười Gậy cho thấy một gánh nặng thường đến từ nhiều việc nhỏ chồng lên nhau. Có thể bạn đã gần đích và cần chọn phần nào thật sự phải mang theo.",
-        "takeaway": "Giao bớt hoặc bỏ một việc không cần bạn tự làm."
+        "takeaway": "Giao bớt hoặc bỏ một việc không cần bạn tự làm.",
+        "guidance": {
+          "focus": "những trách nhiệm nhỏ đã dồn lại thành gánh",
+          "action": "chọn một việc có thể chuyển giao và viết vài dòng bàn giao",
+          "movingOn": "Bạn có thể đang mang theo cả kỷ niệm, tiếc nuối và trách nhiệm về chuyện đã qua. Chọn một gánh bạn có thể san sẻ hôm nay, dù chỉ là kể một đoạn với người đáng tin."
+        }
       },
       "REVERSED": {
         "interpretation": "Khi trách nhiệm vượt sức, buông bớt là một cách lấy lại nhịp. Xem điều gì bạn tự nhận mà chưa từng bàn lại với người liên quan.",
-        "takeaway": "Thương lượng lại một trách nhiệm đã vượt khả năng."
+        "takeaway": "Thương lượng lại một trách nhiệm đã vượt khả năng.",
+        "guidance": {
+          "focus": "phần trách nhiệm đã vượt sức bạn có thể dành",
+          "action": "nêu rõ phần bạn làm được và thương lượng lại phần còn dồn",
+          "movingOn": "Buông một phần gánh nặng giúp bạn có sức cho phần còn lại. Thử chọn một chuyện mình có thể tạm thôi theo dõi hoặc thôi giải thích."
+        }
       }
     },
     "reflections": {
@@ -1030,11 +1350,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Tiểu Đồng Gậy mang sự tò mò của người vừa tìm thấy thứ muốn khám phá. Thử nghiệm giúp bạn hiểu hứng thú này có bền hơn cảm giác mới lạ ban đầu hay không.",
-        "takeaway": "Dành một buổi ngắn để học qua việc làm thử."
+        "takeaway": "Dành một buổi ngắn để học qua việc làm thử.",
+        "guidance": {
+          "focus": "sự tò mò khi vừa tìm ra hướng muốn thử",
+          "action": "đặt một câu hỏi để tìm hiểu qua một lần làm thử",
+          "movingOn": "Hãy dành một thử nghiệm ngắn cho đời sống riêng của mình. Một điều mới khiến bạn tò mò có thể cho ngày của bạn thêm một điểm để mong chờ."
+        }
       },
       "REVERSED": {
         "interpretation": "Bạn có thể mở nhiều việc mới rồi bỏ dở khi hết vui. Giữ một câu hỏi đủ cụ thể để biết mình muốn học gì từ lần thử này.",
-        "takeaway": "Chọn một thử nghiệm có điểm kết thúc vừa sức."
+        "takeaway": "Chọn một thử nghiệm có điểm kết thúc vừa sức.",
+        "guidance": {
+          "focus": "thói quen mở nhiều việc rồi khó theo đến cuối",
+          "action": "định mốc kết thúc một thử nghiệm trước khi bắt đầu việc mới",
+          "movingOn": "Nếu đã thử nhiều việc để lấp khoảng trống mà vẫn thấy mệt, hãy giữ lại một việc ngắn thật sự dễ chịu. Bạn có thể dừng khi đã đủ."
+        }
       }
     },
     "reflections": {
@@ -1062,11 +1392,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Hiệp Sĩ Gậy gợi năng lượng dồi dào và sẵn sàng lao vào việc mới. Bạn có thể dùng đà ấy để khởi động và đặt điểm dừng để còn sức theo đến cùng.",
-        "takeaway": "Dùng đà để bắt đầu rồi chọn một mốc kiểm tra tiến độ."
+        "takeaway": "Dùng đà để bắt đầu rồi chọn một mốc kiểm tra tiến độ.",
+        "guidance": {
+          "focus": "năng lượng giúp bạn đưa việc qua đoạn khởi động",
+          "action": "tận dụng hứng khởi để làm bước đầu rồi hẹn lúc kiểm tra đà",
+          "movingOn": "Bạn có thể dùng lúc có năng lượng để làm một việc giúp mình bước ra khỏi vòng nhớ. Hãy chọn việc có điểm dừng rõ để còn sức cho phần còn lại của ngày."
+        }
       },
       "REVERSED": {
         "interpretation": "Lúc nóng lòng, bạn dễ tiến nhanh hơn cam kết mình thực sự giữ được. Chậm lại một nhịp để cân việc sẽ phải làm sau lời đồng ý.",
-        "takeaway": "Kiểm tra khả năng theo đuổi trước khi hứa."
+        "takeaway": "Kiểm tra khả năng theo đuổi trước khi hứa.",
+        "guidance": {
+          "focus": "một cam kết chạy nhanh hơn khả năng giữ lời",
+          "action": "kiểm tra lịch và phần việc phải theo đuổi trước khi đồng ý",
+          "movingOn": "Khi muốn làm gì thật nhanh để thoát cảm giác buồn, hãy tự hỏi ngày mai mình có muốn giữ quyết định đó. Một lựa chọn tạm thời có thể hợp sức hơn."
+        }
       }
     },
     "reflections": {
@@ -1094,11 +1434,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Nữ Hoàng Gậy gợi sự tự tin ấm áp, nơi bạn có thể lên tiếng và chừa chỗ cho người khác cùng tỏa sáng. Hãy dùng sự hiện diện ấy để khuyến khích điều mình tin.",
-        "takeaway": "Nói rõ một thế mạnh của mình và tạo chỗ cho người khác góp sức."
+        "takeaway": "Nói rõ một thế mạnh của mình và tạo chỗ cho người khác góp sức.",
+        "guidance": {
+          "focus": "sự tự tin khi được thể hiện theo cách của mình",
+          "action": "nói điều bạn tin và hỏi ai muốn cùng góp một phần",
+          "movingOn": "Chọn một thứ khiến bạn thấy mình là mình, như một sở thích hay một cách ăn mặc bạn đã lâu ít dành chỗ. Giá trị đó vẫn ở bên bạn khi một mối quan hệ đổi thay."
+        }
       },
       "REVERSED": {
         "interpretation": "So sánh có thể khiến bạn co lại hoặc tự ép mình phải rực rỡ suốt ngày. Hãy chọn một không gian nơi bạn được thoải mái là mình.",
-        "takeaway": "Ghi nhận một thế mạnh mà bạn vẫn có ngay cả khi ít được chú ý."
+        "takeaway": "Ghi nhận một thế mạnh mà bạn vẫn có ngay cả khi ít được chú ý.",
+        "guidance": {
+          "focus": "áp lực phải nổi bật để thấy mình có giá trị",
+          "action": "chọn một nơi bạn có thể chia sẻ mà không phải gắng tỏ mình",
+          "movingOn": "Nếu thấy mình cần tỏ ra vui hay được chú ý để đỡ trống, hãy chọn một nơi bạn có thể ở với cảm xúc thật. Một người bạn biết lắng nghe cũng là một nơi như vậy."
+        }
       }
     },
     "reflections": {
@@ -1126,11 +1476,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Vua Gậy gợi tầm nhìn đi cùng trách nhiệm thực hiện. Một hướng đủ rõ sẽ giúp người khác tự góp cách làm và giúp bạn dành sức cho phần quan trọng.",
-        "takeaway": "Nêu đích đến rồi giao cho mỗi người khoảng tự chủ phù hợp."
+        "takeaway": "Nêu đích đến rồi giao cho mỗi người khoảng tự chủ phù hợp.",
+        "guidance": {
+          "focus": "đích đến có thể tập hợp những người khác nhau",
+          "action": "nêu kết quả mong muốn rồi cho người tham gia quyền chọn cách làm",
+          "movingOn": "Một dự định nhỏ của riêng bạn có thể giúp sự chú ý quay về phía trước. Hãy viết một điều mình muốn xây cho cuộc sống hiện tại, đủ gần để bắt đầu."
+        }
       },
       "REVERSED": {
         "interpretation": "Ý muốn tiến nhanh có thể khiến bạn áp nhịp của mình lên người khác. Hãy lắng nghe trở ngại trước khi đòi cam kết.",
-        "takeaway": "Hỏi người liên quan cần điều kiện gì để theo được kế hoạch."
+        "takeaway": "Hỏi người liên quan cần điều kiện gì để theo được kế hoạch.",
+        "guidance": {
+          "focus": "nhịp làm việc đang bị áp từ một phía",
+          "action": "hỏi người liên quan về trở ngại trước khi chốt thời hạn",
+          "movingOn": "Bạn có thể bớt ép mình phải nhanh chóng trở lại như xưa. Hãy chọn một nhịp vừa sức và đừng đặt hạn chót cho việc nguôi nhớ."
+        }
       }
     },
     "reflections": {
@@ -1158,11 +1518,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Át Cốc gợi cảm xúc vừa mở ra, như dòng nước bắt đầu đầy lại. Hãy nhận ra điều đem đến sự dịu dàng và cho mình đón nhận nó.",
-        "takeaway": "Để ý một nguồn quan tâm hoặc cảm hứng đang đến gần."
+        "takeaway": "Để ý một nguồn quan tâm hoặc cảm hứng đang đến gần.",
+        "guidance": {
+          "focus": "một nguồn cảm xúc mới khiến bạn mềm lòng",
+          "action": "chọn một cách giản dị để đón nhận và đáp lại sự quan tâm",
+          "movingOn": "Cảm xúc đang dâng cần một chỗ để được nhận ra. Bạn có thể viết vài dòng, khóc nếu muốn hoặc nghe một bản nhạc hợp với cảm xúc hôm nay."
+        }
       },
       "REVERSED": {
         "interpretation": "Cảm xúc có thể đầy đến mức bạn muốn giữ lại cho riêng mình. Bạn có thể chọn nơi an toàn để thừa nhận điều đang cảm thấy.",
-        "takeaway": "Ghi ra một cảm xúc mình thường vội gạt qua."
+        "takeaway": "Ghi ra một cảm xúc mình thường vội gạt qua.",
+        "guidance": {
+          "focus": "một cảm xúc chưa có chỗ được thừa nhận",
+          "action": "ghi vài dòng về cảm giác bạn hay gạt qua và điều nó nhắc mình cần",
+          "movingOn": "Nếu lâu nay vẫn giữ mọi điều trong lòng, hãy viết một cảm xúc bạn thường vội gạt đi. Bạn được quyền cảm thấy nó, kể cả khi chưa biết làm gì tiếp."
+        }
       }
     },
     "reflections": {
@@ -1190,11 +1560,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Hai Cốc gợi một cuộc gặp có sự hồi đáp từ hai phía. Sự kết nối sâu hơn khi mỗi người vừa được lắng nghe vừa có thể nêu điều mình cần.",
-        "takeaway": "Chọn một cuộc trao đổi mà hai bên cùng được nghe."
+        "takeaway": "Chọn một cuộc trao đổi mà hai bên cùng được nghe.",
+        "guidance": {
+          "focus": "sự hồi đáp từ cả hai phía",
+          "action": "dành một lượt nói và một lượt lắng nghe để hiểu hai nhu cầu",
+          "movingOn": "Bạn có thể nhớ sự hồi đáp mà hai người từng có. Thử tìm một kết nối đang hiện diện và có thể lắng nghe bạn hôm nay."
+        }
       },
       "REVERSED": {
         "interpretation": "Sự trao đổi có thể đã lệch về một phía hoặc mắc trong một hiểu lầm. Hãy nói về nhu cầu cụ thể trước khi đoán động cơ của nhau.",
-        "takeaway": "Hỏi một câu để kiểm tra sự hiểu nhau trước khi kết luận."
+        "takeaway": "Hỏi một câu để kiểm tra sự hiểu nhau trước khi kết luận.",
+        "guidance": {
+          "focus": "điểm lệch trong cách hai bên cho và nhận",
+          "action": "hỏi trực tiếp một nhu cầu trước khi tự đoán lý do người kia im lặng",
+          "movingOn": "Nếu thấy mình đã cho đi nhiều và nhận lại ít hơn điều mong đợi, hãy gọi tên nhu cầu đó. Nó có thể giúp bạn hiểu vì sao chuyện này vẫn còn nặng."
+        }
       }
     },
     "reflections": {
@@ -1222,11 +1602,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Ba Cốc gợi niềm vui khi có bạn bè chia sẻ cả việc nhỏ. Bạn có thể tìm lại cảm giác kết nối bằng một lời mời, một cuộc gọi hoặc lời chúc chân thành.",
-        "takeaway": "Chủ động chia sẻ một niềm vui nhỏ với bạn bè."
+        "takeaway": "Chủ động chia sẻ một niềm vui nhỏ với bạn bè.",
+        "guidance": {
+          "focus": "một niềm vui từng được bạn bè chia sẻ",
+          "action": "gửi một lời mời dễ thực hiện đến người bạn muốn gặp",
+          "movingOn": "Hãy thử tìm đến một người bạn khiến bạn thấy có thể nói thật. Một cuộc gặp ngắn hoặc cùng làm một việc thường ngày có thể giúp nỗi nhớ bớt lấn hết buổi tối."
+        }
       },
       "REVERSED": {
         "interpretation": "Ở giữa nhiều người vẫn có lúc thấy lạc lõng. Hãy tìm kiểu gặp gỡ nuôi bạn thay vì cố hiện diện ở tất cả mọi nơi.",
-        "takeaway": "Chọn một cuộc gặp nơi bạn có thể thoải mái nói thật."
+        "takeaway": "Chọn một cuộc gặp nơi bạn có thể thoải mái nói thật.",
+        "guidance": {
+          "focus": "cảm giác lạc lõng trong một cuộc gặp đông người",
+          "action": "chọn một dịp trò chuyện riêng với người khiến bạn thấy được lắng nghe",
+          "movingOn": "Ở chỗ đông người đôi khi vẫn thấy cô đơn. Bạn có thể chọn một người để nói riêng thay vì cố tham gia một buổi gặp quá sức mình."
+        }
       }
     },
     "reflections": {
@@ -1254,11 +1644,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Bốn Cốc gợi lúc những lựa chọn trước mắt đều có vẻ nhạt. Một khoảng dừng có thể giúp bạn phân biệt sự mệt mỏi nhất thời với việc đã thật sự hết hứng.",
-        "takeaway": "Nghỉ một nhịp rồi nhìn lại lời mời đang có trước mặt."
+        "takeaway": "Nghỉ một nhịp rồi nhìn lại lời mời đang có trước mặt.",
+        "guidance": {
+          "focus": "điều từng bị bỏ qua khi bạn thiếu hứng thú",
+          "action": "dừng một nhịp trước khi xem lại lời mời bạn chưa đáp",
+          "movingOn": "Khi nhiều thứ đều có vẻ nhạt, bạn có thể cho mình nghỉ một nhịp. Sau đó thử để ý một lời mời nhỏ dễ đáp lại, như đi mua đồ ăn cùng bạn."
+        }
       },
       "REVERSED": {
         "interpretation": "Bức màn thờ ơ có thể đang mỏng đi. Hãy để ý điều nhỏ vừa làm bạn quan tâm trở lại và thử đáp lại bằng một bước nhẹ.",
-        "takeaway": "Chọn một tín hiệu mới để chủ động đáp lại."
+        "takeaway": "Chọn một tín hiệu mới để chủ động đáp lại.",
+        "guidance": {
+          "focus": "một tín hiệu đang khơi lại hứng thú",
+          "action": "đáp lại một đề nghị nhỏ mà bạn có chút muốn tìm hiểu",
+          "movingOn": "Nếu có một điều vừa khiến bạn có chút hứng thú trở lại, hãy đáp lại bằng một bước nhỏ. Một khoảnh khắc quan tâm mới có thể cùng tồn tại với nỗi nhớ cũ."
+        }
       }
     },
     "reflections": {
@@ -1286,11 +1686,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Năm Cốc gợi nỗi hụt hẫng khi sự chú ý dồn vào phần đã mất. Hãy cho phép mình tiếc và nhìn xem điều gì vẫn còn để nâng đỡ bạn.",
-        "takeaway": "Gọi tên điều đáng tiếc và một nguồn nâng đỡ vẫn còn."
+        "takeaway": "Gọi tên điều đáng tiếc và một nguồn nâng đỡ vẫn còn.",
+        "guidance": {
+          "focus": "phần bạn vẫn còn bên cạnh khi có một mất mát",
+          "action": "viết điều đáng tiếc và một nguồn nâng đỡ bạn có thể dựa vào hôm nay",
+          "movingOn": "Bạn có thể tiếc điều đã mất và để ý điều vẫn còn ở bên mình. Chọn một người hoặc một nếp nhỏ giúp bạn thấy có chỗ tựa trong hôm nay."
+        }
       },
       "REVERSED": {
         "interpretation": "Bạn có thể đã sẵn sàng rời khỏi vòng tự trách. Một hành động nhỏ hướng về hiện tại giúp bạn dùng lại phần năng lượng từng dành cho nuối tiếc.",
-        "takeaway": "Chọn một việc của hôm nay mà bạn vẫn muốn chăm chút."
+        "takeaway": "Chọn một việc của hôm nay mà bạn vẫn muốn chăm chút.",
+        "guidance": {
+          "focus": "khoảng trống còn lại sau vòng tự trách",
+          "action": "quay lại một hoạt động bạn từng thích và quan sát cảm giác của mình",
+          "movingOn": "Khi đã mỏi vì trách chính mình, hãy chọn một việc nhẹ của hiện tại để chăm chút. Bạn có thể quay lại việc đó mỗi khi đầu óc lại đi về chuyện cũ."
+        }
       }
     },
     "reflections": {
@@ -1318,11 +1728,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Sáu Cốc mang ký ức về những cử chỉ đơn sơ và thân thuộc. Bạn có thể lấy sự ấm áp từ chuyện xưa để chăm một điều đang có hôm nay.",
-        "takeaway": "Đem một điều tử tế từ ký ức vào hiện tại."
+        "takeaway": "Đem một điều tử tế từ ký ức vào hiện tại.",
+        "guidance": {
+          "focus": "cử chỉ giản dị từng đem lại cảm giác thân thuộc",
+          "action": "đưa một điều tử tế từ kỷ niệm vào một việc có thể làm hôm nay",
+          "movingOn": "Ký ức thân thuộc có thể còn ấm dù mối quan hệ đã đổi. Bạn có thể giữ một kỷ niệm đẹp và tìm một cách giản dị để đem sự tử tế đó vào hôm nay."
+        }
       },
       "REVERSED": {
         "interpretation": "Hoài niệm đôi khi làm quá khứ có vẻ đẹp hơn lúc nó thật sự xảy ra. Hãy nhìn xem nhu cầu của bạn đã đổi thế nào kể từ ngày đó.",
-        "takeaway": "Giữ một phần đẹp của ký ức và xem lại một kỳ vọng cũ."
+        "takeaway": "Giữ một phần đẹp của ký ức và xem lại một kỳ vọng cũ.",
+        "guidance": {
+          "focus": "kỳ vọng cũ nảy ra từ phần đẹp nhất của ký ức",
+          "action": "tách điều bạn nhớ khỏi nhu cầu của mình bây giờ",
+          "movingOn": "Khi ký ức thường hiện lên ở những đoạn đẹp nhất, hãy nhớ lại mình từng cần gì trong cả câu chuyện. Điều bạn cần hôm nay có thể đã khác."
+        }
       }
     },
     "reflections": {
@@ -1350,11 +1770,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Bảy Cốc gợi nhiều khả năng hấp dẫn cùng hiện ra. Hãy giữ chỗ cho trí tưởng tượng và so điều mình mong với những gì từng lựa chọn thực tế đòi hỏi.",
-        "takeaway": "Đưa một lựa chọn hấp dẫn qua tiêu chí có thể kiểm chứng."
+        "takeaway": "Đưa một lựa chọn hấp dẫn qua tiêu chí có thể kiểm chứng.",
+        "guidance": {
+          "focus": "sức hút của các khả năng còn trên giấy",
+          "action": "chọn hai phương án và kiểm tra thời gian hoặc nguồn lực chúng cần",
+          "movingOn": "Nếu đang tưởng tượng nhiều cách chuyện cũ có thể đổi khác, hãy chọn một điều đang thực sự xảy ra hôm nay để quay về. Bạn có thể bắt đầu từ việc đó."
+        }
       },
       "REVERSED": {
         "interpretation": "Khi lựa chọn quá nhiều, bạn có thể muốn loại bớt để lấy lại sự sáng rõ. Bắt đầu từ điều không đáp ứng một nhu cầu thiết yếu.",
-        "takeaway": "Bỏ một phương án đẹp trên giấy nhưng thiếu điều bạn cần."
+        "takeaway": "Bỏ một phương án đẹp trên giấy nhưng thiếu điều bạn cần.",
+        "guidance": {
+          "focus": "cơ hội thu hẹp danh sách để bớt rối",
+          "action": "gạch một lựa chọn thiếu điều kiện thiết yếu dù trông hấp dẫn",
+          "movingOn": "Để bớt rối, hãy để sang một bên kịch bản bạn chưa có dữ kiện. Chọn một việc nhỏ bạn có thể tự kiểm tra hoặc thử ngay."
+        }
       }
     },
     "reflections": {
@@ -1382,11 +1812,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Tám Cốc gợi việc rời một điều đã hết nuôi dưỡng bạn dù trong đó có nhiều công sức. Bạn có thể đi tìm điều phù hợp hơn với mình hiện tại.",
-        "takeaway": "Nói rõ bạn muốn đi tới đâu trước khi quyết định rời đi."
+        "takeaway": "Nói rõ bạn muốn đi tới đâu trước khi quyết định rời đi.",
+        "guidance": {
+          "focus": "điều không còn đem lại ý nghĩa như trước",
+          "action": "viết ra mình muốn tìm điều gì ở một hướng khác",
+          "movingOn": "Bạn có thể vẫn trân trọng những gì từng có và chọn làm một điều nuôi mình ở chặng hiện tại. Thử dành một khoảng trong ngày cho nếp sống của riêng bạn."
+        }
       },
       "REVERSED": {
         "interpretation": "Ở lại có thể là lựa chọn có chủ ý hoặc thói quen vì sợ bắt đầu lại. Hãy tách lý do còn đáng ở khỏi phần chỉ khiến mình ngại đổi.",
-        "takeaway": "Viết một lý do thật sự đáng ở lại hoặc rời đi."
+        "takeaway": "Viết một lý do thật sự đáng ở lại hoặc rời đi.",
+        "guidance": {
+          "focus": "lý do đáng để tiếp tục hoặc đổi hướng",
+          "action": "ghi một lý do thực sự đáng ở lại và một điều bạn đang ngại thay đổi",
+          "movingOn": "Nếu còn níu vì ngại thay đổi, hãy viết điều đáng giữ và điều mình sợ mất. Gọi tên hai phần đó có thể giúp bạn chọn một bước vừa sức."
+        }
       }
     },
     "reflections": {
@@ -1414,11 +1854,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Chín Cốc gợi sự hài lòng khi dừng lại để nhận điều đang có. Niềm vui dễ thấy hơn khi bạn gọi tên nó bằng một trải nghiệm thật cụ thể.",
-        "takeaway": "Dành thời gian tận hưởng một điều đang làm bạn thấy đủ."
+        "takeaway": "Dành thời gian tận hưởng một điều đang làm bạn thấy đủ.",
+        "guidance": {
+          "focus": "niềm vui từ một điều bạn từng mong có",
+          "action": "dành một khoảng ngắn để tận hưởng kết quả đang có ngay trước mắt",
+          "movingOn": "Hãy để mình tận hưởng một niềm vui không cần ai xác nhận, như món ăn bạn thích hay một buổi đi bộ yên. Niềm vui nhỏ vẫn có chỗ khi bạn đang buồn."
+        }
       },
       "REVERSED": {
         "interpretation": "Một phần thưởng dễ thấy đôi khi chưa chạm tới điều bạn thực sự cần. Thử nhận ra khi nào sự thỏa mãn đến từ bên trong và khi nào chỉ qua nhanh.",
-        "takeaway": "Chọn phần thưởng đáp ứng đúng điều bạn đang thiếu."
+        "takeaway": "Chọn phần thưởng đáp ứng đúng điều bạn đang thiếu.",
+        "guidance": {
+          "focus": "nhu cầu thật nằm sau một phần thưởng chóng qua",
+          "action": "chọn một cách tự thưởng có thể đáp ứng đúng điều mình đang thiếu",
+          "movingOn": "Một thứ làm dịu ngay có thể chỉ giúp một lúc. Hãy tự hỏi mình đang cần được nghe, được nghỉ hay được ở cạnh ai để chọn cách chăm đúng hơn."
+        }
       }
     },
     "reflections": {
@@ -1446,11 +1896,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Mười Cốc gợi cảm giác bình yên khi thấy mình được nâng đỡ trong một cộng đồng gần gũi. Những thói quen nhỏ cùng nhau thường làm nên cảm giác ấy.",
-        "takeaway": "Chăm một thói quen chung làm mọi người thấy có chỗ thuộc về."
+        "takeaway": "Chăm một thói quen chung làm mọi người thấy có chỗ thuộc về.",
+        "guidance": {
+          "focus": "nếp sinh hoạt từng làm bạn thấy có chỗ thuộc về",
+          "action": "thử một hoạt động chung mà mỗi người đều muốn góp vào",
+          "movingOn": "Nỗi nhớ có thể mạnh vì bạn từng có một cảm giác thuộc về. Hãy dành thời gian cho một nơi hoặc một nhóm người vẫn khiến mình thấy được đón nhận."
+        }
       },
       "REVERSED": {
         "interpretation": "Hình ảnh về sự hòa thuận có thể che nhu cầu khác nhau bên trong. Hãy làm rõ điều gì khiến từng người cảm thấy được kể đến.",
-        "takeaway": "Hỏi từng người cần điều gì để thấy thoải mái hơn khi ở cùng nhau."
+        "takeaway": "Hỏi từng người cần điều gì để thấy thoải mái hơn khi ở cùng nhau.",
+        "guidance": {
+          "focus": "nhu cầu bị che dưới bề ngoài hòa thuận",
+          "action": "hỏi từng người một điều khiến họ thoải mái hơn khi ở cùng nhau",
+          "movingOn": "Nếu đang tiếc hình dung về tương lai chung, hãy gọi tên một nhu cầu đứng sau nó. Chọn một nơi bạn vẫn có thể vun điều đó, như bạn bè hoặc gia đình."
+        }
       }
     },
     "reflections": {
@@ -1478,11 +1938,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Tiểu Đồng Cốc gợi một lời nhắn dịu dàng hoặc ý tưởng đến từ chỗ bất ngờ. Hãy cho sự tò mò với cảm xúc một lối ra bằng một câu nói hoặc nét vẽ.",
-        "takeaway": "Bày tỏ một cảm xúc bằng cách đơn giản và vừa sức."
+        "takeaway": "Bày tỏ một cảm xúc bằng cách đơn giản và vừa sức.",
+        "guidance": {
+          "focus": "một cảm xúc đến từ chỗ bất ngờ",
+          "action": "diễn đạt điều vừa cảm thấy bằng một lời nhắn hoặc một nét phác",
+          "movingOn": "Bạn có thể bày tỏ nỗi nhớ bằng một câu viết, một nét vẽ hoặc một ghi chú giữ riêng. Cho cảm xúc một lối ra trước khi quyết định chia sẻ với ai."
+        }
       },
       "REVERSED": {
         "interpretation": "Nhạy cảm có thể khiến bạn rút vào tưởng tượng hoặc giữ mãi một lời chưa nói. Hãy bắt đầu ở nơi có thể chia sẻ nhẹ nhàng.",
-        "takeaway": "Chọn một người đáng tin để tập nói về điều mình cảm thấy."
+        "takeaway": "Chọn một người đáng tin để tập nói về điều mình cảm thấy.",
+        "guidance": {
+          "focus": "câu chuyện bạn đang tưởng tượng từ một tín hiệu nhỏ",
+          "action": "đem một câu hỏi nhẹ nhàng tới người có thể trả lời trực tiếp",
+          "movingOn": "Nếu một tín hiệu nhỏ đang làm bạn tưởng tượng ra cả câu chuyện, hãy viết riêng phần mình quan sát được. Đặt phần suy đoán sang bên để đầu óc nhẹ hơn."
+        }
       }
     },
     "reflections": {
@@ -1510,11 +1980,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Hiệp Sĩ Cốc gợi bước tiến theo điều bạn coi trọng về cảm xúc. Một lời mời chân thành có sức nặng khi đi cùng thời gian và hành động thực tế.",
-        "takeaway": "Đi cùng lời mời bằng một việc bạn có thể giữ lời."
+        "takeaway": "Đi cùng lời mời bằng một việc bạn có thể giữ lời.",
+        "guidance": {
+          "focus": "thiện chí thể hiện qua một lời mời",
+          "action": "đặt một thời gian cụ thể cho việc bạn chủ động đề nghị",
+          "movingOn": "Hãy đem một phần sự dịu dàng từng muốn dành cho người ấy về cho mình. Bạn có thể thực hiện một việc chăm mình ở thời điểm rõ ràng trong ngày."
+        }
       },
       "REVERSED": {
         "interpretation": "Hình dung lãng mạn có thể chạy xa hơn sự hiểu nhau hoặc khả năng thực hiện. Hãy nhìn cách mình và người khác đáp lại sau lời nói đẹp.",
-        "takeaway": "Đối chiếu một lời hứa với cách nó được thực hiện."
+        "takeaway": "Đối chiếu một lời hứa với cách nó được thực hiện.",
+        "guidance": {
+          "focus": "khoảng cách giữa hình dung lãng mạn và việc giữ lời",
+          "action": "nhìn lại cách một lời hứa được thực hiện trước khi dựa vào nó",
+          "movingOn": "Nếu điều bạn nhớ là hình dung về người ấy, hãy nhớ cả cách các lời hứa từng được thực hiện. Điều mình mong và điều từng xảy ra đều đáng được nhìn rõ."
+        }
       }
     },
     "reflections": {
@@ -1542,11 +2022,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Nữ Hoàng Cốc gợi khả năng lắng nghe sâu và giữ chỗ cho cảm xúc. Sự thấu cảm sẽ bền hơn khi bạn biết đâu là phần mình có thể nâng đỡ.",
-        "takeaway": "Lắng nghe một người trong giới hạn bạn đủ sức giữ."
+        "takeaway": "Lắng nghe một người trong giới hạn bạn đủ sức giữ.",
+        "guidance": {
+          "focus": "sự lắng nghe có thể nâng đỡ cả hai",
+          "action": "cho một người thời gian nói trong giới hạn bạn đủ sức giữ",
+          "movingOn": "Bạn có thể lắng nghe nỗi buồn của mình như cách lắng nghe một người bạn. Nếu muốn chia sẻ, chọn người có thể ở cạnh bạn trong cảm xúc ấy."
+        }
       },
       "REVERSED": {
         "interpretation": "Bạn có thể đang ôm cảm xúc của người khác như trách nhiệm của mình. Dành một khoảng riêng để hiểu điều thuộc về bạn và điều cần gửi lại cho họ.",
-        "takeaway": "Đặt lại ranh giới giữa sự quan tâm và việc chịu thay."
+        "takeaway": "Đặt lại ranh giới giữa sự quan tâm và việc chịu thay.",
+        "guidance": {
+          "focus": "phần cảm xúc của người khác bạn đang ôm thay",
+          "action": "chọn một lúc yên để nhận ra điều gì thuộc trách nhiệm của chính mình",
+          "movingOn": "Bạn có thể trả lại phần cảm xúc của người ấy cho họ. Hỏi mình đang cảm thấy gì và cần gì hôm nay trước khi nghĩ cách làm họ ổn."
+        }
       }
     },
     "reflections": {
@@ -1574,11 +2064,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Vua Cốc gợi sự bình tĩnh giữa cảm xúc đang chuyển động. Bạn có thể công nhận cảm giác của mình và chọn cách phản hồi khi đã đủ vững.",
-        "takeaway": "Gọi tên cảm xúc trước khi chọn cách trả lời."
+        "takeaway": "Gọi tên cảm xúc trước khi chọn cách trả lời.",
+        "guidance": {
+          "focus": "một lần bạn đã đáp lại cảm xúc bằng sự bình tĩnh",
+          "action": "gọi tên điều mình cảm thấy trước khi trả lời một câu khó",
+          "movingOn": "Bạn có thể công nhận nỗi nhớ rồi chọn cách phản hồi khi đã bình tĩnh hơn. Một khoảng dừng trước khi đọc hoặc gửi tin nhắn là bước vừa sức."
+        }
       },
       "REVERSED": {
         "interpretation": "Bề ngoài điềm tĩnh đôi khi giấu việc đã dồn nén quá lâu. Hãy tìm cách nói thẳng và nhẹ về điều mình chưa sẵn sàng chia sẻ trước đây.",
-        "takeaway": "Nói ra một nhu cầu trước khi nó tích thành bực bội."
+        "takeaway": "Nói ra một nhu cầu trước khi nó tích thành bực bội.",
+        "guidance": {
+          "focus": "một nhu cầu nằm sau vẻ ngoài điềm tĩnh",
+          "action": "nói nhu cầu bằng một câu bắt đầu từ trải nghiệm của mình",
+          "movingOn": "Nếu đã gắng giữ vẻ bình thản quá lâu, hãy nói về một nhu cầu cụ thể với người mình tin. Bạn được phép cần được lắng nghe trong lúc này."
+        }
       }
     },
     "reflections": {
@@ -1606,11 +2106,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Át Kiếm gợi một ý nghĩ đủ sắc để tách điều cốt lõi khỏi phần nhiễu. Khi nói được vấn đề bằng lời giản dị, bạn dễ biết nên làm gì tiếp.",
-        "takeaway": "Viết vấn đề chính thành một câu rõ ràng."
+        "takeaway": "Viết vấn đề chính thành một câu rõ ràng.",
+        "guidance": {
+          "focus": "một dữ kiện từng làm sáng rõ chuyện rối",
+          "action": "viết câu hỏi cần trả lời trong một câu dễ hiểu",
+          "movingOn": "Hãy viết một câu thật đơn giản về điều bạn đang trải qua. Khi gọi đúng tên phần khó nhất, bạn có thể chọn một việc nhỏ hợp với nó."
+        }
       },
       "REVERSED": {
         "interpretation": "Trí óc có thể đang bận đến mức vội xem một giả định là sự thật. Hãy thử kiểm tra cách hiểu trước khi nói hoặc quyết định dứt khoát.",
-        "takeaway": "Xác nhận một dữ kiện trước khi hành động theo kết luận của mình."
+        "takeaway": "Xác nhận một dữ kiện trước khi hành động theo kết luận của mình.",
+        "guidance": {
+          "focus": "giả định bạn có thể đã xem như sự thật",
+          "action": "tìm nguồn thông tin trực tiếp cho nhận định quan trọng nhất",
+          "movingOn": "Nếu có một giả định đang làm bạn đau, hãy tách nó khỏi điều bạn đã trực tiếp biết. Bạn có thể để điều chưa rõ ở đó mà chưa cần tìm hết câu trả lời."
+        }
       }
     },
     "reflections": {
@@ -1638,11 +2148,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Hai Kiếm gợi thế cân bằng tạm thời giữa hai lựa chọn khó. Khi đã liệt kê điều chưa biết, bạn có thể kiểm tra thông tin ảnh hưởng nhất đến quyết định.",
-        "takeaway": "Chọn một thông tin cần xác minh trước khi quyết định."
+        "takeaway": "Chọn một thông tin cần xác minh trước khi quyết định.",
+        "guidance": {
+          "focus": "điều khiến hai lựa chọn khó cân nhắc",
+          "action": "xác nhận một thông tin có thể làm bạn nghiêng về một hướng",
+          "movingOn": "Nếu đang phân vân có nên liên lạc, hãy ghi một việc bạn cần biết trước khi chọn. Trong thời gian đó, bạn vẫn có thể cho mình một buổi tối yên."
+        }
       },
       "REVERSED": {
         "interpretation": "Việc để lâu có thể làm hai lựa chọn khó hơn hoặc khiến người khác chọn hộ bạn. Chấp nhận một phần chưa chắc chắn và định thời điểm xem lại.",
-        "takeaway": "Đặt một mốc để đưa ra lựa chọn với thông tin đang có."
+        "takeaway": "Đặt một mốc để đưa ra lựa chọn với thông tin đang có.",
+        "guidance": {
+          "focus": "cái giá của việc để quyết định treo quá lâu",
+          "action": "đặt ngày chốt và nói mốc đó cho người đang chờ",
+          "movingOn": "Việc để quyết định treo có thể làm bạn mệt thêm. Bạn có thể đặt một mốc để nhìn lại tình hình và chọn bằng những gì mình biết lúc đó."
+        }
       }
     },
     "reflections": {
@@ -1670,11 +2190,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Ba Kiếm gợi nỗi đau khi một sự thật hoặc lời nói khó chạm tới bạn. Gọi đúng tên điều làm mình buồn là một bước để xử lý nó.",
-        "takeaway": "Tách điều đã xảy ra khỏi lời tự trách đang theo sau."
+        "takeaway": "Tách điều đã xảy ra khỏi lời tự trách đang theo sau.",
+        "guidance": {
+          "focus": "lời nói hoặc sự thật từng khiến bạn chạnh lòng",
+          "action": "viết lại sự kiện theo trình tự rồi để riêng phần tự trách",
+          "movingOn": "Nỗi đau có lý do để ở đó. Gọi tên một việc đã làm mình đau và tìm một người có thể nghe câu đó mà bạn thấy đủ an toàn."
+        }
       },
       "REVERSED": {
         "interpretation": "Nỗi buồn đang có thể dịu đi từng phần. Hãy cho mình thời gian và chọn cách diễn đạt giúp bạn nghe lại câu chuyện với sự tử tế.",
-        "takeaway": "Nói về điều đã đau theo cách bớt gay gắt với mình."
+        "takeaway": "Nói về điều đã đau theo cách bớt gay gắt với mình.",
+        "guidance": {
+          "focus": "cách kể lại một nỗi buồn bằng giọng nhẹ hơn",
+          "action": "chia sẻ một điều còn làm bạn đau với người có thể lắng nghe bình tĩnh",
+          "movingOn": "Nếu đang tự kể chuyện bằng lời rất nặng với mình, hãy thử kể lại như đang nói về một người bạn. Bạn có thể giữ sự thành thật và làm giọng kể dịu hơn."
+        }
       }
     },
     "reflections": {
@@ -1702,11 +2232,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Bốn Kiếm gợi khoảng nghỉ sau thời gian căng. Lùi lại đủ lâu để ngủ, yên tĩnh hoặc đổi nhịp có thể giúp bạn trở lại với suy nghĩ rõ hơn.",
-        "takeaway": "Bảo vệ một khoảng nghỉ có thời điểm bắt đầu và kết thúc."
+        "takeaway": "Bảo vệ một khoảng nghỉ có thời điểm bắt đầu và kết thúc.",
+        "guidance": {
+          "focus": "khoảng nghỉ từng giúp bạn nghĩ sáng hơn",
+          "action": "giữ một khoảng trống thật trong lịch rồi hẹn lúc quay lại",
+          "movingOn": "Bạn có thể nghỉ trước khi tiếp tục phân tích chuyện cũ. Tìm một khoảng yên hoặc một giờ ngủ đều để cho mình sức quay về ngày mai."
+        }
       },
       "REVERSED": {
         "interpretation": "Bạn có thể đang bồn chồn vì nghỉ chưa đủ hoặc đã trì hoãn quay lại quá lâu. Kiểm tra mình cần phục hồi thêm hay cần một bước trở lại thật nhẹ.",
-        "takeaway": "Chọn nhịp quay lại phù hợp với sức hiện tại."
+        "takeaway": "Chọn nhịp quay lại phù hợp với sức hiện tại.",
+        "guidance": {
+          "focus": "nhịp trở lại sau thời gian chờ hoặc nghỉ",
+          "action": "bắt đầu lại bằng một việc đơn giản vừa với sức hôm nay",
+          "movingOn": "Nếu đã nghỉ lâu, hãy trở lại bằng một việc dễ nhất trong ngày. Một bữa ăn đơn giản hay một đoạn đi bộ là đủ cho lần đầu."
+        }
       }
     },
     "reflections": {
@@ -1734,11 +2274,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Năm Kiếm gợi một cuộc hơn thua có thể làm mất nhiều hơn phần thắng. Hãy cân giá của việc tiếp tục với điều bạn thật sự muốn bảo vệ.",
-        "takeaway": "Quyết định bạn muốn giải quyết vấn đề nào trước khi tranh phần đúng."
+        "takeaway": "Quyết định bạn muốn giải quyết vấn đề nào trước khi tranh phần đúng.",
+        "guidance": {
+          "focus": "cái giá từng phải trả cho một lần hơn thua",
+          "action": "nêu kết quả chung bạn muốn đạt trước khi bàn ai đúng",
+          "movingOn": "Nếu trong đầu cứ diễn lại việc ai đúng ai sai, hãy tự hỏi cuộc tranh cãi ấy đang lấy đi điều gì của mình. Bạn có thể dành phần sức còn lại cho điều thiết yếu hôm nay."
+        }
       },
       "REVERSED": {
         "interpretation": "Sự căng thẳng có thể nguội bớt nếu một người chịu gọi tên phần mình đã làm. Bạn có thể chọn sửa một điều hoặc rời khỏi vòng tranh cãi.",
-        "takeaway": "Thừa nhận một phần mình có thể sửa và đề xuất bước dừng."
+        "takeaway": "Thừa nhận một phần mình có thể sửa và đề xuất bước dừng.",
+        "guidance": {
+          "focus": "phần căng thẳng có thể hạ xuống bằng một lời thừa nhận",
+          "action": "nhận phần mình có thể sửa rồi đề xuất điểm dừng cuộc tranh cãi",
+          "movingOn": "Bạn có thể thừa nhận phần mình muốn làm khác và dừng cuộc tranh cãi trong đầu ở đó. Một lời ghi riêng cũng là cách khép dần."
+        }
       }
     },
     "reflections": {
@@ -1766,11 +2316,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Sáu Kiếm gợi chuyển từ vùng nước động sang nhịp bình hơn. Bạn có thể mang theo kinh nghiệm cũ trong khi để lại những va chạm đã qua.",
-        "takeaway": "Chọn một bước chuyển êm và giữ theo điều bạn đã học."
+        "takeaway": "Chọn một bước chuyển êm và giữ theo điều bạn đã học.",
+        "guidance": {
+          "focus": "kinh nghiệm giúp bạn đi qua một đoạn khó",
+          "action": "chọn người có thể đỡ một phần việc trong giai đoạn chuyển tiếp",
+          "movingOn": "Hãy chuyển đi từng đoạn nhỏ khỏi những nếp gắn với người ấy. Bạn có thể mang theo bài học cũ và nhờ một người đi cùng trong thời gian chuyển nhịp."
+        }
       },
       "REVERSED": {
         "interpretation": "Một chuyển đổi có thể chậm vì bạn còn một cam kết chưa khép. Hãy xác định điều cần làm xong trước khi thấy mình thật sự rời bến.",
-        "takeaway": "Xử lý một đầu việc còn níu bạn ở bước cũ."
+        "takeaway": "Xử lý một đầu việc còn níu bạn ở bước cũ.",
+        "guidance": {
+          "focus": "một đầu mối cũ đang níu bước chuyển",
+          "action": "làm rõ phần bàn giao còn dang dở và ai có thể nhận nó",
+          "movingOn": "Nếu một việc cũ vẫn đang níu bạn, hãy gọi tên nó và xử lý phần mình có thể. Một việc nhỏ được sắp xếp xong có thể làm ngày nhẹ đi."
+        }
       }
     },
     "reflections": {
@@ -1798,11 +2358,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Bảy Kiếm gợi việc chọn cách đi kín đáo hoặc đi vòng. Hãy phân biệt giữ riêng một điều chính đáng với bỏ qua thông tin mà người liên quan cần biết.",
-        "takeaway": "Xác định điều cần giữ riêng và điều nên nói rõ với người liên quan."
+        "takeaway": "Xác định điều cần giữ riêng và điều nên nói rõ với người liên quan.",
+        "guidance": {
+          "focus": "giới hạn giữa sự kín đáo và thiếu thông tin",
+          "action": "viết ra ai cần biết điều gì để tự quyết đúng phần họ",
+          "movingOn": "Bạn có quyền giữ riêng điều chưa muốn kể. Chọn một phần đang làm mình nặng để chia sẻ với một người biết lắng nghe, nếu thấy sẵn sàng."
+        }
       },
       "REVERSED": {
         "interpretation": "Chuyện né nói có thể đang trở thành gánh nặng. Chọn một cách giải thích trung thực và chịu trách nhiệm cho phần đã giấu hoặc bỏ sót.",
-        "takeaway": "Chủ động nói về một điều cần được làm rõ."
+        "takeaway": "Chủ động nói về một điều cần được làm rõ.",
+        "guidance": {
+          "focus": "một việc đang nặng lên vì chưa được nói ra",
+          "action": "chọn thời gian và người thích hợp để giải thích điều bạn đã bỏ sót",
+          "movingOn": "Nếu giữ một chuyện trong đầu đã lâu khiến bạn mệt, hãy thử nói đúng một câu về chuyện đó. Bạn có thể chọn người nghe và mức chi tiết mình thấy an toàn."
+        }
       }
     },
     "reflections": {
@@ -1830,11 +2400,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Tám Kiếm gợi cảm giác bị vây bởi giới hạn. Nhìn từng rào cản riêng có thể cho thấy đâu là quy định thật và đâu là điều mình còn thử được.",
-        "takeaway": "Phân biệt một giới hạn có thật với một giả định của mình."
+        "takeaway": "Phân biệt một giới hạn có thật với một giả định của mình.",
+        "guidance": {
+          "focus": "ranh giới giữa giới hạn thật và giả định",
+          "action": "kiểm chứng một rào cản bằng một câu hỏi gửi đúng người",
+          "movingOn": "Khi thấy mình mắc kẹt trong ký ức, hãy tách điều đang giới hạn bạn thật sự khỏi điều bạn đang đoán. Chọn một việc nhỏ vẫn nằm trong quyền mình quyết."
+        }
       },
       "REVERSED": {
         "interpretation": "Bạn có thể bắt đầu thấy một khoảng trống giữa các rào cản. Tìm sự trợ giúp hoặc thử bước nhỏ vào phần bạn có quyền chọn.",
-        "takeaway": "Thử một lựa chọn nhỏ từng nghĩ mình không có."
+        "takeaway": "Thử một lựa chọn nhỏ từng nghĩ mình không có.",
+        "guidance": {
+          "focus": "khoảng trống cho một lựa chọn tưởng chừng chưa từng có",
+          "action": "thử một việc rất nhỏ nằm trong phần bạn được phép quyết định",
+          "movingOn": "Có thể bạn đang thấy một khoảng trống để làm khác đi. Thử một lựa chọn dễ đảo lại, như đổi nơi ngồi trong giờ mình thường đọc tin nhắn cũ."
+        }
       }
     },
     "reflections": {
@@ -1862,11 +2442,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Chín Kiếm gợi đêm dài khi suy nghĩ lặp lại. Viết điều đang lo và điều đã biết có thể giúp bạn nhìn rõ phần việc đáng xử lý lúc sáng.",
-        "takeaway": "Ghi lại một nỗi lo và thời điểm bạn sẽ xem nó trong ngày."
+        "takeaway": "Ghi lại một nỗi lo và thời điểm bạn sẽ xem nó trong ngày.",
+        "guidance": {
+          "focus": "nỗi lo hay lặp lại khi bạn ít thông tin",
+          "action": "ghi một điều đang lo và hẹn giờ xem lại khi đầu óc tỉnh hơn",
+          "movingOn": "Nếu nỗi nhớ thường nặng nhất vào đêm, hãy ghi điều đang lo rồi hẹn sáng xem lại. Bạn có thể dành phần còn lại của buổi tối cho một việc giúp mình nghỉ."
+        }
       },
       "REVERSED": {
         "interpretation": "Bạn có thể bắt đầu nhìn một nỗi lo dưới ánh sáng dịu hơn. Chia sẻ nó với người đáng tin có thể cho bạn thêm một góc nhìn.",
-        "takeaway": "Nói về một nỗi lo thay vì tự lặp lại nó trong đầu."
+        "takeaway": "Nói về một nỗi lo thay vì tự lặp lại nó trong đầu.",
+        "guidance": {
+          "focus": "phần lo âu có thể nhẹ bớt khi được chia sẻ",
+          "action": "nhờ người đáng tin cùng đối chiếu điều đang lo với điều đã biết",
+          "movingOn": "Một nỗi lo có thể nhẹ hơn khi có người lắng nghe. Bạn có thể nhắn một câu rằng mình đang có một buổi tối khó và cần được ở cạnh."
+        }
       }
     },
     "reflections": {
@@ -1894,11 +2484,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Mười Kiếm gợi một cách làm đã cạn đường. Việc thừa nhận đã tới điểm dừng có thể giải phóng sức cho phần cần thu dọn và bắt đầu lại.",
-        "takeaway": "Xác định phần đã kết thúc để thôi dồn thêm sức vào đó."
+        "takeaway": "Xác định phần đã kết thúc để thôi dồn thêm sức vào đó.",
+        "guidance": {
+          "focus": "thời điểm một cách làm thực sự đã tới điểm dừng",
+          "action": "gạch bỏ một việc không còn cơ sở tiếp tục và dành sức cho phần đang cần thu dọn",
+          "movingOn": "Bạn có thể thừa nhận một cách cũ đã đi tới điểm dừng mà vẫn cho mình thời gian buồn. Hãy dành sức còn lại cho một nhu cầu thiết yếu hôm nay."
+        }
       },
       "REVERSED": {
         "interpretation": "Sau một kết thúc khó, việc hồi phục có thể chậm hơn kỳ vọng. Hãy chọn một dấu hiệu nhỏ cho thấy bạn đang lấy lại nhịp.",
-        "takeaway": "Theo dõi một việc nhỏ giúp bạn ổn định ngày hôm nay."
+        "takeaway": "Theo dõi một việc nhỏ giúp bạn ổn định ngày hôm nay.",
+        "guidance": {
+          "focus": "dấu hiệu nhỏ cho thấy nhịp sống đang trở lại",
+          "action": "chọn một nếp sinh hoạt đơn giản để giữ trong vài ngày tới",
+          "movingOn": "Nhịp sống thường quay lại bằng những dấu hiệu nhỏ. Để ý một việc hôm nay dễ làm hơn hôm trước, dù nỗi nhớ vẫn còn."
+        }
       }
     },
     "reflections": {
@@ -1926,11 +2526,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Tiểu Đồng Kiếm gợi một người ham hỏi và quan sát nhanh. Sự tò mò có giá trị khi bạn kiểm tra nguồn và cho người khác thời gian trả lời.",
-        "takeaway": "Đặt một câu hỏi rõ và xem nguồn trước khi chuyển lời."
+        "takeaway": "Đặt một câu hỏi rõ và xem nguồn trước khi chuyển lời.",
+        "guidance": {
+          "focus": "sức mạnh của một câu hỏi có nguồn rõ",
+          "action": "hỏi thêm một câu và xem nguồn trực tiếp trước khi chuyển thông tin",
+          "movingOn": "Khi tâm trí muốn tìm thêm thông tin về người ấy, hãy hỏi việc đó sẽ giúp mình hiểu gì. Bạn có thể dành sự tò mò cho một thứ của mình trong ngày."
+        }
       },
       "REVERSED": {
         "interpretation": "Muốn biết mọi chuyện ngay có thể dẫn đến tin đồn hoặc lời nói hấp tấp. Tạm giữ một thông tin chưa được xác nhận cho đến khi bạn hiểu nó hơn.",
-        "takeaway": "Kiểm tra thông tin trước khi chia sẻ hoặc bình luận."
+        "takeaway": "Kiểm tra thông tin trước khi chia sẻ hoặc bình luận.",
+        "guidance": {
+          "focus": "một lời nghe được có thể đang biến thành suy diễn",
+          "action": "dừng chia sẻ một chi tiết cho đến khi xác nhận được nguồn",
+          "movingOn": "Nếu một chi tiết bạn nghe được đang làm bạn suy diễn, hãy để nó ở phần chưa rõ. Bạn có thể ngừng tìm thêm tin trong một khoảng ngắn để nghỉ."
+        }
       }
     },
     "reflections": {
@@ -1958,11 +2568,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Hiệp Sĩ Kiếm gợi sự táo bạo khi ý tưởng đã rõ và có việc cần xử lý nhanh. Đặt một điểm kiểm tra giúp sự quyết đoán đi cùng độ chính xác.",
-        "takeaway": "Tiến một bước rõ và kiểm tra ảnh hưởng trước bước tiếp."
+        "takeaway": "Tiến một bước rõ và kiểm tra ảnh hưởng trước bước tiếp.",
+        "guidance": {
+          "focus": "sự quyết đoán từng giúp giải việc gấp",
+          "action": "làm một bước có thể kiểm tra rồi xác nhận ảnh hưởng trước bước nữa",
+          "movingOn": "Bạn có thể dùng sự rõ ràng của mình để chọn một việc có thể làm ngay. Trước khi nhắn một câu dứt khoát, hãy thử để nó trong bản nháp một lúc."
+        }
       },
       "REVERSED": {
         "interpretation": "Vội nói hoặc vội làm có thể khiến người khác không theo kịp. Hãy chậm lại đủ để nghe hết thông tin và giải thích ý định của mình.",
-        "takeaway": "Nghe trọn một ý kiến trước khi trả lời hoặc quyết định."
+        "takeaway": "Nghe trọn một ý kiến trước khi trả lời hoặc quyết định.",
+        "guidance": {
+          "focus": "tốc độ khiến người khác chưa kịp hiểu ý bạn",
+          "action": "chờ người kia nói hết rồi nhắc lại phần bạn hiểu trước khi trả lời",
+          "movingOn": "Khi muốn hành động thật nhanh vì đau lòng, hãy chậm đủ để đọc lại điều mình định làm. Bạn có thể dời quyết định đến khi thấy tỉnh táo hơn."
+        }
       }
     },
     "reflections": {
@@ -1990,11 +2610,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Nữ Hoàng Kiếm gợi sự tỉnh táo đi cùng ranh giới rõ. Bạn có thể nói thật bằng lời cụ thể và để người nghe có chỗ trả lời.",
-        "takeaway": "Nêu một quyết định hoặc ranh giới bằng lời bình tĩnh."
+        "takeaway": "Nêu một quyết định hoặc ranh giới bằng lời bình tĩnh.",
+        "guidance": {
+          "focus": "ranh giới có thể được diễn đạt bằng lời thật rõ",
+          "action": "mô tả hành vi cụ thể và nói rõ mong muốn của mình trong một câu",
+          "movingOn": "Một lời rõ ràng có thể bảo vệ khoảng riêng cho bạn. Nếu vẫn phải gặp người ấy, bạn có thể chọn trước một giới hạn và nói nó bằng giọng bình tĩnh."
+        }
       },
       "REVERSED": {
         "interpretation": "Trải nghiệm khó từng làm bạn sắc sảo cũng có thể khiến giọng nói trở nên lạnh. Hãy giữ ý chính và đổi cách diễn đạt để người khác hiểu được.",
-        "takeaway": "Sửa một câu quá bén thành lời cụ thể và tử tế."
+        "takeaway": "Sửa một câu quá bén thành lời cụ thể và tử tế.",
+        "guidance": {
+          "focus": "điều quan trọng có thể bị che bởi giọng quá sắc",
+          "action": "thử sửa một lời góp ý để người nghe hiểu ảnh hưởng của việc làm",
+          "movingOn": "Nếu đang dùng lời quá sắc để tự bảo vệ, hãy giữ lại ranh giới và làm dịu cách nói với mình. Bạn có thể rõ ràng ngay cả khi còn buồn."
+        }
       }
     },
     "reflections": {
@@ -2022,11 +2652,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Vua Kiếm gợi dùng lý lẽ để ra một quyết định có thể giải thích. Hãy áp cùng tiêu chí cho các lựa chọn và sẵn sàng sửa khi có dữ kiện mới.",
-        "takeaway": "Ra quyết định bằng tiêu chí mà bạn có thể nói rõ cho người khác."
+        "takeaway": "Ra quyết định bằng tiêu chí mà bạn có thể nói rõ cho người khác.",
+        "guidance": {
+          "focus": "một tiêu chí có thể dùng công bằng cho mọi lựa chọn",
+          "action": "viết tiêu chí ra trước khi so phương án và lưu lại lý do đã chọn",
+          "movingOn": "Bạn có thể quyết chuyện liên lạc bằng một tiêu chí mình tin, như liệu cuộc trò chuyện có giúp làm rõ điều gì hay khiến mình thêm rối. Cho phép mình xem lại khi có thông tin mới."
+        }
       },
       "REVERSED": {
         "interpretation": "Lập luận mạch lạc vẫn có thể thành áp đặt nếu bạn bỏ qua ảnh hưởng lên người chịu quyết định. Hãy chừa chỗ cho phản hồi và kiểm tra quyền hạn của mình.",
-        "takeaway": "Hỏi người bị ảnh hưởng điều bạn còn chưa tính đến."
+        "takeaway": "Hỏi người bị ảnh hưởng điều bạn còn chưa tính đến.",
+        "guidance": {
+          "focus": "tiếng nói của người chịu ảnh hưởng chưa được cân đến",
+          "action": "hỏi một người về hệ quả bạn chưa thấy rồi mới chốt",
+          "movingOn": "Nếu lý trí đang ép bạn phải giải quyết hết mọi việc ngay, hãy chừa chỗ cho cảm xúc lên tiếng. Một quyết định nhỏ vừa sức có thể hữu ích hơn một phán quyết lớn."
+        }
       }
     },
     "reflections": {
@@ -2054,11 +2694,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Át Tiền gợi một cơ hội cụ thể có thể cầm nắm, học hoặc bắt tay xây. Hãy xem điều kiện nào sẽ giúp cơ hội bén rễ trong lịch sống của bạn.",
-        "takeaway": "Đặt một nguồn lực có sẵn vào bước khởi đầu thực tế."
+        "takeaway": "Đặt một nguồn lực có sẵn vào bước khởi đầu thực tế.",
+        "guidance": {
+          "focus": "một cơ hội có điều kiện thực tế để bắt đầu",
+          "action": "chọn một nguồn lực có sẵn và dùng nó làm bước đầu",
+          "movingOn": "Một việc thực tế có thể cho bạn điểm tựa để bắt đầu lại. Chọn một thói quen vừa với lịch sống, như chuẩn bị một bữa ăn cho riêng mình."
+        }
       },
       "REVERSED": {
         "interpretation": "Một lời mời có vẻ chắc đôi khi chưa có đủ thời gian, kinh phí hoặc điều kiện đi kèm. Kiểm tra phần nền trước khi nhận thêm trách nhiệm.",
-        "takeaway": "Xác nhận một điều kiện thực tế trước khi nhận cơ hội."
+        "takeaway": "Xác nhận một điều kiện thực tế trước khi nhận cơ hội.",
+        "guidance": {
+          "focus": "phần nền chưa rõ của một lời mời nghe hấp dẫn",
+          "action": "xác nhận đúng một điều kiện về thời gian hoặc trách nhiệm trước khi nhận",
+          "movingOn": "Khi một thay đổi lớn còn thiếu điều kiện để bắt đầu, hãy thu nó nhỏ hơn. Bạn có thể chọn trước thời gian và một nguồn lực thực sự có sẵn."
+        }
       }
     },
     "reflections": {
@@ -2086,11 +2736,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Hai Tiền gợi việc giữ nhịp giữa các phần trách nhiệm đang thay đổi. Linh hoạt nhất khi bạn biết điều gì cần ưu tiên và điều gì có thể trượt sang hôm khác.",
-        "takeaway": "Chọn một ưu tiên cố định và một việc được phép dời."
+        "takeaway": "Chọn một ưu tiên cố định và một việc được phép dời.",
+        "guidance": {
+          "focus": "nhịp xoay xở giữa hai trách nhiệm thay đổi",
+          "action": "giữ cố định một ưu tiên rồi chủ động dời một việc khác",
+          "movingOn": "Bạn có thể giữ một nếp ổn định khi cảm xúc thay đổi trong ngày. Chọn một việc thiết yếu cần làm và cho phép một việc khác dời sang lúc dễ hơn."
+        }
       },
       "REVERSED": {
         "interpretation": "Khi phải tung hứng quá lâu, việc nhỏ cũng dễ rơi. Hãy bớt một việc lặp lại hoặc xin thời hạn rõ hơn cho phần đang dồn.",
-        "takeaway": "Bỏ bớt một việc để giảm số thứ bạn phải nhớ cùng lúc."
+        "takeaway": "Bỏ bớt một việc để giảm số thứ bạn phải nhớ cùng lúc.",
+        "guidance": {
+          "focus": "sức ép từ quá nhiều việc cần nhớ cùng lúc",
+          "action": "bỏ bớt một việc lặp lại và báo sớm cho người liên quan",
+          "movingOn": "Nếu đang cố xoay xở quá nhiều trong lúc còn buồn, hãy bỏ bớt một việc lặp lại. Dành phần sức đó cho một nhu cầu gần nhất của bạn."
+        }
       }
     },
     "reflections": {
@@ -2118,11 +2778,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Ba Tiền gợi một công việc tiến lên nhờ nhiều tay nghề. Cho nhau xem phần đang làm và xin góp ý đúng lúc giúp các mảnh ghép vừa với nhau.",
-        "takeaway": "Xin góp ý về phần đang làm từ người có thể bổ sung góc nhìn."
+        "takeaway": "Xin góp ý về phần đang làm từ người có thể bổ sung góc nhìn.",
+        "guidance": {
+          "focus": "ích lợi khi nhiều tay nghề ráp vào một việc",
+          "action": "đưa phần đang làm cho một người có chuyên môn xem và hỏi góp ý cụ thể",
+          "movingOn": "Bạn có thể nhờ một người cùng làm một việc đơn giản, như ăn tối hoặc đi bộ. Có người góp tay đôi khi dễ chịu hơn tự xoay xở hết."
+        }
       },
       "REVERSED": {
         "interpretation": "Hợp tác có thể chậm khi ai cũng cố làm tốt phần mình mà thiếu phối hợp. Hãy làm rõ tiêu chuẩn chung và chỗ cần bàn giao.",
-        "takeaway": "Thống nhất một tiêu chuẩn để mọi người ráp việc với nhau."
+        "takeaway": "Thống nhất một tiêu chuẩn để mọi người ráp việc với nhau.",
+        "guidance": {
+          "focus": "chỗ bàn giao chưa có tiêu chuẩn dùng chung",
+          "action": "thống nhất việc trông thế nào khi hoàn thành trước lần phối hợp tới",
+          "movingOn": "Nếu bạn bè muốn giúp mà chưa biết giúp ra sao, hãy nhờ một việc cụ thể. Chẳng hạn nhắn cho bạn vào lúc tối hoặc đi cùng bạn một đoạn."
+        }
       }
     },
     "reflections": {
@@ -2150,11 +2820,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Bốn Tiền gợi việc bảo vệ thứ đã khó nhọc tích lũy. Một khoảng dự phòng có ích khi bạn vẫn còn chỗ dùng nguồn lực cho điều mình coi trọng.",
-        "takeaway": "Đặt ranh giới rõ cho phần cần giữ và phần có thể dùng."
+        "takeaway": "Đặt ranh giới rõ cho phần cần giữ và phần có thể dùng.",
+        "guidance": {
+          "focus": "khoảng dự phòng từng giúp bạn đứng vững",
+          "action": "ghi rõ phần cần giữ và phần vẫn có thể san sẻ",
+          "movingOn": "Giữ kỷ niệm có thể giúp bạn thấy an toàn, và bạn cũng có thể chọn chỗ cất chúng để có khoảng nghỉ. Một vài món đồ được dời khỏi tầm mắt là một bước vừa sức."
+        }
       },
       "REVERSED": {
         "interpretation": "Việc giữ mọi thứ sát mình có thể thành căng thẳng hoặc chi dùng vội lúc mệt. Xem nhu cầu thật trước khi siết thêm hoặc buông toàn bộ.",
-        "takeaway": "Chọn một mức vừa sức thay vì giữ chặt hoặc buông hết."
+        "takeaway": "Chọn một mức vừa sức thay vì giữ chặt hoặc buông hết.",
+        "guidance": {
+          "focus": "nỗi sợ mất nguồn lực khiến bạn giữ quá chặt",
+          "action": "chọn một giới hạn vừa sức rồi mở ra đúng một phần bạn có thể chia sẻ",
+          "movingOn": "Nếu giữ mọi thứ nguyên chỗ khiến bạn mệt, hãy nới một việc trước. Bạn có thể thử cất một món đồ một thời gian mà chưa cần bỏ hẳn."
+        }
       }
     },
     "reflections": {
@@ -2182,11 +2862,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Năm Tiền gợi giai đoạn nguồn lực eo hẹp hoặc cảm giác đứng ngoài. Nhận ra mình đang thiếu gì có thể giúp bạn tìm đúng nơi xin hỗ trợ.",
-        "takeaway": "Gọi tên một nhu cầu cụ thể và một nơi bạn có thể hỏi."
+        "takeaway": "Gọi tên một nhu cầu cụ thể và một nơi bạn có thể hỏi.",
+        "guidance": {
+          "focus": "nhu cầu từng bị bỏ quên khi bạn tự xoay xở",
+          "action": "nhắn cho người phù hợp một đề nghị hỗ trợ cụ thể",
+          "movingOn": "Cảm giác đứng ngoài có thể nặng khi vừa mất một chỗ dựa quen. Hãy gọi tên điều bạn cần nhất hôm nay và hỏi một người có thể giúp đúng phần đó."
+        }
       },
       "REVERSED": {
         "interpretation": "Bạn có thể bắt đầu tìm được đường tới sự hỗ trợ. Chấp nhận một giúp đỡ nhỏ có thể là cách lấy lại nhịp sau thời gian tự xoay xở.",
-        "takeaway": "Đón nhận một hỗ trợ cụ thể mà bạn thấy thoải mái."
+        "takeaway": "Đón nhận một hỗ trợ cụ thể mà bạn thấy thoải mái.",
+        "guidance": {
+          "focus": "sự nâng đỡ đang bắt đầu trở nên dễ đón nhận",
+          "action": "nhận một giúp đỡ nhỏ mà bạn biết mình thấy thoải mái",
+          "movingOn": "Nếu đã có ai ngỏ lời hỏi han, bạn có thể nhận một giúp đỡ nhỏ thấy thoải mái. Một bữa ăn hoặc một cuộc gọi ngắn đôi khi đủ cho hôm nay."
+        }
       }
     },
     "reflections": {
@@ -2214,11 +2904,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Sáu Tiền gợi sự trao đổi khi mỗi người có thể cho hoặc nhận tùy lúc. Hỗ trợ có ích nhất khi điều kiện và nhu cầu được nói rõ.",
-        "takeaway": "Thỏa thuận cụ thể một cách cho hoặc nhận mà cả hai thấy công bằng."
+        "takeaway": "Thỏa thuận cụ thể một cách cho hoặc nhận mà cả hai thấy công bằng.",
+        "guidance": {
+          "focus": "một lần cho hoặc nhận hỗ trợ có cân nhắc",
+          "action": "thỏa thuận rõ phần giúp đỡ mà mỗi người có thể góp",
+          "movingOn": "Bạn có thể cho phép mình nhận sự giúp đỡ phù hợp với nhu cầu. Nói rõ hôm nay bạn muốn được nghe, được đi cùng hay chỉ cần một lời hỏi thăm."
+        }
       },
       "REVERSED": {
         "interpretation": "Một sự giúp đỡ có thể đi kèm nghĩa vụ chưa được nói ra. Hỏi rõ điều kiện hoặc trách nhiệm trước khi nhận hay tiếp tục cho.",
-        "takeaway": "Làm rõ phần kỳ vọng đi kèm một lời đề nghị giúp đỡ."
+        "takeaway": "Làm rõ phần kỳ vọng đi kèm một lời đề nghị giúp đỡ.",
+        "guidance": {
+          "focus": "kỳ vọng chưa được nói ra đằng sau một lời giúp",
+          "action": "hỏi trước về trách nhiệm đi kèm một việc bạn được đề nghị nhận",
+          "movingOn": "Nếu một lời giúp đi kèm kỳ vọng khiến bạn thấy ngại, bạn có thể hỏi rõ trước khi nhận. Hãy chọn sự hỗ trợ mà bạn vẫn giữ được quyền tự quyết."
+        }
       }
     },
     "reflections": {
@@ -2246,11 +2946,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Bảy Tiền gợi đứng lại xem việc đã gieo đang lớn thế nào. Kiên nhẫn có ích khi bạn theo dõi được tiến bộ và biết lúc nào nên đổi cách chăm.",
-        "takeaway": "Định một mốc để xem lại cả kết quả lẫn công sức đã bỏ ra."
+        "takeaway": "Định một mốc để xem lại cả kết quả lẫn công sức đã bỏ ra.",
+        "guidance": {
+          "focus": "việc cần kiên nhẫn để thấy rõ tiến bộ",
+          "action": "chọn một ngày để đối chiếu công sức đã bỏ ra với kết quả thực tế",
+          "movingOn": "Hãy đo việc nguôi nhớ theo những dấu hiệu nhỏ qua thời gian. Bạn có thể hẹn một ngày để xem nếp nào giúp mình thấy vững hơn rồi quyết định giữ nó."
+        }
       },
       "REVERSED": {
         "interpretation": "Bạn có thể đang nôn nóng bỏ một việc chưa kịp cho quả hoặc tiếp tục một việc không tiến triển. Xem bằng chứng của cả hai khả năng.",
-        "takeaway": "Dựa vào kết quả thực tế để chọn tiếp tục, điều chỉnh hoặc dừng."
+        "takeaway": "Dựa vào kết quả thực tế để chọn tiếp tục, điều chỉnh hoặc dừng.",
+        "guidance": {
+          "focus": "bằng chứng để biết nên tiếp tục hay điều chỉnh",
+          "action": "kiểm tra một dấu hiệu tiến triển trước khi dồn thêm công sức",
+          "movingOn": "Nếu một cách đối phó cứ khiến bạn mệt, hãy điều chỉnh một chi tiết và thử lại. Tiến bộ có thể đến từ đổi cách chăm mình ở một việc nhỏ."
+        }
       }
     },
     "reflections": {
@@ -2278,11 +2988,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Tám Tiền nói về sự lành nghề đến từ việc làm đi làm lại với chú ý. Chọn một chi tiết nhỏ để học và quan sát độ khá lên qua từng lần.",
-        "takeaway": "Luyện một chi tiết cụ thể và so với lần làm trước."
+        "takeaway": "Luyện một chi tiết cụ thể và so với lần làm trước.",
+        "guidance": {
+          "focus": "tay nghề lớn dần qua những lần luyện có chú ý",
+          "action": "chọn một chi tiết để luyện rồi so với lần trước",
+          "movingOn": "Bạn có thể tập một nếp mới cho lúc nỗi nhớ hay quay lại. Chọn một việc nhỏ lặp được, như vài dòng viết mỗi tối hay một lối đi bộ ngắn."
+        }
       },
       "REVERSED": {
         "interpretation": "Lặp lại quá nhiều có thể thành làm cho xong hoặc mắc trong cầu toàn. Xác định mức hoàn thành đủ tốt và dành sức cho phần cần học nhất.",
-        "takeaway": "Đặt một chuẩn đủ tốt trước khi tiếp tục chỉnh sửa."
+        "takeaway": "Đặt một chuẩn đủ tốt trước khi tiếp tục chỉnh sửa.",
+        "guidance": {
+          "focus": "phần công việc bị kéo dài vì lặp vô thức hoặc cầu toàn",
+          "action": "định trước mức đủ tốt rồi dành thời gian dư cho chỗ cần học",
+          "movingOn": "Nếu đang cố chăm mình thật hoàn hảo, hãy hạ việc đó xuống mức vừa sức. Một lần làm được một phần vẫn giúp bạn xây lại nhịp."
+        }
       }
     },
     "reflections": {
@@ -2310,11 +3030,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Chín Tiền gợi cảm giác đứng vững nhờ những gì bạn tự vun. Hãy tận hưởng một chút thành quả và ghi nhận nếp sống đã nuôi nó.",
-        "takeaway": "Tận hưởng một kết quả cụ thể từ công sức của chính bạn."
+        "takeaway": "Tận hưởng một kết quả cụ thể từ công sức của chính bạn.",
+        "guidance": {
+          "focus": "thành quả giúp bạn có thêm quyền tự chủ",
+          "action": "dành lúc tận hưởng một việc bạn đã tự xây được",
+          "movingOn": "Hãy nhận ra một phần đời sống bạn đã tự vun và vẫn có thể chăm tiếp. Dành ít phút làm điều khiến bạn thấy mình có quyền chọn cho ngày của mình."
+        }
       },
       "REVERSED": {
         "interpretation": "Tự lập có thể trở thành áp lực khi bạn thấy phải tự lo tất cả. Nhìn xem đâu là niềm vui của việc tự chọn và đâu là việc có thể nhờ giúp.",
-        "takeaway": "Chia sẻ một trách nhiệm mà vẫn giữ quyền tự quyết."
+        "takeaway": "Chia sẻ một trách nhiệm mà vẫn giữ quyền tự quyết.",
+        "guidance": {
+          "focus": "áp lực phải tự lo cả những việc có thể san sẻ",
+          "action": "nhờ người khác đảm nhận một phần trong khi bạn giữ quyền quyết định",
+          "movingOn": "Tự lập vẫn có chỗ cho việc nhận hỗ trợ. Bạn có thể nhờ ai đó cùng làm một việc nhỏ và giữ quyền quyết phần còn lại."
+        }
       }
     },
     "reflections": {
@@ -2342,11 +3072,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Mười Tiền gợi nền tảng bền nhờ nhiều người góp qua thời gian. Hãy nghĩ về điều bạn muốn giữ lâu dài và cách giúp người đến sau sử dụng được nó.",
-        "takeaway": "Ghi lại một kinh nghiệm hoặc thỏa thuận có giá trị lâu dài."
+        "takeaway": "Ghi lại một kinh nghiệm hoặc thỏa thuận có giá trị lâu dài.",
+        "guidance": {
+          "focus": "nền tảng lâu dài được nhiều người cùng góp",
+          "action": "viết lại một kinh nghiệm để người dùng sau có thể làm tiếp",
+          "movingOn": "Bạn có thể tựa vào những nếp hoặc những người vẫn còn với mình qua thời gian. Chọn một kết nối bạn muốn chăm lại trong tuần này."
+        }
       },
       "REVERSED": {
         "interpretation": "Cam kết lâu dài có thể tạo sức ép khi mọi người hiểu khác về lợi ích và trách nhiệm. Hãy nói lại điều mình có thể đóng góp với những người liên quan.",
-        "takeaway": "Làm rõ một phần trách nhiệm chung trước khi cam kết dài hạn."
+        "takeaway": "Làm rõ một phần trách nhiệm chung trước khi cam kết dài hạn.",
+        "guidance": {
+          "focus": "trách nhiệm còn mơ hồ trong một cam kết dài hạn",
+          "action": "hỏi những người liên quan ai sẽ giữ phần việc nào lâu dài",
+          "movingOn": "Nếu tương lai từng hình dung đã đổi, hãy xem còn phần trách nhiệm chung nào cần được làm rõ. Bạn có thể xử lý từng việc thực tế thay cho ôm cả viễn cảnh cũ."
+        }
       }
     },
     "reflections": {
@@ -2374,11 +3114,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Tiểu Đồng Tiền gợi tinh thần học việc trước một cơ hội thiết thực. Chọn một kỹ năng cụ thể và theo dõi việc luyện nó bằng kết quả nhỏ.",
-        "takeaway": "Chọn một kỹ năng và dành thời gian cho lần luyện đầu tiên."
+        "takeaway": "Chọn một kỹ năng và dành thời gian cho lần luyện đầu tiên.",
+        "guidance": {
+          "focus": "một hướng học có thể đưa vào thực hành",
+          "action": "đặt một buổi học ngắn và làm ra một kết quả có thể xem lại",
+          "movingOn": "Chọn một kỹ năng hoặc sở thích nhỏ để dành thời gian cho mình. Một buổi thử có điểm kết thúc cụ thể có thể giúp đầu óc đặt chân về hiện tại."
+        }
       },
       "REVERSED": {
         "interpretation": "Ý định học có thể kéo dài mà chưa thành thói quen. Hãy giảm phạm vi, chọn một nguồn học đủ rõ và đánh dấu thời gian thực hành.",
-        "takeaway": "Đặt một buổi thực hành ngắn lên lịch thay cho việc tìm thêm tài liệu."
+        "takeaway": "Đặt một buổi thực hành ngắn lên lịch thay cho việc tìm thêm tài liệu.",
+        "guidance": {
+          "focus": "thói quen gom tài liệu mà ít dùng",
+          "action": "lấy một bài tập từ nguồn có sẵn và dành ít phút làm thử",
+          "movingOn": "Nếu đã nghĩ ra nhiều cách để đỡ buồn mà chưa có sức làm, hãy chọn một việc chỉ mất vài phút. Bắt đầu ở chỗ dễ thực hiện nhất."
+        }
       }
     },
     "reflections": {
@@ -2406,11 +3156,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Hiệp Sĩ Tiền gợi tiến độ đến từ việc giữ lời và trở lại đều đặn. Một nhịp chậm nhưng quan sát được có thể hoàn thành điều lớn theo thời gian.",
-        "takeaway": "Chọn một việc nhỏ có thể làm đều và theo dõi tiến độ."
+        "takeaway": "Chọn một việc nhỏ có thể làm đều và theo dõi tiến độ.",
+        "guidance": {
+          "focus": "nếp làm đều từng đưa bạn qua chặng dài",
+          "action": "chọn một việc có thể làm theo cùng một nhịp mỗi tuần",
+          "movingOn": "Nguôi nhớ thường cần một nhịp đều. Bạn có thể giữ một việc đơn giản mỗi ngày, như ăn đúng bữa hoặc ra ngoài một lúc."
+        }
       },
       "REVERSED": {
         "interpretation": "Nếp đều đặn có thể hóa trì trệ khi bạn lặp quy trình đã hết hợp. Tìm phần cần giữ cho ổn định và thử đổi một khâu gây chậm.",
-        "takeaway": "Điều chỉnh một khâu mà vẫn giữ nhịp cho các việc thiết yếu."
+        "takeaway": "Điều chỉnh một khâu mà vẫn giữ nhịp cho các việc thiết yếu.",
+        "guidance": {
+          "focus": "khâu lặp lại đã thành trì trệ",
+          "action": "đổi một bước tốn công trong quy trình và so kết quả",
+          "movingOn": "Nếu một nếp quen cứ đưa bạn trở lại chuyện cũ, hãy đổi đúng một bước trong nếp đó. Giữ phần còn giúp bạn thấy ổn."
+        }
       }
     },
     "reflections": {
@@ -2438,11 +3198,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Nữ Hoàng Tiền gợi chăm sóc bằng điều thực tế như bữa ăn, chỗ nghỉ hay một khoảng thời gian được giữ lại. Sự ổn định của mình cũng cần được chăm.",
-        "takeaway": "Tạo điều kiện cụ thể để bạn và người quanh mình có thể hồi sức."
+        "takeaway": "Tạo điều kiện cụ thể để bạn và người quanh mình có thể hồi sức.",
+        "guidance": {
+          "focus": "sự quan tâm thể hiện qua điều kiện sống cụ thể",
+          "action": "chuẩn bị một bữa ăn, chỗ nghỉ hoặc thời gian trống cho điều đang cần",
+          "movingOn": "Một cách vỗ về mình là lo phần rất thực, như một bữa ấm, một chỗ nghỉ dễ chịu hoặc quần áo sạch để mặc ngày mai. Chọn việc bạn làm được ngay."
+        }
       },
       "REVERSED": {
         "interpretation": "Khi lo từng chi tiết cho người khác, bạn dễ bỏ quên phần chăm mình. Hãy nhìn nhu cầu thiết yếu nào đáng được xếp lên trước.",
-        "takeaway": "Giữ một khoảng thời gian hoặc nguồn lực cho nhu cầu của mình."
+        "takeaway": "Giữ một khoảng thời gian hoặc nguồn lực cho nhu cầu của mình.",
+        "guidance": {
+          "focus": "phần chăm sóc bản thân hay bị dời xuống cuối",
+          "action": "giữ trước một khoảng thời gian cho nhu cầu thiết yếu của mình",
+          "movingOn": "Nếu đã gác nhu cầu của mình quá lâu, hãy giữ một khoảng trong ngày cho cơ thể được nghỉ. Một việc nhỏ cũng có thể cho bạn cảm giác được chăm sóc."
+        }
       }
     },
     "reflections": {
@@ -2470,11 +3240,21 @@
     "meanings": {
       "UPRIGHT": {
         "interpretation": "Vua Tiền gợi cách dùng nguồn lực có trách nhiệm và nhìn xa hơn lợi ích tức thời. Sự vững chãi có thể giúp bạn tạo điều kiện cho người khác cùng lớn lên.",
-        "takeaway": "Dùng một nguồn lực đang có cho việc tạo giá trị lâu dài."
+        "takeaway": "Dùng một nguồn lực đang có cho việc tạo giá trị lâu dài.",
+        "guidance": {
+          "focus": "cách dùng nguồn lực tạo được giá trị lâu dài",
+          "action": "dành một phần nguồn lực đang có cho việc giúp người khác tự làm tiếp",
+          "movingOn": "Bạn có thể dành điều đang có, như thời gian hay một không gian yên, để tạo lại nền vững cho đời sống riêng. Chọn một việc thấy đáng giữ lâu dài."
+        }
       },
       "REVERSED": {
         "interpretation": "Nếu quá chú ý sở hữu hoặc kết quả, bạn có thể bỏ qua thời gian, quan hệ và sự nghỉ ngơi. Thử đo sự ổn định bằng nhiều mặt hơn.",
-        "takeaway": "Xem một quyết định qua cả nguồn lực, thời gian và quan hệ."
+        "takeaway": "Xem một quyết định qua cả nguồn lực, thời gian và quan hệ.",
+        "guidance": {
+          "focus": "cái giá khi chỉ đo ổn định bằng một kết quả",
+          "action": "xem một quyết định qua thời gian, nguồn lực và quan hệ trước khi chốt",
+          "movingOn": "Khi lấy khả năng làm việc thật nhiều làm thước đo đã nguôi, bạn có thể bỏ qua nhu cầu nghỉ và gần gũi. Hãy xem lại nhịp ngày ở cả những phần đó."
+        }
       }
     },
     "reflections": {

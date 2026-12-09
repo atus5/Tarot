@@ -1,6 +1,9 @@
 import Image from "next/image";
 import { useState } from "react";
 import type { DrawnCard, Reading } from "@/lib/readings";
+import { guidanceForQuestion } from "./question-guidance";
+import type { QuestionConcern } from "./question-guidance";
+import { ReadingFollowUp } from "./reading-follow-up";
 
 type OpenCards = {
   revealed: number[];
@@ -61,10 +64,11 @@ function CardTile({
   );
 }
 
-export function ReadingTable({ reading }: { reading: Reading }) {
+export function ReadingTable({ reading, concern }: { reading: Reading; concern?: QuestionConcern }) {
   const [{ revealed, selected }, setOpen] = useState<OpenCards>({ revealed: [], selected: null });
   const allOpen = revealed.length === reading.cards.length;
   const active = selected === null ? null : reading.cards[selected];
+  const guidance = allOpen ? guidanceForQuestion(reading, concern) : undefined;
 
   function choose(index: number) {
     setOpen((previous) => ({
@@ -146,8 +150,15 @@ export function ReadingTable({ reading }: { reading: Reading }) {
               return <li key={label}><h3>{label}</h3><p>{takeaway}</p></li>;
             })}
           </ul>
+          {guidance && (
+            <div className="reading-guidance">
+              <h3>Gợi ý sau trải bài</h3>
+              <p>{guidance}</p>
+            </div>
+          )}
         </section>
       )}
+      {allOpen && <ReadingFollowUp reading={reading} concern={concern} selected={active} />}
     </>
   );
 }

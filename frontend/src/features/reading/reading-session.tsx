@@ -5,13 +5,16 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { drawReading, topicLabels } from "@/lib/readings";
 import type { Reading, ReadingTopic } from "@/lib/readings";
+import { identifyQuestionConcern } from "./question-guidance";
+import type { QuestionConcern } from "./question-guidance";
 import { ReadingTable } from "./reading-table";
 
 const topics = ["GENERAL", "LOVE", "WORK"] as const;
 
 type Session =
-  | { step: "question" | "drawing" | "failed" | "ended" }
-  | { step: "spread"; reading: Reading };
+  | { step: "question" | "drawing" | "ended" }
+  | { step: "failed"; concern?: QuestionConcern }
+  | { step: "spread"; reading: Reading; concern?: QuestionConcern };
 
 export function ReadingSession({ automatic }: { automatic: boolean }) {
   const router = useRouter();
@@ -20,7 +23,7 @@ export function ReadingSession({ automatic }: { automatic: boolean }) {
   const [session, setSession] = useState<Session>({ step: automatic ? "drawing" : "question" });
   const pending = useRef<AbortController | null>(null);
 
-  const start = useCallback(async (nextTopic: ReadingTopic) => {
+  const start = useCallback(async (nextTopic: ReadingTopic, concern?: QuestionConcern) => {
     if (pending.current) return;
 
     const controller = new AbortController();
@@ -28,9 +31,10 @@ export function ReadingSession({ automatic }: { automatic: boolean }) {
     setSession({ step: "drawing" });
     try {
       const reading = await drawReading(nextTopic, controller.signal);
-      if (!controller.signal.aborted) setSession({ step: "spread", reading });
+      if (controller.signal.aborted) return;
+      setSession({ step: "spread", reading, concern });
     } catch {
-      if (!controller.signal.aborted) setSession({ step: "failed" });
+      if (!controller.signal.aborted) setSession({ step: "failed", concern });
     } finally {
       if (pending.current === controller) pending.current = null;
     }
@@ -60,8 +64,10 @@ export function ReadingSession({ automatic }: { automatic: boolean }) {
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (questionDraft.current) questionDraft.current.value = "";
-    void start(topic);
+    const draft = questionDraft.current;
+    const concern = draft ? identifyQuestionConcern(draft.value) : undefined;
+    if (draft) draft.value = "";
+    void start(topic, concern);
   }
 
   function endSession() {
@@ -99,6 +105,7 @@ export function ReadingSession({ automatic }: { automatic: boolean }) {
                   Câu hỏi của bạn <span>(không bắt buộc)</span>
                 </label>
                 <textarea
+                  className="reading-question-input"
                   id="reading-question"
                   ref={questionDraft}
                   rows={3}
@@ -109,7 +116,7 @@ export function ReadingSession({ automatic }: { automatic: boolean }) {
                   placeholder="Điều gì đang ở trong tâm trí bạn?"
                 />
                 <p className="form-note" id="question-privacy">
-                  Câu hỏi chỉ dùng để bạn suy nghĩ và được xóa khỏi ô nhập khi bắt đầu trải.
+                  Trình duyệt dùng câu hỏi để điều chỉnh gợi ý và xóa nội dung khi bạn bắt đầu trải.
                   Máy chủ chỉ nhận chủ đề bạn chọn.
                 </p>
               </div>
@@ -152,14 +159,14 @@ export function ReadingSession({ automatic }: { automatic: boolean }) {
                 <h2>Mình chưa kết nối được với bàn bài</h2>
                 <p>Bạn có thể thử lại để rút ba lá.</p>
               </div>
-              <button className="button button-gold" type="button" onClick={() => void start(topic)}>
+              <button className="button button-gold" type="button" onClick={() => void start(topic, session.concern)}>
                 Thử lại
               </button>
             </div>
           )}
 
           {session.step === "spread" && (
-            <ReadingTable key={session.reading.readingId} reading={session.reading} />
+            <ReadingTable key={session.reading.readingId} reading={session.reading} concern={session.concern} />
           )}
 
           {!isQuestion && (
