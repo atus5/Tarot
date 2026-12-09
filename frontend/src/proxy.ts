@@ -1,6 +1,7 @@
 import { randomBytes } from "node:crypto";
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { readingCheckpoint, readingPaths } from "@/features/reading/checkpoints";
 import { isPrivateFileName } from "@/lib/private-files";
 
 export function proxy(request: NextRequest) {
@@ -14,7 +15,18 @@ export function proxy(request: NextRequest) {
     return new NextResponse(null, { status: 404, headers: { "Cache-Control": "no-store" } });
   }
 
-  if (path !== "/" && path !== "/trai-bai" && path !== "/quyen-rien-tu") return NextResponse.next();
+  if (path.startsWith(`${readingPaths.entry}/`)) {
+    const legacyStep = readingCheckpoint(path.slice(readingPaths.entry.length));
+    if (legacyStep && legacyStep !== "entry") {
+      return NextResponse.redirect(new URL(readingPaths.entry, request.url), {
+        status: 307,
+        headers: { "Cache-Control": "private, no-store" },
+      });
+    }
+  }
+
+  const isReading = readingCheckpoint(path) !== undefined;
+  if (path !== "/" && !isReading && path !== "/quyen-rien-tu") return NextResponse.next();
 
   const nonce = randomBytes(18).toString("base64");
   const development = process.env.NODE_ENV === "development";

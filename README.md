@@ -6,9 +6,19 @@ Lá & Trăng là website Tarot tiếng Việt dành cho một lượt chiêm ngh
 
 - **Rút 3 lá** bắt đầu lượt Tổng quan theo ba vị trí Quá khứ, Hiện tại và Tương lai.
 - **Mình có một câu hỏi** cho phép chọn chủ đề Tổng quan, Tình cảm hoặc Công việc. Trình duyệt nhận diện mối băn khoăn để điều chỉnh gợi ý và xóa câu hỏi gốc khi bắt đầu trải.
-- Lật theo thứ tự hoặc chọn bất kỳ lá nào để xem ảnh và lời giải theo vị trí, chiều xuôi hay ngược. Khi lá thứ ba lật xong, bàn bài chuyển sang **Tổng kết ba lá** và **Hỏi tiếp về lượt trải** bằng hiệu ứng xoay như lật thẻ. Với tùy chọn giảm chuyển động của hệ điều hành, trang đổi màn ngay.
-- **Gợi ý sau trải bài** kết nối ý nghĩa của ba lá vừa lật với mối băn khoăn của người xem. Nút **Xem lại ba lá** mở lại đúng bộ bài đã rút.
-- **Xem gợi ý trả lời** mở màn kết quả trong cùng tab. Trong lúc chờ, ba lá vừa rút lật qua lại lệch nhịp. Khi có gợi ý, ảnh từng lá hiện bên cạnh lời giải. Nếu bật giảm chuyển động, ba lá đứng yên trong lúc chờ. **Trò chuyện tiếp** đưa bạn về ô hỏi và giữ mạch trao đổi. Với câu hỏi cụ thể, khách có thể rút thêm một **lá làm rõ**. Trang dùng gợi ý có sẵn trên thiết bị khi dịch vụ trả lời chưa được cấu hình hoặc không phản hồi.
+- Lật theo thứ tự hoặc chọn bất kỳ lá nào để xem ảnh và lời giải theo vị trí, chiều xuôi hay ngược. Khi lá thứ ba lật xong, màn **Tổng kết ba lá** hiện ảnh và lời giải dưới từng lá. Các bước chuyển bằng hiệu ứng lật thẻ. Với tùy chọn giảm chuyển động của hệ điều hành, trang đổi màn ngay.
+- Phần **Trải bài** kết nối ý nghĩa của cả ba lá với mối băn khoăn của người xem. Nút **Xem lại ba lá** mở lại đúng bộ bài đã rút.
+- **Hỏi tiếp về lượt trải** mở ô nhập câu hỏi. **Xem câu trả lời** mở kết quả trong cùng tab. Trong lúc chờ, ba lá vừa rút lật qua lại lệch nhịp. Nếu bật giảm chuyển động, ba lá đứng yên. Khi có gợi ý, ảnh từng lá hiện bên cạnh lời giải. **Trò chuyện tiếp** đưa bạn về ô hỏi và giữ mạch trao đổi. Với câu hỏi cụ thể, khách có thể rút thêm một **lá làm rõ**. Trang dùng gợi ý có sẵn trên thiết bị khi dịch vụ trả lời chưa được cấu hình hoặc không phản hồi.
+
+### Đường dẫn của lượt trải
+
+1. `/trai-bai` để chọn chủ đề và bắt đầu.
+2. `/lat-bai` để lật hoặc xem lại các lá.
+3. `/tong-ket` để đọc tổng kết của ba lá.
+4. `/hoi-tiep` để nhập câu hỏi tiếp.
+5. `/cau-tra-loi` để xem câu trả lời và trò chuyện tiếp.
+
+Nút Quay lại và Tiến tới của trình duyệt dùng dữ liệu của lượt đang mở trong tab. Các đường dẫn chỉ chứa tên bước. Khi tải lại hoặc mở đường dẫn của một bước trong tab mới, trang đưa khách về `/trai-bai` để bắt đầu lượt mới.
 
 ## Chạy local trên Windows
 
@@ -44,7 +54,7 @@ GEMINI_API_KEY=
 # GEMINI_MODEL=gemini-3.6-flash
 ```
 
-Sau khi lật đủ ba lá, bấm **Xem gợi ý trả lời** để sang bước đọc kết quả. Khi tính năng máy chủ được cấu hình, Next.js gửi tới Google câu hỏi, chủ đề, các lá đã lật và tối đa ba lượt hỏi đáp gần nhất. Chi tiết về dữ liệu nằm trong mục **Quyền riêng tư** ở chân trang. [Điều khoản dữ liệu Gemini](https://aistudio.google.com/docs/terms#data-use-unpaid)
+Sau khi lật đủ ba lá, mở **Hỏi tiếp về lượt trải** rồi gửi câu hỏi bằng nút **Xem câu trả lời**. Khi tính năng máy chủ được cấu hình, Next.js gửi tới Google câu hỏi, chủ đề, các lá đã lật và tối đa ba lượt hỏi đáp gần nhất. Chi tiết về dữ liệu nằm trong mục **Quyền riêng tư** ở chân trang. [Điều khoản dữ liệu Gemini](https://aistudio.google.com/docs/terms#data-use-unpaid)
 
 ## API và bộ bài
 
@@ -102,11 +112,11 @@ Từ `frontend`, chạy `npm.cmd ci`, sau đó chạy `npm.cmd run typecheck`, `
 
 ### Trình duyệt
 
-Mở Network trong Chromium và đi qua cả hai nhánh trên mobile và desktop. Bấm đúp nút rút tạo một POST có đúng `topic`. Đối chiếu từng lá hiển thị với phản hồi của Spring Boot. Sau khi lá thứ ba lật xong, kiểm tra màn tổng kết và ô hỏi tiếp xuất hiện trong cùng tab. Dùng **Xem lại ba lá** để đối chiếu lá đầu và xác nhận số request rút bài vẫn giữ nguyên. Thử lật bằng Enter hoặc Space và thử lại với chế độ giảm chuyển động. Khi kết thúc rồi rút lại, kiểm tra lượt mới có `readingId` khác, câu hỏi trống và bàn bài bắt đầu ở 0/3.
+Mở Network trong Chromium và đi qua cả hai nhánh trên mobile và desktop. Bấm đúp nút rút tạo một POST có đúng `topic`. Đối chiếu từng lá hiển thị với phản hồi của Spring Boot. Sau khi lá thứ ba lật xong, kiểm tra đường dẫn chuyển sang `/tong-ket`. Dùng nút Quay lại và Tiến tới của trình duyệt giữa bàn lật bài, tổng kết và các bước hỏi tiếp. Dùng **Xem lại ba lá** để đối chiếu lá đầu và xác nhận số request rút bài vẫn giữ nguyên. Thử lật bằng Enter hoặc Space và thử lại với chế độ giảm chuyển động. Khi kết thúc rồi rút lại, kiểm tra lượt mới có `readingId` khác, câu hỏi trống và bàn bài bắt đầu ở 0/3.
 
 Khi chạy thiếu khóa API, sau khi lật đủ ba lá, thử tâm sự “Mình vẫn nhớ người ấy quá”, rồi trả lời “mỗi ngày” và “vào buổi tối”. Lời gợi ý bám vào chi tiết mới và đúng chiều của ba lá đã lật. Hỏi “Tối nay mình nên làm gì khi lại muốn nhắn cho người ấy?” để kiểm tra tùy chọn **Rút 1 lá làm rõ**. Network chỉ có thêm một POST với mã lượt trải sau khi bấm rút thêm. Lá làm rõ có mã khác ba lá ban đầu và có thể được hỏi lại trong cùng lượt.
 
-Khi có khóa API, kiểm tra Network lúc nhập câu hỏi và lúc bấm **Xem gợi ý trả lời**. Trình duyệt chỉ gửi câu hỏi tới `/api/readings/follow-up` trên cùng origin khi gửi biểu mẫu. Kết quả hiện trong cùng tab. Đối chiếu hình, chiều và lời giải từng lá rồi bấm **Trò chuyện tiếp** để thử gửi câu hỏi thứ hai trong cùng lượt. Nếu xử lý lỗi hoặc hết thời gian chờ, trang dùng gợi ý có sẵn.
+Khi có khóa API, kiểm tra Network lúc nhập câu hỏi và lúc bấm **Xem câu trả lời**. Trình duyệt chỉ gửi câu hỏi tới `/api/readings/follow-up` trên cùng origin khi gửi biểu mẫu. Kết quả hiện trong cùng tab. Đối chiếu hình, chiều và lời giải từng lá rồi bấm **Trò chuyện tiếp** để thử gửi câu hỏi thứ hai trong cùng lượt. Nếu xử lý lỗi hoặc hết thời gian chờ, trang dùng gợi ý có sẵn.
 
 Dùng phản hồi mô phỏng có độ trễ để kiểm tra ba lá lật lệch nhịp trong lúc chờ. Bật chế độ giảm chuyển động để kiểm tra ba lá đứng yên. Ở cả hai chế độ, hoạt ảnh chờ nhường chỗ cho lời giải khi có phản hồi.
 

@@ -5,6 +5,7 @@ import { followUpHistoryAnswerLimit, followUpHistoryLimit, followUpQuestionLimit
 import type { FollowUpTurn } from "@/lib/follow-up";
 import { drawClarifier } from "@/lib/readings";
 import type { DrawnCard, Reading } from "@/lib/readings";
+import type { ReadingCheckpoint } from "./checkpoints";
 import { answerFollowUp, withGeneratedAnswer } from "./follow-up-answer";
 import type { Clarification, FollowUpAnswer } from "./follow-up-answer";
 import { FollowUpResultBody, makeFollowUpResult } from "./follow-up-result";
@@ -51,18 +52,18 @@ function ClarifierResult({ card, anchor, intent }: { card: DrawnCard; anchor: Dr
   );
 }
 
-export function ReadingFollowUp({ reading, concern, selected, remoteFollowUpAvailable, showForm, showResult, onResultChange }: {
+export function ReadingFollowUp({ reading, concern, selected, remoteFollowUpAvailable, checkpoint, onCheckpointChange }: {
   reading: Reading;
   concern?: QuestionConcern;
   selected: DrawnCard | null;
   remoteFollowUpAvailable: boolean;
-  showForm: boolean;
-  showResult: boolean;
-  onResultChange: (show: boolean) => void;
+  checkpoint: ReadingCheckpoint;
+  onCheckpointChange: (checkpoint: ReadingCheckpoint) => void;
 }) {
   const questionDraft = useRef<HTMLTextAreaElement>(null);
+  const questionHeading = useRef<HTMLHeadingElement>(null);
   const resultHeading = useRef<HTMLHeadingElement>(null);
-  const returnFocus = useRef<"summary" | "question" | null>(null);
+  const focusNextQuestion = useRef(false);
   const clarifierArea = useRef<HTMLDivElement>(null);
   const pending = useRef<AbortController | null>(null);
   const pendingFollowUp = useRef<AbortController | null>(null);
@@ -70,6 +71,7 @@ export function ReadingFollowUp({ reading, concern, selected, remoteFollowUpAvai
   const [completed, setCompleted] = useState<{ answer: FollowUpAnswer; result: FollowUpResult } | null>(null);
   const [clarifier, setClarifier] = useState<ClarifierState>({ step: "idle" });
   const [replying, setReplying] = useState(false);
+  const showForm = checkpoint === "followUp";
 
   useEffect(() => {
     const draft = questionDraft.current;
@@ -83,7 +85,6 @@ export function ReadingFollowUp({ reading, concern, selected, remoteFollowUpAvai
       clearConversation();
       setCompleted(null);
       setReplying(false);
-      onResultChange(false);
     }
     window.addEventListener("pagehide", leavePage);
     return () => {
@@ -91,17 +92,19 @@ export function ReadingFollowUp({ reading, concern, selected, remoteFollowUpAvai
       clearConversation();
       pending.current?.abort();
     };
-  }, [onResultChange]);
+  }, []);
 
   useEffect(() => {
-    if (showResult) {
-      resultHeading.current?.focus();
+    if (checkpoint !== "followUp" && checkpoint !== "answer") return;
+    window.scrollTo({ top: 0, behavior: "instant" });
+    if (checkpoint === "answer") {
+      resultHeading.current?.focus({ preventScroll: true });
     } else {
-      if (returnFocus.current === "question") questionDraft.current?.focus();
-      if (returnFocus.current === "summary") document.getElementById("reading-title")?.focus();
-      returnFocus.current = null;
+      const target = focusNextQuestion.current ? questionDraft.current : questionHeading.current;
+      target?.focus();
+      focusNextQuestion.current = false;
     }
-  }, [showResult]);
+  }, [checkpoint]);
 
   useEffect(() => {
     if (clarifier.step === "drawn") clarifierArea.current?.scrollIntoView({ block: "nearest" });
@@ -127,7 +130,7 @@ export function ReadingFollowUp({ reading, concern, selected, remoteFollowUpAvai
 
     const openedCard = clarifier.step === "drawn" ? clarifier.card : undefined;
     const fallback = answerFollowUp(question, reading, concern, selected, completed?.answer, openedCard);
-    onResultChange(true);
+    onCheckpointChange("answer");
     if (remoteFollowUpAvailable) {
       void askFollowUp(question, fallback, openedCard);
     } else {
@@ -198,9 +201,9 @@ export function ReadingFollowUp({ reading, concern, selected, remoteFollowUpAvai
   const resultIncludesClarifier = clarifier.step === "drawn"
     && completed?.result.cards.some(({ id }) => id === clarifier.card.id);
 
-  function goBack(target: "summary" | "question") {
-    returnFocus.current = target;
-    onResultChange(false);
+  function continueConversation() {
+    focusNextQuestion.current = true;
+    onCheckpointChange("followUp");
   }
 
   const clarification = offer && !replying && (
@@ -225,40 +228,44 @@ export function ReadingFollowUp({ reading, concern, selected, remoteFollowUpAvai
 
   return (
     <>
-      <section className="reading-surface reading-result reading-follow-up" aria-labelledby="follow-up-title" hidden={!showForm}>
-        <h2 id="follow-up-title">Hỏi tiếp về lượt trải</h2>
-        <form className="follow-up-form" onSubmit={submit} autoComplete="off">
-          <label className="form-label" htmlFor="follow-up-question">Bạn muốn hỏi thêm điều gì?</label>
-          <textarea
-            className="reading-question-input"
-            id="follow-up-question"
-            ref={questionDraft}
-            rows={2}
-            required
-            readOnly={replying}
-            maxLength={remoteFollowUpAvailable ? followUpQuestionLimit : undefined}
-            autoComplete="off"
-            autoCorrect="off"
-            spellCheck={false}
-            placeholder="Mình vẫn nhớ người ấy quá…"
-            enterKeyHint="send"
-            onKeyDown={sendWithEnter}
-            onInput={(event) => event.currentTarget.setCustomValidity("")}
-          />
-          <div className="follow-up-form-actions">
-            <button className="button button-outline" type="submit" disabled={replying}>
-              Xem gợi ý trả lời
-            </button>
-            {completed && !replying && (
-              <button className="exit-button" type="button" onClick={() => onResultChange(true)}>Xem lại gợi ý</button>
-            )}
-          </div>
-        </form>
-        {showForm && clarification}
-      </section>
-      {showResult && (
-        <>
-          <button className="exit-button follow-up-back" type="button" onClick={() => goBack("summary")}>
+      <div className={showForm ? "reading-checkpoint-arrival" : undefined} hidden={!showForm}>
+          <button className="exit-button follow-up-back" type="button" onClick={() => onCheckpointChange("summary")}>
+            <span aria-hidden="true">←</span> Quay lại tổng kết
+          </button>
+        <section className="reading-surface follow-up-result-surface" aria-labelledby="follow-up-title">
+          <h1 className="display-title" id="follow-up-title" tabIndex={-1} ref={questionHeading}>Hỏi tiếp về lượt trải</h1>
+          <form className="follow-up-form" onSubmit={submit} autoComplete="off">
+            <label className="form-label" htmlFor="follow-up-question">Bạn muốn hỏi thêm điều gì?</label>
+            <textarea
+              className="reading-question-input"
+              id="follow-up-question"
+              ref={questionDraft}
+              rows={2}
+              required
+              readOnly={replying}
+              maxLength={remoteFollowUpAvailable ? followUpQuestionLimit : undefined}
+              autoComplete="off"
+              autoCorrect="off"
+              spellCheck={false}
+              enterKeyHint="send"
+              onKeyDown={sendWithEnter}
+              onInput={(event) => event.currentTarget.setCustomValidity("")}
+            />
+            <div className="follow-up-form-actions">
+              <button className="button button-outline" type="submit" disabled={replying}>
+                Xem câu trả lời
+              </button>
+              {completed && !replying && (
+                <button className="exit-button" type="button" onClick={() => onCheckpointChange("answer")}>Xem lại gợi ý</button>
+              )}
+            </div>
+          </form>
+          {showForm && clarification}
+        </section>
+      </div>
+      {checkpoint === "answer" && (
+        <div className="reading-checkpoint-arrival">
+          <button className="exit-button follow-up-back" type="button" onClick={() => onCheckpointChange("summary")}>
             <span aria-hidden="true">←</span> Quay lại lượt trải
           </button>
           <article className="reading-surface follow-up-result-surface">
@@ -289,14 +296,14 @@ export function ReadingFollowUp({ reading, concern, selected, remoteFollowUpAvai
                 <FollowUpResultBody result={completed.result} />
                 {completed.result.cards.length > 0 && !resultIncludesClarifier && clarification}
                 <div className="follow-up-result-actions">
-                  <button className="button button-gold" type="button" onClick={() => goBack("question")}>
+                  <button className="button button-gold" type="button" onClick={continueConversation}>
                     Trò chuyện tiếp <span aria-hidden="true">→</span>
                   </button>
                 </div>
               </>
             )}
           </article>
-        </>
+        </div>
       )}
     </>
   );

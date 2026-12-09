@@ -1,7 +1,9 @@
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { topicLabels } from "@/lib/readings";
 import type { DrawnCard, Reading } from "@/lib/readings";
+import { readingPaths } from "./checkpoints";
+import type { ReadingCheckpoint } from "./checkpoints";
 import { guidanceForQuestion } from "./question-guidance";
 import type { QuestionConcern } from "./question-guidance";
 import { ReadingFollowUp } from "./reading-follow-up";
@@ -68,40 +70,48 @@ function CardTile({
   );
 }
 
-export function ReadingTable({ reading, concern, remoteFollowUpAvailable, showFollowUpResult, onFollowUpResultChange }: {
+export function ReadingTable({ reading, concern, remoteFollowUpAvailable, checkpoint, onCheckpointChange }: {
   reading: Reading;
   concern?: QuestionConcern;
   remoteFollowUpAvailable: boolean;
-  showFollowUpResult: boolean;
-  onFollowUpResultChange: (show: boolean) => void;
+  checkpoint: ReadingCheckpoint;
+  onCheckpointChange: (checkpoint: ReadingCheckpoint) => void;
 }) {
   const [{ revealed, selected }, setOpen] = useState<OpenCards>({ revealed: [], selected: null });
-  const [screen, setScreen] = useState<"table" | "turn" | "summary" | "review">("table");
+  const [flip, setFlip] = useState<"revealing" | "turning" | "finished">("revealing");
   const screenHeading = useRef<HTMLHeadingElement>(null);
   const allOpen = revealed.length === reading.cards.length;
-  const lastCardFlipping = allOpen && screen === "table";
-  const turning = screen === "turn";
-  const showSummary = screen === "summary" && !showFollowUpResult;
+  const showCards = checkpoint === "cards";
+  const lastCardFlipping = showCards && allOpen && flip === "revealing";
+  const turning = showCards && flip === "turning";
+  const showSummary = checkpoint === "summary";
   const active = selected === null ? null : reading.cards[selected];
   const guidance = showSummary ? guidanceForQuestion(reading, concern) : undefined;
+  const takeaways = reading.summary.split("\n\n").map((item) => item.split("\n")[1]);
+
+  const finishTurn = useCallback(() => {
+    if (window.location.pathname !== readingPaths.cards) return;
+    setFlip("finished");
+    onCheckpointChange("summary");
+  }, [onCheckpointChange]);
 
   useEffect(() => {
     if (!lastCardFlipping && !turning) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const nextScreen = lastCardFlipping && !reduced ? "turn" : "summary";
     const delay = reduced ? 0 : lastCardFlipping ? 1000 : 500;
     // Finish each step even if the browser cancels its transition or animation event.
     const timer = window.setTimeout(() => {
-      setScreen((previous) => previous === screen ? nextScreen : previous);
+      if (turning || reduced) finishTurn();
+      else setFlip("turning");
     }, delay);
     return () => window.clearTimeout(timer);
-  }, [lastCardFlipping, screen, turning]);
+  }, [finishTurn, lastCardFlipping, turning]);
 
   useEffect(() => {
-    if (screen !== "summary" && screen !== "review") return;
+    if (checkpoint !== "summary" && checkpoint !== "cards") return;
     screenHeading.current?.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: "instant" });
-  }, [screen]);
+  }, [checkpoint]);
 
   function choose(index: number) {
     setOpen((previous) => ({
@@ -118,9 +128,11 @@ export function ReadingTable({ reading, concern, remoteFollowUpAvailable, showFo
     });
   }
 
-  const table = screen !== "summary" && (
-    <div className={turning ? "reading-table-turn" : undefined} onAnimationEnd={(event) => {
-      if (turning && event.target === event.currentTarget) setScreen("summary");
+  const table = showCards && (
+    <div className={turning ? "reading-table-turn" : "reading-checkpoint-arrival"} onAnimationEnd={(event) => {
+      if (turning && event.target === event.currentTarget && event.animationName === "reading-table-turn") {
+        finishTurn();
+      }
     }}>
       <header className="reading-intro">
         <p className="eyebrow inline-flex items-center gap-3">
@@ -141,14 +153,14 @@ export function ReadingTable({ reading, concern, remoteFollowUpAvailable, showFo
             revealed={revealed.includes(index)}
             selected={selected === index}
             onChoose={() => choose(index)}
-            onFlipEnd={lastCardFlipping && index === revealed.at(-1) ? () => setScreen("turn") : undefined}
+            onFlipEnd={lastCardFlipping && index === revealed.at(-1) ? () => setFlip("turning") : undefined}
           />
         ))}
       </ol>
 
       <div className="table-actions">
-        {screen === "review" ? (
-          <button className="button button-gold" type="button" onClick={() => setScreen("summary")}>
+        {flip === "finished" ? (
+          <button className="button button-gold" type="button" onClick={() => onCheckpointChange("summary")}>
             Về tổng kết <span aria-hidden="true">→</span>
           </button>
         ) : (
@@ -198,34 +210,52 @@ export function ReadingTable({ reading, concern, remoteFollowUpAvailable, showFo
   );
 
   return (
-    <div className={showSummary ? "reading-summary-arrival" : undefined}>
+    <div>
       {table}
       {showSummary && (
-        <>
-          <button className="exit-button follow-up-back" type="button" onClick={() => setScreen("review")}>
+        <div className="reading-checkpoint-arrival">
+          <button className="exit-button follow-up-back" type="button" onClick={() => onCheckpointChange("cards")}>
             <span aria-hidden="true">←</span> Xem lại ba lá
           </button>
           <section className="reading-surface reading-result" aria-labelledby="reading-title">
             <h1 className="display-title reading-summary-title" id="reading-title" tabIndex={-1} ref={screenHeading}>
               Tổng kết ba lá
             </h1>
-            <ul className="reading-summary">
-              {reading.summary.split("\n\n").map((item) => {
-                const [label, takeaway] = item.split("\n");
-                return <li key={label}><h3>{label}</h3><p>{takeaway}</p></li>;
-              })}
-            </ul>
+            <ol className="reading-summary">
+              {reading.cards.map((card, index) => (
+                <li key={card.id}>
+                  <div className="reading-summary-card">
+                    <div className="reading-summary-art">
+                      <Image src={card.imagePath} alt="" fill unoptimized
+                        className={card.orientation === "REVERSED" ? "card-art card-art-reversed" : "card-art"} />
+                    </div>
+                    <p className="reading-summary-position">{card.position}</p>
+                    <h3>{card.nameVi}</h3>
+                    <p className="reading-summary-direction">{orientationLabel(card)}</p>
+                    <p className="reading-summary-takeaway">
+                      {takeaways[index] ?? card.interpretation.split("\n\n")[0]}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
             {guidance && (
               <div className="reading-guidance">
-                <h3>Gợi ý sau trải bài</h3>
+                <h2>Trải bài</h2>
                 {guidance.split("\n\n").map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               </div>
             )}
           </section>
-        </>
+          <div className="reading-summary-actions">
+            <button className="button button-follow-up" type="button" onClick={() => onCheckpointChange("followUp")}>
+              <span className="brand-mark follow-up-emblem" aria-hidden="true"><span /></span>
+              Hỏi tiếp về lượt trải <span aria-hidden="true" className="button-arrow">→</span>
+            </button>
+          </div>
+        </div>
       )}
       {allOpen && <ReadingFollowUp reading={reading} concern={concern} selected={active} remoteFollowUpAvailable={remoteFollowUpAvailable}
-        showForm={showSummary} showResult={showFollowUpResult} onResultChange={onFollowUpResultChange} />}
+        checkpoint={checkpoint} onCheckpointChange={onCheckpointChange} />}
     </div>
   );
 }
