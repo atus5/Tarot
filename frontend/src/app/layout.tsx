@@ -32,6 +32,9 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           </div>
         </header>
         {children}
+        <footer className="site-footer">
+          <Link href="/quyen-rien-tu">Quyền riêng tư</Link>
+        </footer>
       </body>
     </html>
   );

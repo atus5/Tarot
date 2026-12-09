@@ -4,7 +4,7 @@
 
 ## Ranh giới của giai đoạn đầu
 
-Trang có nội dung Tarot biên soạn sẵn và chạy local với Next.js và Spring Boot. Phần hỏi tiếp có thể dùng Gemini khi máy chủ Next.js có khóa API và người xem bật tùy chọn. Tài khoản, PostgreSQL, thanh toán và triển khai công khai thuộc giai đoạn riêng.
+Trang có nội dung Tarot biên soạn sẵn và chạy local với Next.js và Spring Boot. Phần hỏi tiếp dùng Gemini phía máy chủ khi có khóa API và dùng gợi ý trên thiết bị khi dịch vụ chưa sẵn sàng. Tài khoản, PostgreSQL, thanh toán và triển khai công khai thuộc giai đoạn riêng.
 
 ## Bố cục repo
 
@@ -41,9 +41,9 @@ Frontend dùng Next.js App Router, TypeScript và Tailwind CSS. Chỉ đưa ph�
 
 ## Dữ liệu khách
 
-Trình duyệt nhận diện mối băn khoăn trong câu hỏi ban đầu và xóa nội dung gốc khi bắt đầu lượt xem hoặc rời trang. Khi rút bài, máy chủ chỉ nhận mã chủ đề. Khi người xem bật Gemini, máy chủ Next.js nhận câu hỏi tiếp theo, mã lượt trải và tối đa ba lượt hỏi đáp gần nhất ở chế độ đó. Máy chủ lấy dữ liệu lá từ Spring Boot trước khi gửi bối cảnh cần thiết tới Gemini. Khóa dùng biến môi trường riêng của Next.js. Phần hỏi tiếp vẫn có chế độ dùng nội dung biên soạn trên thiết bị.
+Trình duyệt nhận diện mối băn khoăn trong câu hỏi ban đầu và xóa nội dung gốc khi bắt đầu lượt xem hoặc rời trang. Khi rút bài, máy chủ chỉ nhận mã chủ đề. Trang **Quyền riêng tư** giải thích dữ liệu gửi tới Google. Máy chủ Next.js nhận câu hỏi, mã lượt trải và tối đa ba lượt hỏi đáp gần nhất khi người xem gửi biểu mẫu. Máy chủ lấy dữ liệu lá từ Spring Boot trước khi gửi bối cảnh cần thiết tới Google. Khóa dùng biến môi trường riêng của Next.js.
 
-Giữ lịch sử Gemini trong bộ nhớ của phiên xem. Xóa lịch sử khi tắt tùy chọn, kết thúc lượt hoặc rời trang. Không đưa câu hỏi hoặc lời giải vào URL, cookie, web storage, analytics, công cụ quay lại phiên hay log. Chỉ dùng câu chuyện giả trong fixture và kiểm thử.
+Giữ lịch sử hỏi đáp trong bộ nhớ của phiên xem và hiển thị kết quả ở bước tiếp theo trong cùng tab. Xóa lịch sử khi kết thúc lượt hoặc rời trang. Không đưa câu hỏi hoặc lời giải vào URL, cookie, web storage, analytics, công cụ quay lại phiên hay log. Chỉ dùng câu chuyện giả trong fixture và kiểm thử.
 
 ## Quy ước bàn giao
 

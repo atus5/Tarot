@@ -7,14 +7,14 @@ import { drawClarifier } from "@/lib/readings";
 import type { DrawnCard, Reading } from "@/lib/readings";
 import { answerFollowUp, withGeneratedAnswer } from "./follow-up-answer";
 import type { Clarification, FollowUpAnswer } from "./follow-up-answer";
+import { FollowUpResultBody, makeFollowUpResult } from "./follow-up-result";
+import type { FollowUpResult } from "./follow-up-result";
 import type { QuestionConcern } from "./question-guidance";
 
 type ClarifierState =
   | { step: "idle" }
   | { step: "drawing" | "failed" | "expired"; intent: Clarification }
   | { step: "drawn"; intent: Clarification; card: DrawnCard };
-
-type PendingFollowUp = { controller: AbortController; fallback: FollowUpAnswer };
 
 function previousAnswerText(answer: FollowUpAnswer) {
   const ending = answer.reflection ? "\n" + answer.reflection : "";
@@ -51,36 +51,39 @@ function ClarifierResult({ card, anchor, intent }: { card: DrawnCard; anchor: Dr
   );
 }
 
-export function ReadingFollowUp({ reading, concern, selected, geminiAvailable }: {
+export function ReadingFollowUp({ reading, concern, selected, remoteFollowUpAvailable, showForm, showResult, onResultChange }: {
   reading: Reading;
   concern?: QuestionConcern;
   selected: DrawnCard | null;
-  geminiAvailable: boolean;
+  remoteFollowUpAvailable: boolean;
+  showForm: boolean;
+  showResult: boolean;
+  onResultChange: (show: boolean) => void;
 }) {
   const questionDraft = useRef<HTMLTextAreaElement>(null);
-  const answerHeading = useRef<HTMLHeadingElement>(null);
+  const resultHeading = useRef<HTMLHeadingElement>(null);
+  const returnFocus = useRef<"summary" | "question" | null>(null);
   const clarifierArea = useRef<HTMLDivElement>(null);
   const pending = useRef<AbortController | null>(null);
-  const pendingFollowUp = useRef<PendingFollowUp | null>(null);
+  const pendingFollowUp = useRef<AbortController | null>(null);
   const conversation = useRef<FollowUpTurn[]>([]);
-  const [answer, setAnswer] = useState<FollowUpAnswer | null>(null);
+  const [completed, setCompleted] = useState<{ answer: FollowUpAnswer; result: FollowUpResult } | null>(null);
   const [clarifier, setClarifier] = useState<ClarifierState>({ step: "idle" });
-  const [useGemini, setUseGemini] = useState(false);
-  const [replyStatus, setReplyStatus] = useState<"idle" | "generating" | "fallback">("idle");
+  const [replying, setReplying] = useState(false);
 
   useEffect(() => {
     const draft = questionDraft.current;
     function clearConversation() {
       if (draft) draft.value = "";
       conversation.current = [];
-      pendingFollowUp.current?.controller.abort();
+      pendingFollowUp.current?.abort();
       pendingFollowUp.current = null;
     }
     function leavePage() {
       clearConversation();
-      setAnswer(null);
-      setUseGemini(false);
-      setReplyStatus("idle");
+      setCompleted(null);
+      setReplying(false);
+      onResultChange(false);
     }
     window.addEventListener("pagehide", leavePage);
     return () => {
@@ -88,11 +91,17 @@ export function ReadingFollowUp({ reading, concern, selected, geminiAvailable }:
       clearConversation();
       pending.current?.abort();
     };
-  }, []);
+  }, [onResultChange]);
 
   useEffect(() => {
-    if (answer) answerHeading.current?.scrollIntoView({ block: "nearest" });
-  }, [answer]);
+    if (showResult) {
+      resultHeading.current?.focus();
+    } else {
+      if (returnFocus.current === "question") questionDraft.current?.focus();
+      if (returnFocus.current === "summary") document.getElementById("reading-title")?.focus();
+      returnFocus.current = null;
+    }
+  }, [showResult]);
 
   useEffect(() => {
     if (clarifier.step === "drawn") clarifierArea.current?.scrollIntoView({ block: "nearest" });
@@ -109,30 +118,36 @@ export function ReadingFollowUp({ reading, concern, selected, geminiAvailable }:
       draft.reportValidity();
       return;
     }
-    if (useGemini && question.length > followUpQuestionLimit) {
-      draft.setCustomValidity(`Câu hỏi gửi Gemini chỉ dài tối đa ${followUpQuestionLimit} ký tự.`);
+    if (remoteFollowUpAvailable && question.length > followUpQuestionLimit) {
+      draft.setCustomValidity(`Câu hỏi chỉ dài tối đa ${followUpQuestionLimit} ký tự.`);
       draft.reportValidity();
       return;
     }
     draft.value = "";
 
     const openedCard = clarifier.step === "drawn" ? clarifier.card : undefined;
-    const fallback = answerFollowUp(question, reading, concern, selected, answer ?? undefined, openedCard);
-    if (useGemini) {
-      void askGemini(question, fallback, openedCard);
+    const fallback = answerFollowUp(question, reading, concern, selected, completed?.answer, openedCard);
+    onResultChange(true);
+    if (remoteFollowUpAvailable) {
+      void askFollowUp(question, fallback, openedCard);
     } else {
-      setReplyStatus("idle");
-      setAnswer(fallback);
+      showAnswer(fallback, openedCard, true);
     }
   }
 
-  async function askGemini(question: string, fallback: FollowUpAnswer, openedCard?: DrawnCard) {
+  function showAnswer(answer: FollowUpAnswer, openedCard: DrawnCard | undefined, onDevice: boolean) {
+    const result = makeFollowUpResult(answer, reading, openedCard, onDevice);
+    setCompleted({ answer, result });
+    setReplying(false);
+  }
+
+  async function askFollowUp(question: string, fallback: FollowUpAnswer, openedCard?: DrawnCard) {
     const controller = new AbortController();
-    pendingFollowUp.current = { controller, fallback };
-    setReplyStatus("generating");
+    pendingFollowUp.current = controller;
+    setReplying(true);
 
     let result = fallback;
-    let status: "idle" | "fallback" = "idle";
+    let onDevice = false;
     try {
       const generated = await requestFollowUp({
         readingId: reading.readingId,
@@ -145,28 +160,14 @@ export function ReadingFollowUp({ reading, concern, selected, geminiAvailable }:
       }, controller.signal);
       result = withGeneratedAnswer(fallback, generated, reading, openedCard);
     } catch {
-      status = "fallback";
+      onDevice = true;
     } finally {
-      if (pendingFollowUp.current?.controller === controller) pendingFollowUp.current = null;
+      if (pendingFollowUp.current === controller) pendingFollowUp.current = null;
     }
     if (controller.signal.aborted) return;
 
     conversation.current = [...conversation.current, { question, answer: previousAnswerText(result) }].slice(-followUpHistoryLimit);
-    setAnswer(result);
-    setReplyStatus(status);
-  }
-
-  function setGeminiMode(enabled: boolean) {
-    questionDraft.current?.setCustomValidity("");
-    if (!enabled) {
-      const request = pendingFollowUp.current;
-      request?.controller.abort();
-      pendingFollowUp.current = null;
-      conversation.current = [];
-      if (request) setAnswer(request.fallback);
-      setReplyStatus("idle");
-    }
-    setUseGemini(enabled);
+    showAnswer(result, openedCard, onDevice);
   }
 
   function sendWithEnter(event: KeyboardEvent<HTMLTextAreaElement>) {
@@ -193,112 +194,91 @@ export function ReadingFollowUp({ reading, concern, selected, geminiAvailable }:
     }
   }
 
-  const offer = clarifier.step === "idle" ? answer?.clarification : clarifier.intent;
-  const replying = replyStatus === "generating";
+  const offer = clarifier.step === "idle" ? completed?.answer.clarification : clarifier.intent;
+  const resultIncludesClarifier = clarifier.step === "drawn"
+    && completed?.result.cards.some(({ id }) => id === clarifier.card.id);
+
+  function goBack(target: "summary" | "question") {
+    returnFocus.current = target;
+    onResultChange(false);
+  }
+
+  const clarification = offer && !replying && (
+    <div className="clarifier-area" ref={clarifierArea}>
+      <div aria-live="polite" aria-atomic="true">
+        {clarifier.step === "drawn" && (
+          <ClarifierResult card={clarifier.card} intent={clarifier.intent}
+            anchor={reading.cards.find(({ id }) => id === offer.anchorId) ?? reading.cards[2]} />
+        )}
+        {clarifier.step === "failed" && <p className="form-note">Mình chưa kết nối được với bàn bài. Bạn có thể thử lại.</p>}
+        {clarifier.step === "expired" && <p className="form-note">Lượt này đã hết hiệu lực để rút thêm. Bạn vẫn có thể hỏi về ba lá đã lật.</p>}
+      </div>
+      {clarifier.step === "idle" && <p className="form-note">Nếu vẫn còn một điểm chưa rõ, bạn có thể rút thêm một lá cho câu vừa hỏi.</p>}
+      {clarifier.step !== "drawn" && clarifier.step !== "expired" && (
+        <button className="button button-outline" type="button" disabled={clarifier.step === "drawing"}
+          onClick={() => void revealClarifier(offer)}>
+          {clarifier.step === "drawing" ? "Đang rút lá…" : clarifier.step === "failed" ? "Thử rút lại" : "Rút 1 lá làm rõ"}
+        </button>
+      )}
+    </div>
+  );
 
   return (
-    <section className="reading-surface reading-result" aria-labelledby="follow-up-title">
-      <h2 id="follow-up-title">Hỏi tiếp về lượt trải</h2>
-      <form className="follow-up-form" onSubmit={submit} autoComplete="off">
-        <label className="form-label" htmlFor="follow-up-question">Bạn muốn hỏi thêm điều gì?</label>
-        <textarea
-          className="reading-question-input"
-          id="follow-up-question"
-          ref={questionDraft}
-          rows={2}
-          required
-          readOnly={replying}
-          maxLength={useGemini ? followUpQuestionLimit : undefined}
-          autoComplete="off"
-          autoCorrect="off"
-          spellCheck={false}
-          aria-describedby={useGemini ? "follow-up-privacy gemini-privacy" : "follow-up-privacy"}
-          placeholder="Mình vẫn nhớ người ấy quá…"
-          enterKeyHint="send"
-          onKeyDown={sendWithEnter}
-          onInput={(event) => event.currentTarget.setCustomValidity("")}
-        />
-        <p className="form-note" id="follow-up-privacy">
-          {useGemini ? "Bạn có thể tâm sự hoặc hỏi thêm về những lá đã lật."
-            : "Bạn có thể tâm sự hoặc hỏi cụ thể hơn. Nội dung được xử lý ngay trong trình duyệt."}
-        </p>
-        {geminiAvailable && (
-          <div className="follow-up-opt-in">
-            <label className="form-label">
-              <input type="checkbox" checked={useGemini} aria-describedby="gemini-privacy"
-                onChange={(event) => setGeminiMode(event.currentTarget.checked)} />
-              Dùng Gemini để hỏi sâu hơn
-            </label>
-            <p className="form-note" id="gemini-privacy">
-              Khi bật, câu hỏi ở đây, tối đa ba lượt hỏi đáp gần nhất ở chế độ này và các lá đã lật được gửi tới Google Gemini.
-              Bạn có thể bỏ tên thật và thông tin nhận dạng trước khi gửi.
-            </p>
-          </div>
-        )}
-        <button className="button button-outline" type="submit" disabled={replying}>
-          {replying ? "Đang soạn gợi ý…" : useGemini ? "Hỏi Gemini" : "Xem gợi ý trả lời"}
-        </button>
-      </form>
-      {replyStatus === "fallback" && <p className="form-note" role="status">Gemini tạm thời chưa sẵn sàng. Dưới đây là gợi ý từ bộ bài trên thiết bị.</p>}
-      <div aria-live="polite" aria-atomic="true" aria-busy={replying}>
-        {answer && (
-          <div className="follow-up-answer">
-            <h3 ref={answerHeading}>Gợi ý trả lời</h3>
-            <p>{answer.reply}</p>
-            {!!answer.cardNotes?.length && (
-              <ul className="follow-up-cards" aria-label="Gợi ý từ ba lá đã lật">
-                {answer.cardNotes.map((note) => (
-                  <li key={note.id}>
-                    <h4>{note.name} · {note.direction}</h4>
-                    <span>{note.position}</span>
-                    <p>{note.text}</p>
-                  </li>
-                ))}
-              </ul>
-            )}
-            {answer.clarifierNote && (
-              <div className="follow-up-detail">
-                <h4>{answer.clarifierNote.position} · {answer.clarifierNote.name} · {answer.clarifierNote.direction}</h4>
-                <p>{answer.clarifierNote.text}</p>
-              </div>
-            )}
-            {answer.connection && (
-              <div className="follow-up-detail">
-                <h4>Đọc ba lá cùng nhau</h4>
-                <p>{answer.connection}</p>
-              </div>
-            )}
-            {answer.steps && (
-              <div className="follow-up-detail">
-                <h4>Việc bạn có thể thử hôm nay</h4>
-                <ol>
-                  {answer.steps.map((step) => <li key={step}>{step}</li>)}
-                </ol>
-              </div>
-            )}
-            {answer.reflection && <p className="follow-up-reflection">{answer.reflection}</p>}
-          </div>
-        )}
-      </div>
-      {offer && (
-        <div className="clarifier-area" ref={clarifierArea}>
-          <div aria-live="polite" aria-atomic="true">
-            {clarifier.step === "drawn" && (
-              <ClarifierResult card={clarifier.card} intent={clarifier.intent}
-                anchor={reading.cards.find(({ id }) => id === offer.anchorId) ?? reading.cards[2]} />
-            )}
-            {clarifier.step === "failed" && <p className="form-note">Mình chưa kết nối được với bàn bài. Bạn có thể thử lại.</p>}
-            {clarifier.step === "expired" && <p className="form-note">Lượt này đã hết hiệu lực để rút thêm. Bạn vẫn có thể hỏi về ba lá đã lật.</p>}
-          </div>
-          {clarifier.step === "idle" && <p className="form-note">Nếu vẫn còn một điểm chưa rõ, bạn có thể rút thêm một lá cho câu vừa hỏi.</p>}
-          {clarifier.step !== "drawn" && clarifier.step !== "expired" && (
-            <button className="button button-outline" type="button" disabled={clarifier.step === "drawing" || replying}
-              onClick={() => void revealClarifier(offer)}>
-              {clarifier.step === "drawing" ? "Đang rút lá…" : clarifier.step === "failed" ? "Thử rút lại" : "Rút 1 lá làm rõ"}
+    <>
+      <section className="reading-surface reading-result reading-follow-up" aria-labelledby="follow-up-title" hidden={!showForm}>
+        <h2 id="follow-up-title">Hỏi tiếp về lượt trải</h2>
+        <form className="follow-up-form" onSubmit={submit} autoComplete="off">
+          <label className="form-label" htmlFor="follow-up-question">Bạn muốn hỏi thêm điều gì?</label>
+          <textarea
+            className="reading-question-input"
+            id="follow-up-question"
+            ref={questionDraft}
+            rows={2}
+            required
+            readOnly={replying}
+            maxLength={remoteFollowUpAvailable ? followUpQuestionLimit : undefined}
+            autoComplete="off"
+            autoCorrect="off"
+            spellCheck={false}
+            placeholder="Mình vẫn nhớ người ấy quá…"
+            enterKeyHint="send"
+            onKeyDown={sendWithEnter}
+            onInput={(event) => event.currentTarget.setCustomValidity("")}
+          />
+          <div className="follow-up-form-actions">
+            <button className="button button-outline" type="submit" disabled={replying}>
+              {replying ? "Đang soạn gợi ý…" : "Xem gợi ý trả lời"}
             </button>
-          )}
-        </div>
+            {completed && !replying && (
+              <button className="exit-button" type="button" onClick={() => onResultChange(true)}>Xem lại gợi ý</button>
+            )}
+          </div>
+        </form>
+        {showForm && clarification}
+      </section>
+      {showResult && (
+        <>
+          <button className="exit-button follow-up-back" type="button" onClick={() => goBack("summary")}>
+            <span aria-hidden="true">←</span> Quay lại lượt trải
+          </button>
+          <article className="reading-surface follow-up-result-surface">
+            <h1 className="display-title" id="follow-up-result-title" tabIndex={-1} ref={resultHeading}>Gợi ý trả lời</h1>
+            {replying || !completed ? (
+              <p className="form-note" role="status">Đang soạn gợi ý…</p>
+            ) : (
+              <>
+                <FollowUpResultBody result={completed.result} />
+                {completed.result.cards.length > 0 && !resultIncludesClarifier && clarification}
+                <div className="follow-up-result-actions">
+                  <button className="button button-gold" type="button" onClick={() => goBack("question")}>
+                    Trò chuyện tiếp <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </>
+            )}
+          </article>
+        </>
       )}
-    </section>
+    </>
   );
 }

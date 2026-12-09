@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { topicLabels } from "@/lib/readings";
 import type { DrawnCard, Reading } from "@/lib/readings";
 import { guidanceForQuestion } from "./question-guidance";
 import type { QuestionConcern } from "./question-guidance";
@@ -15,12 +16,13 @@ function orientationLabel(card: DrawnCard) {
 }
 
 function CardTile({
-  card, revealed, selected, onChoose,
+  card, revealed, selected, onChoose, onFlipEnd,
 }: {
   card: DrawnCard;
   revealed: boolean;
   selected: boolean;
   onChoose: () => void;
+  onFlipEnd?: () => void;
 }) {
   const [imageFailed, setImageFailed] = useState(false);
 
@@ -35,7 +37,9 @@ function CardTile({
         onClick={onChoose}
       >
         <span className="card-float" aria-hidden="true">
-          <span className={revealed ? "card-inner card-inner-open" : "card-inner"}>
+          <span className={revealed ? "card-inner card-inner-open" : "card-inner"} onTransitionEnd={(event) => {
+            if (event.target === event.currentTarget && event.propertyName === "transform") onFlipEnd?.();
+          }}>
             <span className="card-side card-back">
               <Image src="/cards/back.webp" alt="" fill unoptimized loading="eager" />
             </span>
@@ -64,15 +68,40 @@ function CardTile({
   );
 }
 
-export function ReadingTable({ reading, concern, geminiAvailable }: {
+export function ReadingTable({ reading, concern, remoteFollowUpAvailable, showFollowUpResult, onFollowUpResultChange }: {
   reading: Reading;
   concern?: QuestionConcern;
-  geminiAvailable: boolean;
+  remoteFollowUpAvailable: boolean;
+  showFollowUpResult: boolean;
+  onFollowUpResultChange: (show: boolean) => void;
 }) {
   const [{ revealed, selected }, setOpen] = useState<OpenCards>({ revealed: [], selected: null });
+  const [screen, setScreen] = useState<"table" | "turn" | "summary" | "review">("table");
+  const screenHeading = useRef<HTMLHeadingElement>(null);
   const allOpen = revealed.length === reading.cards.length;
+  const lastCardFlipping = allOpen && screen === "table";
+  const turning = screen === "turn";
+  const showSummary = screen === "summary" && !showFollowUpResult;
   const active = selected === null ? null : reading.cards[selected];
-  const guidance = allOpen ? guidanceForQuestion(reading, concern) : undefined;
+  const guidance = showSummary ? guidanceForQuestion(reading, concern) : undefined;
+
+  useEffect(() => {
+    if (!lastCardFlipping && !turning) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const nextScreen = lastCardFlipping && !reduced ? "turn" : "summary";
+    const delay = reduced ? 0 : lastCardFlipping ? 1000 : 500;
+    // Finish each step even if the browser cancels its transition or animation event.
+    const timer = window.setTimeout(() => {
+      setScreen((previous) => previous === screen ? nextScreen : previous);
+    }, delay);
+    return () => window.clearTimeout(timer);
+  }, [lastCardFlipping, screen, turning]);
+
+  useEffect(() => {
+    if (screen !== "summary" && screen !== "review") return;
+    screenHeading.current?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [screen]);
 
   function choose(index: number) {
     setOpen((previous) => ({
@@ -89,8 +118,21 @@ export function ReadingTable({ reading, concern, geminiAvailable }: {
     });
   }
 
-  return (
-    <>
+  const table = screen !== "summary" && (
+    <div className={turning ? "reading-table-turn" : undefined} onAnimationEnd={(event) => {
+      if (turning && event.target === event.currentTarget) setScreen("summary");
+    }}>
+      <header className="reading-intro">
+        <p className="eyebrow inline-flex items-center gap-3">
+          <span aria-hidden="true">✦</span>
+          {topicLabels[reading.topic]}
+          <span aria-hidden="true">✦</span>
+        </p>
+        <h1 className="display-title reading-title" id="reading-title" tabIndex={-1} ref={screenHeading}>
+          Ba lá dành cho bạn
+        </h1>
+        <p>{allOpen ? "Chọn một lá để xem lại lời giải." : "Chọn một lá bất kỳ hoặc lật lần lượt."}</p>
+      </header>
       <ol className="tarot-grid">
         {reading.cards.map((card, index) => (
           <CardTile
@@ -99,21 +141,28 @@ export function ReadingTable({ reading, concern, geminiAvailable }: {
             revealed={revealed.includes(index)}
             selected={selected === index}
             onChoose={() => choose(index)}
+            onFlipEnd={lastCardFlipping && index === revealed.at(-1) ? () => setScreen("turn") : undefined}
           />
         ))}
       </ol>
 
       <div className="table-actions">
-        <button
-          type="button"
-          className="button button-gold flip-button"
-          onClick={revealNext}
-          aria-controls="reading-result"
-          aria-disabled={allOpen}
-        >
-          <span aria-hidden="true" className="button-star">✦</span>
-          {allOpen ? "Đã lật đủ 3 lá" : revealed.length ? "Lật lá tiếp theo" : "Lật lá đầu tiên"}
-        </button>
+        {screen === "review" ? (
+          <button className="button button-gold" type="button" onClick={() => setScreen("summary")}>
+            Về tổng kết <span aria-hidden="true">→</span>
+          </button>
+        ) : (
+          <button
+            type="button"
+            className="button button-gold flip-button"
+            onClick={revealNext}
+            aria-controls="reading-result"
+            aria-disabled={allOpen}
+          >
+            <span aria-hidden="true" className="button-star">✦</span>
+            {allOpen ? "Đã lật đủ 3 lá" : revealed.length ? "Lật lá tiếp theo" : "Lật lá đầu tiên"}
+          </button>
+        )}
         <p className="flip-progress">
           <span aria-hidden="true" className="progress-dots">
             {reading.cards.map((card, index) => (
@@ -126,7 +175,7 @@ export function ReadingTable({ reading, concern, geminiAvailable }: {
 
       <p role="status" className="sr-only">
         {active ? `${revealed.length} lá đã lật. ${active.position}, ${active.nameVi}, ${orientationLabel(active)}.` : ""}
-        {allOpen && " Tổng kết ba lá ở bên dưới."}
+        {(lastCardFlipping || turning) && " Đang mở tổng kết ba lá."}
       </p>
       <section className="reading-surface reading-result" id="reading-result" aria-labelledby="result-title">
         {active && <p className="eyebrow result-position">{active.position}</p>}
@@ -145,24 +194,38 @@ export function ReadingTable({ reading, concern, geminiAvailable }: {
           <p className="result-empty">Khi bạn lật lá đầu tiên, lời giải sẽ hiện ở đây.</p>
         )}
       </section>
-      {allOpen && (
-        <section className="reading-surface reading-result" aria-labelledby="summary-title">
-          <h2 id="summary-title">Tổng kết ba lá</h2>
-          <ul className="reading-summary">
-            {reading.summary.split("\n\n").map((item) => {
-              const [label, takeaway] = item.split("\n");
-              return <li key={label}><h3>{label}</h3><p>{takeaway}</p></li>;
-            })}
-          </ul>
-          {guidance && (
-            <div className="reading-guidance">
-              <h3>Gợi ý sau trải bài</h3>
-              <p>{guidance}</p>
-            </div>
-          )}
-        </section>
+    </div>
+  );
+
+  return (
+    <div className={showSummary ? "reading-summary-arrival" : undefined}>
+      {table}
+      {showSummary && (
+        <>
+          <button className="exit-button follow-up-back" type="button" onClick={() => setScreen("review")}>
+            <span aria-hidden="true">←</span> Xem lại ba lá
+          </button>
+          <section className="reading-surface reading-result" aria-labelledby="reading-title">
+            <h1 className="display-title reading-summary-title" id="reading-title" tabIndex={-1} ref={screenHeading}>
+              Tổng kết ba lá
+            </h1>
+            <ul className="reading-summary">
+              {reading.summary.split("\n\n").map((item) => {
+                const [label, takeaway] = item.split("\n");
+                return <li key={label}><h3>{label}</h3><p>{takeaway}</p></li>;
+              })}
+            </ul>
+            {guidance && (
+              <div className="reading-guidance">
+                <h3>Gợi ý sau trải bài</h3>
+                {guidance.split("\n\n").map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              </div>
+            )}
+          </section>
+        </>
       )}
-      {allOpen && <ReadingFollowUp reading={reading} concern={concern} selected={active} geminiAvailable={geminiAvailable} />}
-    </>
+      {allOpen && <ReadingFollowUp reading={reading} concern={concern} selected={active} remoteFollowUpAvailable={remoteFollowUpAvailable}
+        showForm={showSummary} showResult={showFollowUpResult} onResultChange={onFollowUpResultChange} />}
+    </div>
   );
 }

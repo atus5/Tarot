@@ -11,6 +11,7 @@ export const runtime = "nodejs";
 
 const fields = ["readingId", "question", "history", "initialConcern", "focusedCardId", "clarifierShown", "consent"];
 const invalidMessage = "Nội dung hỏi tiếp chưa hợp lệ.";
+const unavailableMessage = "Tạm thời chưa lấy được gợi ý trả lời.";
 const callsByReading = new Map<string, number>();
 let rateWindowEndsAt = 0;
 let callsInWindow = 0;
@@ -63,7 +64,7 @@ export async function POST(request: Request) {
   const payload = await readReadingRequest(request, fields, invalidMessage, 32 * 1024);
   if (payload instanceof Response) return payload;
   if (payload.consent !== true) {
-    return apiError(400, "CONSENT_REQUIRED", "Hãy bật Gemini trước khi gửi câu hỏi.");
+    return apiError(400, "CONSENT_REQUIRED", "Hãy gửi câu hỏi từ mục Hỏi tiếp về lượt trải.");
   }
 
   const question = readText(payload.question, followUpQuestionLimit);
@@ -78,13 +79,13 @@ export async function POST(request: Request) {
   }
 
   const config = geminiConfiguration();
-  if (!config) return apiError(503, "FOLLOW_UP_UNAVAILABLE", "Gemini hiện chưa sẵn sàng.");
+  if (!config) return apiError(503, "FOLLOW_UP_UNAVAILABLE", unavailableMessage);
 
   const readingId = payload.readingId.toLowerCase();
   try {
     const response = await fetchReading(request, "/api/readings/context", { readingId });
     if (response.status === 404) {
-      return apiError(404, "READING_EXPIRED", "Lượt trải này đã hết hiệu lực hỏi tiếp với Gemini.");
+      return apiError(404, "READING_EXPIRED", "Lượt trải này đã hết hiệu lực hỏi tiếp.");
     }
     if (!response.ok) throw new Error("Reading context unavailable");
 
@@ -100,7 +101,7 @@ export async function POST(request: Request) {
 
     const retryAfter = allowCall(readingId);
     if (retryAfter) {
-      return apiError(429, "FOLLOW_UP_LIMIT", "Bạn có thể hỏi tiếp với Gemini sau ít giây.", { "Retry-After": String(retryAfter) });
+      return apiError(429, "FOLLOW_UP_LIMIT", "Bạn có thể hỏi tiếp sau ít giây.", { "Retry-After": String(retryAfter) });
     }
     activeCalls++;
     try {
@@ -121,6 +122,6 @@ export async function POST(request: Request) {
       activeCalls--;
     }
   } catch {
-    return apiError(503, "FOLLOW_UP_UNAVAILABLE", "Gemini hiện chưa sẵn sàng.");
+    return apiError(503, "FOLLOW_UP_UNAVAILABLE", unavailableMessage);
   }
 }

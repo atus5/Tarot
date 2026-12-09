@@ -34,6 +34,6 @@ export async function requestFollowUp(data: FollowUpRequest, signal: AbortSignal
     cache: "no-store",
     signal: AbortSignal.any([signal, AbortSignal.timeout(30_000)]),
   });
-  if (!response.ok) throw new Error("Lời gợi ý từ Gemini chưa sẵn sàng");
+  if (!response.ok) throw new Error("Lời gợi ý chưa sẵn sàng");
   return response.json() as Promise<GeneratedFollowUp>;
 }

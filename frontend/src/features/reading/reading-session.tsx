@@ -16,11 +16,12 @@ type Session =
   | { step: "failed"; concern?: QuestionConcern }
   | { step: "spread"; reading: Reading; concern?: QuestionConcern };
 
-export function ReadingSession({ automatic, geminiAvailable }: { automatic: boolean; geminiAvailable: boolean }) {
+export function ReadingSession({ automatic, remoteFollowUpAvailable }: { automatic: boolean; remoteFollowUpAvailable: boolean }) {
   const router = useRouter();
   const questionDraft = useRef<HTMLTextAreaElement>(null);
   const [topic, setTopic] = useState<ReadingTopic>("GENERAL");
   const [session, setSession] = useState<Session>({ step: automatic ? "drawing" : "question" });
+  const [showFollowUpResult, setShowFollowUpResult] = useState(false);
   const pending = useRef<AbortController | null>(null);
 
   const start = useCallback(async (nextTopic: ReadingTopic, concern?: QuestionConcern) => {
@@ -28,6 +29,7 @@ export function ReadingSession({ automatic, geminiAvailable }: { automatic: bool
 
     const controller = new AbortController();
     pending.current = controller;
+    setShowFollowUpResult(false);
     setSession({ step: "drawing" });
     try {
       const reading = await drawReading(nextTopic, controller.signal);
@@ -79,30 +81,30 @@ export function ReadingSession({ automatic, geminiAvailable }: { automatic: bool
   }
 
   const isQuestion = session.step === "question";
-  const displayedTopic = session.step === "spread" ? session.reading.topic : topic;
+  const isFollowUpResult = session.step === "spread" && showFollowUpResult;
 
   return (
-    <main id="noi-dung" className="reading-shell" aria-labelledby="reading-title" tabIndex={-1}>
+    <main id="noi-dung" className={isFollowUpResult ? "reading-shell follow-up-result-page" : "reading-shell"}
+      aria-labelledby={isFollowUpResult ? "follow-up-result-title" : "reading-title"} tabIndex={-1}>
       {session.step !== "ended" && (
         <>
-          <header className="reading-intro">
+          {session.step !== "spread" && <header className="reading-intro">
             <p className="eyebrow inline-flex items-center gap-3">
               <span aria-hidden="true">✦</span>
-              {isQuestion ? "Trải bài Tarot" : topicLabels[displayedTopic]}
+              {isQuestion ? "Trải bài Tarot" : topicLabels[topic]}
               <span aria-hidden="true">✦</span>
             </p>
             <h1 className="display-title reading-title" id="reading-title">
               {isQuestion ? "Bạn muốn hỏi điều gì?" : "Ba lá dành cho bạn"}
             </h1>
             {isQuestion && <p>Chọn một chủ đề và viết câu hỏi nếu bạn muốn.</p>}
-            {session.step === "spread" && <p>Chọn một lá bất kỳ hoặc lật lần lượt.</p>}
-          </header>
+          </header>}
 
           {isQuestion && (
             <form className="reading-surface question-form" onSubmit={submit} autoComplete="off">
               <div>
                 <label htmlFor="reading-question" className="form-label">
-                  Câu hỏi của bạn <span>(không bắt buộc)</span>
+                  Câu hỏi của bạn
                 </label>
                 <textarea
                   className="reading-question-input"
@@ -167,7 +169,8 @@ export function ReadingSession({ automatic, geminiAvailable }: { automatic: bool
 
           {session.step === "spread" && (
             <ReadingTable key={session.reading.readingId} reading={session.reading} concern={session.concern}
-              geminiAvailable={geminiAvailable} />
+              remoteFollowUpAvailable={remoteFollowUpAvailable} showFollowUpResult={isFollowUpResult}
+              onFollowUpResultChange={setShowFollowUpResult} />
           )}
 
           {!isQuestion && (

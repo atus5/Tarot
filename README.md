@@ -6,14 +6,15 @@ Lá & Trăng là website Tarot tiếng Việt dành cho một lượt chiêm ngh
 
 - **Rút 3 lá** bắt đầu lượt Tổng quan theo ba vị trí Quá khứ, Hiện tại và Tương lai.
 - **Mình có một câu hỏi** cho phép chọn chủ đề Tổng quan, Tình cảm hoặc Công việc. Trình duyệt nhận diện mối băn khoăn để điều chỉnh gợi ý và xóa câu hỏi gốc khi bắt đầu trải.
-- Lật bài theo thứ tự hoặc chọn bất kỳ lá nào. Mỗi lá có hình minh họa và lời giải theo chiều xuôi, chiều ngược và vị trí. Sau lá thứ ba, phần tổng kết hiện cùng một gợi ý hành động kết nối cả lượt trải.
-- **Hỏi tiếp về lượt trải** xuất hiện sau khi lật đủ ba lá. Bạn có thể tâm sự hoặc hỏi tiếp dựa trên những lá vừa lật. Khi máy chủ được cấu hình, tùy chọn **Dùng Gemini để hỏi sâu hơn** nối câu hỏi mới với các lượt trước đó và giải từng lá theo đúng chiều đã rút. Gợi ý biên soạn vẫn có sẵn trên thiết bị. Nếu còn một điểm cần giải thích, bạn có thể chọn rút một **lá làm rõ**.
+- Lật theo thứ tự hoặc chọn bất kỳ lá nào để xem ảnh và lời giải theo vị trí, chiều xuôi hay ngược. Khi lá thứ ba lật xong, bàn bài chuyển sang **Tổng kết ba lá** và **Hỏi tiếp về lượt trải** bằng hiệu ứng xoay như lật thẻ. Với tùy chọn giảm chuyển động của hệ điều hành, trang đổi màn ngay.
+- **Gợi ý sau trải bài** kết nối ý nghĩa của ba lá vừa lật với mối băn khoăn của người xem. Nút **Xem lại ba lá** mở lại đúng bộ bài đã rút.
+- **Xem gợi ý trả lời** mở màn kết quả trong cùng tab, với ảnh từng lá bên cạnh lời giải. **Trò chuyện tiếp** đưa bạn về ô hỏi và giữ mạch trao đổi. Với câu hỏi cụ thể, khách có thể rút thêm một **lá làm rõ**. Trang dùng gợi ý có sẵn trên thiết bị khi dịch vụ trả lời chưa được cấu hình hoặc không phản hồi.
 
 ## Chạy local trên Windows
 
 Dùng JDK 21 và Node.js 24 hoặc 26 với npm. Đặt `JAVA_HOME` trỏ đến JDK 21. Ứng dụng dùng Spring Boot 4.2.0, Maven 3.9.16 qua Maven Wrapper, Next.js 16.5.1, React 19.3.1, TypeScript 5.9.3 và Tailwind CSS 4.3.5.
 
-Mở hai terminal PowerShell từ thư mục gốc. Lần đầu, Maven Wrapper và npm tải các gói phụ thuộc. Sau khi cài gói, lượt trải chạy hoàn toàn trên máy. [Tài liệu Maven Wrapper](https://maven.apache.org/tools/wrapper/) · [Tài liệu cài đặt Next.js](https://nextjs.org/docs/app/getting-started/installation)
+Mở hai terminal PowerShell từ thư mục gốc. Lần đầu, Maven Wrapper và npm tải các gói phụ thuộc. Việc rút bài và đọc lời giải có sẵn chạy trên máy. Phần hỏi tiếp kết nối tới Google khi máy chủ được cấu hình khóa Gemini. [Tài liệu Maven Wrapper](https://maven.apache.org/tools/wrapper/) · [Tài liệu cài đặt Next.js](https://nextjs.org/docs/app/getting-started/installation)
 
 ### Terminal 1 · Spring Boot trên cổng 8080
 
@@ -43,7 +44,7 @@ GEMINI_API_KEY=
 # GEMINI_MODEL=gemini-3.6-flash
 ```
 
-Sau khi lật đủ ba lá, bật **Dùng Gemini để hỏi sâu hơn** rồi bấm **Hỏi Gemini**. Next.js dùng tối đa ba lượt hỏi đáp gần nhất ở chế độ Gemini. Chỉ gửi nội dung bạn muốn chia sẻ với Google. Google khuyến cáo giữ thông tin nhạy cảm, bí mật hoặc cá nhân ngoài dịch vụ miễn phí. [Điều khoản dữ liệu Gemini](https://aistudio.google.com/docs/terms#data-use-unpaid)
+Sau khi lật đủ ba lá, bấm **Xem gợi ý trả lời** để sang bước đọc kết quả. Khi tính năng máy chủ được cấu hình, Next.js gửi tới Google câu hỏi, chủ đề, các lá đã lật và tối đa ba lượt hỏi đáp gần nhất. Chi tiết về dữ liệu nằm trong mục **Quyền riêng tư** ở chân trang. [Điều khoản dữ liệu Gemini](https://aistudio.google.com/docs/terms#data-use-unpaid)
 
 ## API và bộ bài
 
@@ -51,7 +52,7 @@ Sau khi lật đủ ba lá, bật **Dùng Gemini để hỏi sâu hơn** rồi b
 
 `POST /api/readings/clarifier` nhận `readingId` và trả về `{ readingId, card }`. Spring Boot dành lá kế tiếp từ cùng bộ bài đã xáo và trả lại đúng lá đó nếu thử lại. Mã lượt nằm trong bộ nhớ tiến trình và có hiệu lực rút thêm tối đa hai giờ. Khi lượt trải đã hết hiệu lực hoặc Spring Boot đã khởi động lại, API trả HTTP 404 với mã `READING_EXPIRED`.
 
-`POST /api/readings/follow-up` của Next.js nhận mã lượt, câu hỏi, bối cảnh hỏi đáp gần đây và xác nhận dùng Gemini. Next.js lấy các lá của lượt từ Spring Boot, rồi gọi Gemini bằng khóa máy chủ. API trả lời tiếng Việt gồm mở đầu, diễn giải từng lá, phần tổng hợp, các bước có thể thử và một câu tiếp nối khi cần. Nếu gọi Gemini thất bại, giao diện hiện lời gợi ý biên soạn.
+`POST /api/readings/follow-up` của Next.js nhận mã lượt, câu hỏi, bối cảnh hỏi đáp gần đây và trường `consent: true` khi khách gửi biểu mẫu. Next.js lấy các lá của lượt từ Spring Boot, rồi gọi Gemini bằng khóa máy chủ. API trả lời tiếng Việt gồm mở đầu, diễn giải từng lá, phần tổng hợp, các bước có thể thử và một câu tiếp nối khi cần. Nếu gọi Gemini thất bại, giao diện hiện lời gợi ý biên soạn.
 
 ```powershell
 $body = @{ topic = 'GENERAL' } | ConvertTo-Json -Compress
@@ -62,7 +63,7 @@ Bộ bài có **78 lá** gồm 22 lá Ẩn chính và 56 lá Ẩn phụ. Bốn b
 
 ## Bảo mật và dữ liệu
 
-- Câu hỏi ban đầu được xử lý trong trình duyệt và xóa khi bắt đầu trải. Chế độ hỏi tiếp trên thiết bị cũng xử lý cục bộ. Khi người xem bật Gemini, Next.js lược bỏ một số dạng email, số điện thoại và mã định danh thường gặp trước khi gọi Google. Lịch sử nằm trong bộ nhớ trình duyệt và được xóa khi tắt Gemini, kết thúc lượt hoặc rời trang. Ứng dụng không ghi câu hỏi hoặc câu trả lời vào cookie, web storage hay log.
+- Câu hỏi ban đầu được xử lý trong trình duyệt và xóa khi bắt đầu trải. Khi chuyển câu hỏi tiếp theo tới Google, Next.js lược bỏ một số dạng email, số điện thoại và mã định danh thường gặp. Lịch sử nằm trong bộ nhớ trình duyệt và được xóa khi kết thúc lượt hoặc rời trang. Ứng dụng không ghi câu hỏi hoặc câu trả lời vào cookie, web storage hay log.
 - Giữ khóa dịch vụ trong môi trường phía server hoặc kho bí mật. Git bỏ qua các tệp `.env*` thật và một số định dạng khóa riêng. Thư mục `public` dành cho tài sản hiển thị. Next.js từ chối cấu hình có tệp bí mật trong đó hoặc biến `NEXT_PUBLIC_` có tên khóa, token hay mật khẩu. [Biến môi trường của Next.js](https://nextjs.org/docs/app/guides/environment-variables)
 - Bản production dùng CSP có nonce cho JavaScript và tắt source map trình duyệt. Thông báo lỗi từ API dùng mã cố định. API lọc trường gửi đến Spring Boot và trường trả kết quả. [CSP của Next.js](https://nextjs.org/docs/app/guides/content-security-policy)
 - API rút bài nhận tối đa 1 KiB JSON và giới hạn 60 lượt gọi hợp lệ mỗi phút trên mỗi tiến trình Next.js. API Gemini nhận tối đa 32 KiB. Mỗi phút, API nhận tối đa 5 câu hỏi cho một lượt trải và 15 câu hỏi trên một tiến trình. Cổng public cần HTTPS và hạn mức tại reverse proxy hoặc nền tảng triển khai, đặc biệt khi chạy nhiều tiến trình. [OWASP API4](https://api-security.owasp.org/editions/2023/en/0xa4-unrestricted-resource-consumption/)
@@ -101,11 +102,11 @@ Từ `frontend`, chạy `npm.cmd ci`, sau đó chạy `npm.cmd run typecheck`, `
 
 ### Trình duyệt
 
-Mở Network trong Chromium và đi qua cả hai nhánh ở độ rộng desktop hoặc mobile. Bấm đúp nút rút tạo một POST có đúng `topic`. Đối chiếu từng lá hiển thị với response của Spring Boot. Lật đủ ba lá và xem lại lá đầu tạo 0 POST mới. Khi kết thúc rồi rút lại, lượt mới có `readingId` khác, câu hỏi trống và bàn bài bắt đầu ở 0/3.
+Mở Network trong Chromium và đi qua cả hai nhánh trên mobile và desktop. Bấm đúp nút rút tạo một POST có đúng `topic`. Đối chiếu từng lá hiển thị với phản hồi của Spring Boot. Sau khi lá thứ ba lật xong, kiểm tra màn tổng kết và ô hỏi tiếp xuất hiện trong cùng tab. Dùng **Xem lại ba lá** để đối chiếu lá đầu và xác nhận số request rút bài vẫn giữ nguyên. Thử lật bằng Enter hoặc Space và thử lại với chế độ giảm chuyển động. Khi kết thúc rồi rút lại, kiểm tra lượt mới có `readingId` khác, câu hỏi trống và bàn bài bắt đầu ở 0/3.
 
-Sau khi lật đủ ba lá, thử tâm sự “Mình vẫn nhớ người ấy quá”, rồi trả lời “mỗi ngày” và “vào buổi tối”. Lời gợi ý bám vào chi tiết mới và đúng chiều của ba lá đã lật. Hỏi “Tối nay mình nên làm gì khi lại muốn nhắn cho người ấy?” để kiểm tra tùy chọn **Rút 1 lá làm rõ**. Network chỉ có thêm một POST với mã lượt trải sau khi bấm rút thêm. Lá làm rõ có mã khác ba lá ban đầu và có thể được hỏi lại trong cùng lượt.
+Khi chạy thiếu khóa API, sau khi lật đủ ba lá, thử tâm sự “Mình vẫn nhớ người ấy quá”, rồi trả lời “mỗi ngày” và “vào buổi tối”. Lời gợi ý bám vào chi tiết mới và đúng chiều của ba lá đã lật. Hỏi “Tối nay mình nên làm gì khi lại muốn nhắn cho người ấy?” để kiểm tra tùy chọn **Rút 1 lá làm rõ**. Network chỉ có thêm một POST với mã lượt trải sau khi bấm rút thêm. Lá làm rõ có mã khác ba lá ban đầu và có thể được hỏi lại trong cùng lượt.
 
-Khi cấu hình Gemini, thử lại chuỗi câu trên ở chế độ Gemini và kiểm tra Network. Trình duyệt gửi câu hỏi tới `/api/readings/follow-up` trên cùng origin. Nếu Gemini lỗi hoặc hết thời gian chờ, trang dùng gợi ý có sẵn để người xem tiếp tục.
+Khi có khóa API, kiểm tra Network lúc nhập câu hỏi và lúc bấm **Xem gợi ý trả lời**. Trình duyệt chỉ gửi câu hỏi tới `/api/readings/follow-up` trên cùng origin khi gửi biểu mẫu. Kết quả hiện trong cùng tab. Đối chiếu hình, chiều và lời giải từng lá rồi bấm **Trò chuyện tiếp** để thử gửi câu hỏi thứ hai trong cùng lượt. Nếu xử lý lỗi hoặc hết thời gian chờ, trang dùng gợi ý có sẵn.
 
 Dừng Spring Boot để kiểm tra trạng thái lỗi. Sau khi chạy lại backend, bấm **Thử lại** để nhận ba lá với cùng chủ đề.
 

@@ -123,18 +123,28 @@ export function stepForConcern(concern?: QuestionConcern): string | undefined {
 
 export function guidanceForQuestion(reading: Reading, concern?: QuestionConcern): string | undefined {
   const step = stepForConcern(concern);
-  if (!step) return reading.guidance;
+  const [first, middle, last] = reading.cards;
+  const variant = (reading.readingId.codePointAt(0) ?? 0) % 3;
 
   if (concern === "moving-on") {
-    const note = reading.cards?.[1]?.followUp?.movingOn;
-    return note ? step + " " + note : step;
+    const [firstNote, middleNote, lastNote] = reading.cards.map((card) => card.followUp?.movingOn);
+    if (firstNote && middleNote && lastNote) {
+      return [
+        `${first.nameVi} gợi một cách nhìn lại điều bạn vẫn mang theo. ${firstNote}\n\nKhi nỗi nhớ quay lại, ${middle.nameVi} gợi bạn thử một hướng khác. ${middleNote}\n\nĐể chọn cách đi tiếp, hãy xem lời nhắc của ${last.nameVi}. ${lastNote}`,
+        `${middle.nameVi} dành cho điều đang khiến bạn bận lòng lúc này. ${middleNote}\n\n${first.nameVi} giúp bạn nhìn lại một phần chuyện đã qua. ${firstNote}\n\nTừ đó, thử cân nhắc gợi ý của ${last.nameVi}. ${lastNote}`,
+        `Nếu muốn bắt đầu từ một việc mình có thể làm hôm nay, hãy đọc ${last.nameVi} trước. ${lastNote}\n\n${first.nameVi} gợi thêm cách hiểu về những gì bạn còn nhớ. ${firstNote}\n\n${middle.nameVi} nhắc bạn để ý cảm giác của mình ngay lúc này. ${middleNote}`,
+      ][variant];
+    }
   }
 
   const parts = reading.guidanceParts;
-  const reflection = parts
-    ? "Khi cân nhắc bước này, hãy nhìn lại " + parts.firstFocus + " và xem việc " + parts.action
-      + " có ích cho bạn ở chỗ nào. Sau đó, để ý thêm " + parts.lastFocus + " để chọn cách đi tiếp."
+  const guidance = parts
+    ? [
+      `${first.nameVi} gợi bạn nhìn lại ${parts.firstFocus}. Với ${middle.nameVi}, bạn có thể ${parts.action}. ${last.nameVi} nhắc bạn cân nhắc ${parts.lastFocus} trước khi đi tiếp.`,
+      `Bạn có thể bắt đầu từ gợi ý của ${middle.nameVi} và thử ${parts.action}. Khi xem lại bước đó, hãy để ý ${parts.firstFocus} qua ${first.nameVi}, rồi cân nhắc ${parts.lastFocus} mà ${last.nameVi} gợi ra.`,
+      `${last.nameVi} đưa sự chú ý về ${parts.lastFocus}. Để biết bước nào vừa sức, hãy nhìn lại ${parts.firstFocus} qua ${first.nameVi}. ${middle.nameVi} gợi một việc bạn có thể thử là ${parts.action}.`,
+    ][variant]
     : reading.guidance;
 
-  return reflection ? step + " " + reflection : step;
+  return guidance && step ? guidance + "\n\n" + step : guidance ?? step;
 }

@@ -14,7 +14,7 @@ export function proxy(request: NextRequest) {
     return new NextResponse(null, { status: 404, headers: { "Cache-Control": "no-store" } });
   }
 
-  if (path !== "/" && path !== "/trai-bai") return NextResponse.next();
+  if (path !== "/" && path !== "/trai-bai" && path !== "/quyen-rien-tu") return NextResponse.next();
 
   const nonce = randomBytes(18).toString("base64");
   const development = process.env.NODE_ENV === "development";
