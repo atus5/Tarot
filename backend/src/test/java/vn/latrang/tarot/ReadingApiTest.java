@@ -11,10 +11,12 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import vn.latrang.tarot.deck.Orientation;
+import vn.latrang.tarot.deck.TarotCard;
 import vn.latrang.tarot.deck.TarotDeck;
 import vn.latrang.tarot.reading.ReadingTopic;
 
 import java.util.ArrayList;
+import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -28,6 +30,39 @@ class ReadingApiTest {
     @Autowired MockMvc api;
     @Autowired ObjectMapper mapper;
     @Autowired TarotDeck deck;
+
+    @Test
+    void loadsEveryArcanaWithArtAndCompleteReadingText() {
+        var expectedIds = new ArrayList<>(List.of(
+                "the-fool", "the-magician", "the-high-priestess", "the-empress", "the-emperor", "the-hierophant",
+                "the-lovers", "the-chariot", "strength", "the-hermit", "wheel-of-fortune", "justice",
+                "the-hanged-man", "death", "temperance", "the-devil", "the-tower", "the-star", "the-moon",
+                "the-sun", "judgement", "the-world"));
+        var ranks = List.of("ace", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+                "page", "knight", "queen", "king");
+        for (var suit : List.of("wands", "cups", "swords", "pentacles")) {
+            ranks.forEach(rank -> expectedIds.add(rank + "-of-" + suit));
+        }
+
+        assertThat(deck.cards()).extracting(TarotCard::id).containsExactlyInAnyOrderElementsOf(expectedIds);
+        assertThat(deck.cards()).extracting(TarotCard::nameVi).doesNotHaveDuplicates();
+        for (var card : deck.cards()) {
+            assertThat(card.nameVi()).isNotBlank();
+            assertThat(card.imagePath()).isEqualTo("/cards/" + card.id() + ".webp");
+            assertThat(card.meanings()).containsOnlyKeys(Orientation.values());
+            assertThat(card.meanings().values()).allSatisfy(meaning -> {
+                assertThat(meaning.interpretation()).isNotBlank();
+                assertThat(meaning.takeaway()).isNotBlank();
+            });
+            assertThat(card.meanings().get(Orientation.UPRIGHT).interpretation())
+                    .isNotEqualTo(card.meanings().get(Orientation.REVERSED).interpretation());
+            assertThat(card.reflections()).containsOnlyKeys(ReadingTopic.values());
+            for (var topic : ReadingTopic.values()) {
+                assertThat(card.reflections().get(topic)).hasSize(topic.positions().size())
+                        .allSatisfy(reflection -> assertThat(reflection).isNotBlank());
+            }
+        }
+    }
 
     @ParameterizedTest
     @ValueSource(strings = {"GENERAL", "LOVE", "WORK"})

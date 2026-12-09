@@ -10,6 +10,7 @@ import java.util.List;
 
 @Component
 public class TarotDeck {
+    private static final int FULL_DECK_SIZE = 78;
     private final List<TarotCard> cards;
 
     public TarotDeck(ObjectMapper mapper) throws IOException {
@@ -17,8 +18,8 @@ public class TarotDeck {
         try (var stream = source.getInputStream()) {
             cards = List.copyOf(mapper.readValue(stream, new TypeReference<List<TarotCard>>() {}));
         }
-        if (cards.size() < 6 || cards.stream().map(TarotCard::id).distinct().count() != cards.size()) {
-            throw new IllegalStateException("The sample Tarot deck requires at least six distinct cards");
+        if (cards.size() != FULL_DECK_SIZE || cards.stream().map(TarotCard::id).distinct().count() != FULL_DECK_SIZE) {
+            throw new IllegalStateException("The Tarot deck requires exactly 78 distinct cards");
         }
     }
 

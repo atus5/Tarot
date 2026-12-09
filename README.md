@@ -33,7 +33,7 @@ Mở [trang chủ Lá & Trăng](http://localhost:3000) hoặc [mở thẳng bi�
 
 Route handler phía server của Next.js chuyển tiếp `/api/readings` đến `http://localhost:8080` theo mặc định. Khi chạy backend tại một origin khác, đặt `TAROT_API_ORIGIN` trong môi trường hoặc trong `frontend/.env.local` trước khi khởi động. `frontend/.env.example` liệt kê biến cần cấu hình. Bản mặc định dùng hai cổng local và các gói nhúng sẵn font tiếng Việt.
 
-## API và dữ liệu mẫu
+## API và bộ bài
 
 `POST /api/readings` nhận một trường `topic` với mã `GENERAL`, `LOVE` hoặc `WORK`. API trả về `readingId`, `topic`, đúng ba `cards` theo thứ tự trải và `summary`. Mỗi lá có `id`, `nameVi`, `position`, `orientation`, `imagePath` và `interpretation`. Chủ đề sai nhận HTTP 400 với mã `INVALID_TOPIC`. JSON sai hoặc chứa trường ngoài hợp đồng nhận HTTP 400 với mã `INVALID_REQUEST`. Phản hồi thành công và lỗi dữ liệu đặt `Cache-Control: no-store`.
 
@@ -42,7 +42,7 @@ $body = @{ topic = 'GENERAL' } | ConvertTo-Json -Compress
 Invoke-RestMethod -Uri 'http://localhost:3000/api/readings' -Method Post -ContentType 'application/json' -Body $body
 ```
 
-Bộ mẫu có **6 lá** gồm Mặt Trăng, Ngôi Sao, Mặt Trời, Ẩn Sĩ, Sức Mạnh và Tiết Chế. Mỗi lá có lời giải xuôi, ngược và lời gợi mở riêng ở từng vị trí của mỗi chủ đề. Tổng kết dùng cả ba lá vừa rút. Tải lại hay kết thúc sẽ xóa phiên đang xem.
+Bộ bài có **78 lá** gồm 22 lá Ẩn chính và 56 lá Ẩn phụ. Bốn bộ Gậy, Cốc, Kiếm và Tiền có 14 lá mỗi bộ. Spring Boot rút ba lá khác nhau từ cả bộ. Mỗi lá có ảnh riêng, lời giải xuôi và ngược, cùng lời gợi mở theo vị trí của từng chủ đề. Tổng kết dùng cả ba lá vừa rút. Tải lại hay kết thúc sẽ xóa phiên đang xem.
 
 ## Bảo mật và dữ liệu
 
@@ -59,7 +59,7 @@ frontend/
   src/features/reading/   Chọn chủ đề, bàn bài, lời giải và tổng kết
   src/lib/readings.ts     Hợp đồng và client HTTP
   public/art/             Hình minh họa trang chủ
-  public/cards/           Mặt lưng chung và sáu mặt bài
+  public/cards/           Mặt lưng chung và 78 mặt bài WebP
   package-lock.json
 backend/
   .mvn/wrapper/
@@ -77,7 +77,7 @@ README.md
 
 ### Backend
 
-Từ `backend`, chạy `.\mvnw.cmd test`. Tám kiểm thử bao phủ quy tắc rút ba lá khác nhau, thứ tự cho cả ba chủ đề, lời giải đúng lá và chiều, tổng kết, mã lỗi 400 và tiêu đề `no-store`.
+Từ `backend`, chạy `.\mvnw.cmd test`. Kiểm thử xác nhận đủ 78 mã lá và dữ liệu của cả hai chiều, quy tắc rút ba lá khác nhau, thứ tự cho cả ba chủ đề, tổng kết, mã lỗi 400 và tiêu đề `no-store`.
 
 ### Frontend
 
@@ -91,7 +91,7 @@ Dừng Spring Boot để kiểm tra trạng thái lỗi. Sau khi chạy lại ba
 
 ## Hình minh họa
 
-Tám ảnh được tạo bằng ImageGen tích hợp. Bản WebP lưu ở `frontend/public/art/deck.webp` và `frontend/public/cards/`. Font Playfair Display và Be Vietnam Pro được đóng gói với frontend.
+Ảnh trang chủ, mặt lưng và 78 mặt bài được tạo bằng ImageGen tích hợp. Bản WebP lưu ở `frontend/public/art/deck.webp` và `frontend/public/cards/`. Các mặt bài dùng cùng phong cách tranh khắc đồng, với sắc đồng ấm cho Gậy, xanh thủy sắc cho Cốc, lam xám cho Kiếm và xanh ô liu cho Tiền. Trình duyệt chỉ tải mặt bài khi lật lá đó. Font Playfair Display và Be Vietnam Pro được đóng gói với frontend.
 
 <details>
 <summary>Prompt tạo hình</summary>

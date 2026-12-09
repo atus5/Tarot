@@ -190,5 +190,2309 @@
         "Bạn có thể thử đổi thứ tự hai việc nào vào ngày mai để giảm việc phải chuyển qua lại?"
       ]
     }
+  },
+  {
+    "id": "the-fool",
+    "nameVi": "Kẻ Khờ",
+    "imagePath": "/cards/the-fool.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Kẻ Khờ đứng trước một lối chưa có dấu chân. Sự tò mò có thể giúp bạn đi bước đầu tiên ngay cả khi chưa biết hết đường.",
+        "takeaway": "Thử một bước nhỏ mà bạn có thể điều chỉnh sau."
+      },
+      "REVERSED": {
+        "interpretation": "Bạn có thể đang nhảy vội vì sốt ruột hoặc chờ quá lâu vì sợ sai. Hãy phân biệt một rủi ro đáng thử với một việc cần chuẩn bị thêm.",
+        "takeaway": "Xác định điều cần biết trước khi bước tiếp."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Lần nào một quyết định ngẫu hứng từng mở cho bạn một hướng mới?",
+        "Bạn đang tò mò nhất về điều gì trong hoàn cảnh này?",
+        "Bước thử nào đủ nhỏ để bạn có thể đổi ý?"
+      ],
+      "LOVE": [
+        "Bạn muốn có thêm sự tự nhiên ở đâu trong chuyện tình cảm?",
+        "Bạn có đang gọi sự vội vàng là cảm giác chắc chắn?",
+        "Bạn có thể rủ ai làm một điều mới mà cả hai đều thấy thoải mái?"
+      ],
+      "WORK": [
+        "Kỹ năng nào bạn từng học được nhờ dám làm lần đầu?",
+        "Rủi ro nào cần được kiểm tra trước khi nhận việc mới?",
+        "Bạn có thể thử ý tưởng nào ở quy mô nhỏ trong tuần?"
+      ]
+    }
+  },
+  {
+    "id": "the-magician",
+    "nameVi": "Pháp Sư",
+    "imagePath": "/cards/the-magician.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Những dụng cụ đã có trên bàn. Lá bài gợi lúc bạn có thể kết hợp một kỹ năng, một nguồn lực và một ý định rõ để bắt tay vào việc.",
+        "takeaway": "Chọn một công cụ có sẵn và dùng cho việc cần làm trước."
+      },
+      "REVERSED": {
+        "interpretation": "Nói về khả năng đôi khi dễ hơn thực hiện. Bạn có thể đang rải sức quá rộng hoặc bị thuyết phục bởi một lời hứa thiếu bằng chứng.",
+        "takeaway": "Kiểm tra xem việc làm có đi cùng lời nói hay chưa."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Bạn từng xoay xở tốt nhờ kết hợp những nguồn lực nào?",
+        "Bạn có sẵn công cụ nào đang bị bỏ phí?",
+        "Hành động nào sẽ biến ý định này thành một việc cụ thể?"
+      ],
+      "LOVE": [
+        "Bạn muốn chủ động bày tỏ tình cảm theo cách nào?",
+        "Lời hứa nào cần được đối chiếu với hành động?",
+        "Bạn có thể nói rõ điều mình muốn bằng một câu nào?"
+      ],
+      "WORK": [
+        "Kỹ năng nào từng giúp bạn giải việc với nguồn lực ít?",
+        "Việc nào đáng được tập trung thay vì chia sức cho nhiều đầu việc?",
+        "Bạn có thể làm bản thử đầu tiên bằng thứ mình đã có thế nào?"
+      ]
+    }
+  },
+  {
+    "id": "the-high-priestess",
+    "nameVi": "Nữ Tư Tế",
+    "imagePath": "/cards/the-high-priestess.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Nữ Tư Tế giữ cuốn sách khép lại. Có lúc quan sát yên lặng giúp bạn nhận ra tín hiệu mà mình bỏ qua khi cố có câu trả lời ngay.",
+        "takeaway": "Dành một khoảng yên để nghe điều bạn chưa gọi tên được."
+      },
+      "REVERSED": {
+        "interpretation": "Tiếng nói bên ngoài có thể lấn át cảm nhận của bạn. Hãy thử tách điều mình trực tiếp biết khỏi điều bị kéo theo bởi kỳ vọng hoặc tin đồn.",
+        "takeaway": "So cảm nhận của mình với một điều có thể kiểm chứng."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Dấu hiệu nào trong chuyện cũ lúc đó bạn đã bỏ qua?",
+        "Bạn nhận thấy điều gì khi tạm gác ý kiến của người khác?",
+        "Khoảng lặng nào sẽ giúp bạn hiểu thêm trước khi chọn?"
+      ],
+      "LOVE": [
+        "Bạn mong được tôn trọng phần riêng tư nào trong một mối quan hệ?",
+        "Bạn đang cảm nhận điều gì và thực sự biết điều gì?",
+        "Bạn muốn nói ra điều nào sau khi đã có thời gian suy nghĩ?"
+      ],
+      "WORK": [
+        "Lần nào việc quan sát trước khi phát biểu từng giúp bạn?",
+        "Có thông tin nào đang thiếu sau những lời truyền miệng?",
+        "Bạn nên lắng nghe ai hoặc đọc lại tài liệu nào trước khi kết luận?"
+      ]
+    }
+  },
+  {
+    "id": "the-empress",
+    "nameVi": "Hoàng Hậu",
+    "imagePath": "/cards/the-empress.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Hoàng Hậu gợi một khu vườn được chăm đều tay. Sáng tạo và cảm giác đủ đầy có thể đến từ việc nuôi dưỡng điều đang lớn lên từng ngày.",
+        "takeaway": "Cho một việc đang nảy mầm thời gian và sự chăm sóc đều đặn."
+      },
+      "REVERSED": {
+        "interpretation": "Chăm mọi thứ cùng lúc có thể khiến bạn cạn sức. Hãy để ý nhu cầu cơ thể và chỗ bạn đang cho đi nhiều hơn mình có thể bù lại.",
+        "takeaway": "Dành lại một phần thời gian để chăm mình."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Điều gì từng phát triển tốt nhờ bạn kiên nhẫn chăm sóc?",
+        "Nhu cầu nào của mình đang bị bạn xếp sau cùng?",
+        "Bạn muốn dành thời gian đều đặn cho điều gì đang lớn lên?"
+      ],
+      "LOVE": [
+        "Kiểu quan tâm nào khiến bạn cảm thấy được nuôi dưỡng?",
+        "Bạn có chỗ nào đang chăm người khác quá sức?",
+        "Bạn muốn cùng nhau tạo một thói quen tử tế nào?"
+      ],
+      "WORK": [
+        "Ý tưởng nào từng nở ra nhờ bạn cho nó thời gian?",
+        "Dự án nào cần điều kiện tốt hơn để tiếp tục?",
+        "Bạn có thể bảo vệ một buổi tập trung sáng tạo thế nào?"
+      ]
+    }
+  },
+  {
+    "id": "the-emperor",
+    "nameVi": "Hoàng Đế",
+    "imagePath": "/cards/the-emperor.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Hoàng Đế gợi sự vững chãi của cấu trúc. Ranh giới rõ và một kế hoạch dễ hiểu có thể giúp mọi người biết phần mình phụ trách.",
+        "takeaway": "Đặt một ranh giới hoặc quy tắc đủ rõ để áp dụng."
+      },
+      "REVERSED": {
+        "interpretation": "Quy tắc hữu ích có thể thành cứng nhắc khi bạn giữ nó bằng mọi giá. Hãy xem chỗ nào cần trật tự và chỗ nào cần được điều chỉnh.",
+        "takeaway": "Nới một quy tắc đang làm khó chính người cần nó."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Nếp sinh hoạt nào từng giúp bạn vững hơn khi có biến động?",
+        "Điều gì cần được phân rõ trách nhiệm ngay lúc này?",
+        "Bạn sẽ đặt ranh giới nào để giữ sức lâu dài?"
+      ],
+      "LOVE": [
+        "Bạn muốn sự ổn định trong mối quan hệ có hình thức gì?",
+        "Có nguyên tắc nào đang thành kiểm soát lẫn nhau?",
+        "Hai người có thể thống nhất một giới hạn cụ thể nào?"
+      ],
+      "WORK": [
+        "Cách tổ chức nào trước đây từng giúp bạn gỡ rối?",
+        "Quy tắc nào đang gây nhiều ma sát hơn lợi ích?",
+        "Bạn có thể làm rõ người phụ trách việc nào trong hôm nay?"
+      ]
+    }
+  },
+  {
+    "id": "the-hierophant",
+    "nameVi": "Giáo Hoàng",
+    "imagePath": "/cards/the-hierophant.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Lá bài nói về điều được truyền lại qua người đi trước, thói quen và cộng đồng. Bạn có thể học một nền tảng đã được thử rồi mới tìm cách làm của mình.",
+        "takeaway": "Tìm một người hoặc một tài liệu có thể chỉ cho bạn nền tảng."
+      },
+      "REVERSED": {
+        "interpretation": "Một tập quán quen thuộc có thể đã hết phù hợp với điều bạn coi trọng. Hãy xem lại lý do mình vẫn giữ nó và thử một cách làm có chủ ý.",
+        "takeaway": "Chọn phần còn có ích trong một quy tắc cũ."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Bạn mang theo bài học nào từ gia đình hoặc người từng hướng dẫn mình?",
+        "Quy ước nào hiện vẫn có ích cho bạn?",
+        "Bạn muốn giữ thói quen nào theo cách phù hợp với mình hơn?"
+      ],
+      "LOVE": [
+        "Giá trị chung nào bạn muốn được sẻ chia cùng người gần gũi?",
+        "Kỳ vọng từ bên ngoài đang ảnh hưởng tới lựa chọn của bạn ra sao?",
+        "Bạn có thể nói gì về một quy ước hai người muốn tự đặt?"
+      ],
+      "WORK": [
+        "Ai từng giúp bạn hiểu cách làm chuẩn của công việc?",
+        "Quy trình nào đáng học kỹ và quy trình nào cần xem lại?",
+        "Bạn muốn xin góp ý từ người có kinh nghiệm về việc gì?"
+      ]
+    }
+  },
+  {
+    "id": "the-lovers",
+    "nameVi": "Đôi Tình Nhân",
+    "imagePath": "/cards/the-lovers.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Đôi Tình Nhân đặt sự gần gũi bên cạnh lựa chọn. Cảm giác hòa hợp trở nên bền hơn khi điều bạn chọn phản ánh giá trị mình thực sự coi trọng.",
+        "takeaway": "Nói rõ điều bạn muốn gìn giữ trước khi lựa chọn."
+      },
+      "REVERSED": {
+        "interpretation": "Bạn có thể thấy mình muốn hai điều khó đi cùng nhau. Gọi tên phần chưa đồng thuận sẽ giúp bạn hiểu điều gì đáng thương lượng.",
+        "takeaway": "Xác định chỗ hai mong muốn đang kéo bạn về hai phía."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Quyết định nào trước đây cho thấy điều bạn coi trọng nhất?",
+        "Giá trị nào đang ảnh hưởng mạnh nhất đến lựa chọn này?",
+        "Bạn muốn lấy tiêu chí nào làm điểm tựa cho quyết định tới?"
+      ],
+      "LOVE": [
+        "Bạn mong hai người cùng đứng về phía điều gì?",
+        "Có mong muốn nào bạn đồng ý vì ngại làm người kia thất vọng?",
+        "Bạn có thể mở lời thế nào để cả hai được nói thật?"
+      ],
+      "WORK": [
+        "Bạn từng làm việc hiệu quả với người có giá trị chung nào?",
+        "Cơ hội nào hấp dẫn nhưng chưa hợp với ưu tiên của bạn?",
+        "Trước cam kết mới, bạn muốn thống nhất điều gì với cộng sự?"
+      ]
+    }
+  },
+  {
+    "id": "the-chariot",
+    "nameVi": "Cỗ Xe",
+    "imagePath": "/cards/the-chariot.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Cỗ Xe gợi sức tiến lên khi bạn chọn được hướng và giữ tay lái. Hai lực kéo khác nhau vẫn có thể cùng phục vụ một mục tiêu rõ.",
+        "takeaway": "Chọn một hướng đủ rõ cho chặng đường trước mắt."
+      },
+      "REVERSED": {
+        "interpretation": "Nỗ lực nhiều có thể thành chạy vòng khi các ưu tiên kéo ngược nhau. Hãy giảm tốc để xem bạn muốn đến đâu và vì sao phải vội.",
+        "takeaway": "Chỉnh lại hướng trước khi dồn thêm sức."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Lần nào sự quyết tâm đã giúp bạn đưa một việc về đích?",
+        "Hai ưu tiên nào đang tranh cùng một khoảng thời gian?",
+        "Bạn sẽ dùng dấu hiệu nào để biết mình đang đi đúng hướng?"
+      ],
+      "LOVE": [
+        "Bạn muốn chủ động đưa mối quan hệ tiến tới điều gì?",
+        "Nhịp nào của mỗi người đang làm hai bên khó theo kịp?",
+        "Bạn có thể bàn một tốc độ mà cả hai thấy vừa sức thế nào?"
+      ],
+      "WORK": [
+        "Bạn từng giữ tiến độ hiệu quả nhất bằng cách nào?",
+        "Đầu việc nào đang kéo nhóm khỏi mục tiêu chung?",
+        "Mốc gần nhất mà bạn có thể thật sự hoàn thành là gì?"
+      ]
+    }
+  },
+  {
+    "id": "wheel-of-fortune",
+    "nameVi": "Bánh Xe Số Phận",
+    "imagePath": "/cards/wheel-of-fortune.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Bánh Xe gợi những chu kỳ có lúc nhanh lúc chậm. Khi hoàn cảnh đổi, bạn có thể điều chỉnh việc nằm trong tay mình và nhìn thấy một cơ hội mới.",
+        "takeaway": "Nhận ra phần bạn có thể tác động khi tình thế đổi chiều."
+      },
+      "REVERSED": {
+        "interpretation": "Một vòng lặp cũ có thể trở lại khi bạn chỉ chờ vận may thay đổi. Xem lại phản ứng quen thuộc để tìm một điểm đủ nhỏ cho lần làm khác.",
+        "takeaway": "Đổi một phản ứng quen thuộc trong tình huống đang lặp lại."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Mẫu chuyện nào đã xuất hiện hơn một lần trong đời bạn?",
+        "Chuyển động nào đang diễn ra ngoài quyền kiểm soát của bạn?",
+        "Phương án dự phòng nào sẽ giúp bạn linh hoạt hơn?"
+      ],
+      "LOVE": [
+        "Bạn và người kia hay quay lại cùng một câu chuyện nào?",
+        "Có thay đổi bên ngoài nào đang làm hai người khó giữ nhịp?",
+        "Bạn có thể thay một thói quen chung theo cách nào?"
+      ],
+      "WORK": [
+        "Lần thay đổi bất ngờ nào từng mở một cơ hội cho bạn?",
+        "Điều gì hiện phụ thuộc vào lịch hoặc quyết định của người khác?",
+        "Bạn muốn chuẩn bị gì nếu kế hoạch đổi vào phút cuối?"
+      ]
+    }
+  },
+  {
+    "id": "justice",
+    "nameVi": "Công Lý",
+    "imagePath": "/cards/justice.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Công Lý gợi việc cân lời nói, dữ kiện và hệ quả. Một lựa chọn công bằng bắt đầu khi bạn sẵn sàng nhìn cả phần mình chịu trách nhiệm.",
+        "takeaway": "Viết ra các dữ kiện và phần trách nhiệm của mình."
+      },
+      "REVERSED": {
+        "interpretation": "Tiêu chuẩn có thể lệch khi bạn chọn chứng cứ thuận cho điều mình muốn tin. Hãy xem còn tiếng nói nào chưa được nghe hoặc sai sót nào cần sửa.",
+        "takeaway": "Kiểm tra xem mình có áp cùng tiêu chuẩn cho các bên hay chưa."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Quyết định nào từng rõ hơn sau khi bạn xem đủ dữ kiện?",
+        "Bạn có đang dựa trên cùng một chuẩn cho mọi người?",
+        "Hành động nào sẽ giúp bạn sửa phần trách nhiệm thuộc về mình?"
+      ],
+      "LOVE": [
+        "Bạn mong nỗ lực của hai người được nhìn nhận thế nào?",
+        "Có chuyện nào cần nghe đủ hai phía trước khi phản ứng?",
+        "Bạn muốn thu xếp một cuộc nói chuyện công bằng ra sao?"
+      ],
+      "WORK": [
+        "Lúc nào dữ kiện đã giúp bạn tháo một bất đồng ở chỗ làm?",
+        "Thỏa thuận nào đang được hiểu khác đi giữa các bên?",
+        "Bạn có thể ghi rõ một quyết định và lý do của nó như thế nào?"
+      ]
+    }
+  },
+  {
+    "id": "the-hanged-man",
+    "nameVi": "Người Treo Ngược",
+    "imagePath": "/cards/the-hanged-man.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Khoảng dừng nhìn qua có vẻ đứng yên. Lá bài gợi thử quan sát từ một góc khác và chấp nhận có việc chưa cần đẩy cho nhanh.",
+        "takeaway": "Tạm dừng và thử diễn đạt tình huống từ một góc nhìn khác."
+      },
+      "REVERSED": {
+        "interpretation": "Chờ đợi có thể trở thành né tránh nếu bạn đã biết mình cần làm gì. Hãy xác định điều kiện để chấm dứt khoảng dừng và hành động.",
+        "takeaway": "Đặt một mốc để quyết định tiếp tục hay đổi cách làm."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Khi nào một khoảng chờ từng giúp bạn nhìn mọi thứ khác đi?",
+        "Có cách hiểu nào bạn bỏ qua vì quá quen với một góc nhìn?",
+        "Khi nào bạn sẽ xem lại việc mình đang để đó?"
+      ],
+      "LOVE": [
+        "Bạn cần bao nhiêu không gian để hiểu rõ cảm xúc của mình?",
+        "Bạn có đang hy sinh điều quan trọng mà chưa từng nói ra?",
+        "Bạn muốn xin thêm thời gian bằng lời nào?"
+      ],
+      "WORK": [
+        "Lần nào lùi lại từng giúp bạn thấy vấn đề đơn giản hơn?",
+        "Việc nào đang treo vì chưa ai đặt điều kiện để quyết định?",
+        "Bạn sẽ hỏi ai có góc nhìn khác về điểm đang mắc?"
+      ]
+    }
+  },
+  {
+    "id": "death",
+    "nameVi": "Cái Chết",
+    "imagePath": "/cards/death.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Lá bài gợi sự khép lại của một giai đoạn để nhường chỗ cho một nhịp sống khác. Bạn có thể ghi nhận điều đã qua và chọn thứ đáng mang theo.",
+        "takeaway": "Khép lại một việc đã hết vai trò và giữ lấy điều bạn học được."
+      },
+      "REVERSED": {
+        "interpretation": "Buông một điều quen thuộc thường mất thời gian. Nếu bạn đang níu lại một vai trò đã đổi khác, hãy thử thu gọn nó từng phần.",
+        "takeaway": "Chọn một việc nhỏ bạn có thể thôi làm từ hôm nay."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Một lần kết thúc trước đây đã dạy bạn điều gì?",
+        "Điều gì đã đổi mà bạn vẫn cố giữ y như cũ?",
+        "Bạn muốn dành chỗ cho việc gì sau khi khép lại chuyện này?"
+      ],
+      "LOVE": [
+        "Bạn muốn mang theo bài học nào từ một giai đoạn tình cảm cũ?",
+        "Thói quen nào của hai người đã hết giúp ích?",
+        "Bạn có thể nói thế nào về thay đổi mình đã cảm nhận?"
+      ],
+      "WORK": [
+        "Bạn đã từng trưởng thành ra sao sau khi kết thúc một dự án?",
+        "Đầu việc nào đang được giữ chỉ vì đã làm từ lâu?",
+        "Bạn có thể bàn giao hoặc dừng một trách nhiệm nào cho gọn?"
+      ]
+    }
+  },
+  {
+    "id": "the-devil",
+    "nameVi": "Ác Quỷ",
+    "imagePath": "/cards/the-devil.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Lá bài soi vào sự ràng buộc có vẻ dễ chịu trong phút chốc. Nhận ra cái giá của một thói quen giúp bạn nhìn rõ quyền lựa chọn mình còn có.",
+        "takeaway": "Gọi tên một thói quen và cái giá bạn đang trả cho nó."
+      },
+      "REVERSED": {
+        "interpretation": "Bạn có thể đã nhận ra điều khiến mình mắc kẹt. Một ranh giới nhỏ, giữ được đều đặn, là cách thử lấy lại khoảng tự do.",
+        "takeaway": "Bắt đầu tháo một ràng buộc bằng giới hạn nhỏ mà bạn giữ được."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Điều gì từng hấp dẫn nhưng dần làm bạn thấy bị bó buộc?",
+        "Thói quen nào khiến bạn thấy nhẹ ngay rồi mệt về sau?",
+        "Bạn muốn đặt giới hạn nào để lấy lại thời gian hoặc sức lực?"
+      ],
+      "LOVE": [
+        "Trong chuyện tình cảm, bạn muốn giữ quyền lựa chọn ở đâu?",
+        "Kiểu gắn bó nào đang khiến bạn coi nhẹ nhu cầu của mình?",
+        "Bạn có thể nhờ ai hỗ trợ để giữ một ranh giới cần thiết?"
+      ],
+      "WORK": [
+        "Kỳ vọng nào từng khiến bạn tự ép mình làm quá sức?",
+        "Phần thưởng ngắn hạn nào đang giữ bạn ở một nếp làm việc mệt mỏi?",
+        "Bạn muốn đặt giới hạn nào cho thời gian hoặc khối lượng công việc?"
+      ]
+    }
+  },
+  {
+    "id": "the-tower",
+    "nameVi": "Tòa Tháp",
+    "imagePath": "/cards/the-tower.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Tòa Tháp gợi khoảnh khắc một cấu trúc không còn đứng vững. Hãy nhìn điều vừa lộ ra và bắt đầu từ phần còn có thể nương vào.",
+        "takeaway": "Ổn định một việc thiết yếu trước khi dựng lại kế hoạch."
+      },
+      "REVERSED": {
+        "interpretation": "Bạn có thể cảm thấy nền móng đang lung lay dù bề ngoài ít đổi. Chạm tới một điểm yếu sớm sẽ dễ hơn chờ đến khi mọi việc dồn lại.",
+        "takeaway": "Kiểm tra một điểm yếu đang được che bằng thói quen."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Biến cố nào đã làm bạn nhận ra điều mình từng xem là hiển nhiên?",
+        "Phần nào trong tình huống này vẫn đang đủ vững?",
+        "Bạn sẽ làm gì đầu tiên nếu kế hoạch quen thuộc không còn dùng được?"
+      ],
+      "LOVE": [
+        "Bạn muốn giữ lại sự tử tế nào khi một kỳ vọng chung thay đổi?",
+        "Dấu hiệu bất ổn nào đáng được nói tới trước khi tích tụ thêm?",
+        "Bạn muốn đặt lại một thỏa thuận nào bằng lời rõ ràng?"
+      ],
+      "WORK": [
+        "Sự cố nào từng cho thấy nhóm đang dựa vào một điểm yếu?",
+        "Khâu nào sẽ ảnh hưởng đến phần còn lại nếu bị trục trặc?",
+        "Bạn có thể chuẩn bị một phương án thay thế cho khâu đó thế nào?"
+      ]
+    }
+  },
+  {
+    "id": "judgement",
+    "nameVi": "Phán Xét",
+    "imagePath": "/cards/judgement.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Phán Xét gợi việc nhìn lại bằng sự thành thật rồi quyết định mình muốn đáp lời điều gì. Một nhận ra rõ ràng có thể mở đầu cho lần làm khác.",
+        "takeaway": "Gọi tên bài học chính và chọn một cách áp dụng nó."
+      },
+      "REVERSED": {
+        "interpretation": "Tự xét mình quá khắt khe có thể che mất điều bạn đã học được. Hãy tập trung vào hành động có thể sửa thay vì lặp lại lời trách.",
+        "takeaway": "Đổi một lời tự trách thành một việc có thể sửa."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Chuyện nào trong quá khứ bạn đã hiểu khác đi sau khi có thêm kinh nghiệm?",
+        "Lời nhắc nào quay lại nhiều lần và đáng được chú ý hôm nay?",
+        "Bạn sẽ đáp lại nhận ra đó bằng hành động nào?"
+      ],
+      "LOVE": [
+        "Bạn muốn nhìn lại một sai lầm với sự thành thật nào?",
+        "Bạn có đang dùng chuyện cũ để kết luận thay cho hiện tại?",
+        "Bạn có thể bắt đầu làm lành hoặc khép lại bằng lời gì?"
+      ],
+      "WORK": [
+        "Phản hồi nào trước đây đã thay đổi cách bạn làm?",
+        "Bạn đang nghe góp ý hay đang tự kết tội mình?",
+        "Bạn muốn sửa một điểm cụ thể nào trong lần làm tới?"
+      ]
+    }
+  },
+  {
+    "id": "the-world",
+    "nameVi": "Thế Giới",
+    "imagePath": "/cards/the-world.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Thế Giới nói về một vòng đã đi trọn. Hãy nhìn cách các mảnh kinh nghiệm ghép lại và dành thời gian ghi nhận điều đã hoàn thành.",
+        "takeaway": "Ghi lại điều bạn đã làm được trước khi bắt đầu vòng mới."
+      },
+      "REVERSED": {
+        "interpretation": "Một việc tưởng đã xong có thể còn một đầu mối nhỏ. Hoàn tất hoặc quyết định dừng có chủ ý sẽ giúp bạn bớt mang việc cũ theo.",
+        "takeaway": "Khép đầu mối còn dang dở bằng một quyết định rõ."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Những nỗ lực nào đã góp vào một thành quả bạn hay bỏ qua?",
+        "Điều gì cần được hoàn tất để bạn thấy vòng này đã khép?",
+        "Bạn muốn mang kỹ năng nào sang chặng tới?"
+      ],
+      "LOVE": [
+        "Bạn muốn nhìn nhận chặng đường đã đi cùng ai đó thế nào?",
+        "Có lời nào còn bỏ ngỏ khiến bạn thấy khó bước tiếp?",
+        "Bạn có thể đánh dấu một bước chuyển theo cách nào có ý nghĩa với mình?"
+      ],
+      "WORK": [
+        "Kết quả nào cho thấy bạn đã nối được những kỹ năng rời rạc?",
+        "Việc bàn giao nào còn thiếu để dự án thật sự xong?",
+        "Bạn muốn ghi lại bài học nào trước khi chuyển sang việc kế tiếp?"
+      ]
+    }
+  },
+  {
+    "id": "ace-of-wands",
+    "nameVi": "Át Gậy",
+    "imagePath": "/cards/ace-of-wands.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Át Gậy là tia hứng khởi khi một ý tưởng bắt đầu mọc chồi. Một lần thử đơn giản sẽ cho bạn biết đâu là phần khiến mình muốn làm tiếp.",
+        "takeaway": "Cho ý tưởng mới một lần thử vừa sức."
+      },
+      "REVERSED": {
+        "interpretation": "Nhiệt tình có thể đến rồi tắt khi việc bắt đầu quá lớn. Hãy thu nhỏ việc đầu tiên hoặc cho mình nghỉ để tìm lại nguồn hứng.",
+        "takeaway": "Thu nhỏ bước khởi đầu đến mức có thể làm ngay."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Bạn từng thực sự háo hức bắt đầu điều gì?",
+        "Ý tưởng nào đang khiến bạn muốn nhấc tay làm thử?",
+        "Bạn sẽ dành một khoảng thời gian ngắn để thử việc nào?"
+      ],
+      "LOVE": [
+        "Điều mới mẻ nào bạn muốn cùng người kia khám phá?",
+        "Bạn đang thấy hào hứng với người ấy hay với cảm giác được bắt đầu?",
+        "Bạn muốn đưa ra một lời mời giản dị nào?"
+      ],
+      "WORK": [
+        "Hứng thú nào từng đưa bạn đến một kỹ năng mới?",
+        "Ý tưởng nào đủ rõ để kiểm tra trong hôm nay?",
+        "Bản thử nhỏ nhất bạn có thể làm là gì?"
+      ]
+    }
+  },
+  {
+    "id": "two-of-wands",
+    "nameVi": "Hai Gậy",
+    "imagePath": "/cards/two-of-wands.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Hai Gậy gợi việc đứng ở một điểm vững và nhìn ra hai hướng. Bạn có thể hình dung xa hơn nếu dành thời gian so các lựa chọn với mục tiêu của mình.",
+        "takeaway": "So hai hướng đi bằng một tiêu chí thật sự quan trọng với bạn."
+      },
+      "REVERSED": {
+        "interpretation": "Lập kế hoạch mãi có thể giữ bạn trong vùng an toàn. Nếu một lựa chọn còn quá mơ hồ, hãy tìm một thông tin cụ thể để thu hẹp nó.",
+        "takeaway": "Tìm dữ kiện giúp bạn bỏ bớt một lựa chọn."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Lần nào chọn hướng rõ từng giúp bạn tiết kiệm sức?",
+        "Hai hướng nào đang cùng thu hút bạn?",
+        "Bạn cần xác nhận điều gì trước khi chọn một hướng?"
+      ],
+      "LOVE": [
+        "Bạn muốn cùng ai đó nhìn xa đến mốc nào?",
+        "Hai người có đang hình dung khác nhau về tương lai gần?",
+        "Bạn muốn bắt đầu cuộc trò chuyện về kế hoạch chung ra sao?"
+      ],
+      "WORK": [
+        "Lần nào bạn từng cân nhắc giữa một việc quen và một việc mới?",
+        "Lựa chọn nào hợp với loại công việc bạn muốn học thêm?",
+        "Thông tin nào bạn sẽ hỏi trước khi nhận hay từ chối cơ hội?"
+      ]
+    }
+  },
+  {
+    "id": "three-of-wands",
+    "nameVi": "Ba Gậy",
+    "imagePath": "/cards/three-of-wands.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Một phần việc đã được gửi đi. Ba Gậy gợi nhìn rộng hơn, chuẩn bị đón phản hồi và tự hỏi điều gì cần có cho chặng tiếp theo.",
+        "takeaway": "Đặt mốc xem lại sau khi việc đầu tiên đã được gửi đi."
+      },
+      "REVERSED": {
+        "interpretation": "Kết quả có thể về chậm hơn dự tính hoặc lộ ra giới hạn của kế hoạch. Hãy xem nguồn lực nào cần bổ sung trước khi mở rộng.",
+        "takeaway": "Chỉnh kế hoạch theo một giới hạn vừa hiện ra."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Việc nào bạn đã khởi động trước khi thấy kết quả?",
+        "Dấu hiệu đầu tiên bạn có thể quan sát là gì?",
+        "Bạn sẽ chuẩn bị điều gì nếu cơ hội này tiến triển?"
+      ],
+      "LOVE": [
+        "Bạn mong hai người xây được điều gì theo thời gian?",
+        "Có kỳ vọng nào đang chạy trước nhịp thực tế của mối quan hệ?",
+        "Bạn có thể bàn một bước chung cho tháng tới như thế nào?"
+      ],
+      "WORK": [
+        "Việc nào đã có tín hiệu đầu tiên nhờ bạn chủ động kết nối?",
+        "Khâu nào phụ thuộc vào phản hồi từ bên ngoài?",
+        "Bạn có thể chuẩn bị gì sẵn trong khi chờ xác nhận?"
+      ]
+    }
+  },
+  {
+    "id": "four-of-wands",
+    "nameVi": "Bốn Gậy",
+    "imagePath": "/cards/four-of-wands.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Bốn Gậy gợi cảm giác có chỗ thuộc về sau một đoạn nỗ lực. Một buổi gặp hay một dấu mốc nhỏ có thể giúp mọi người cùng ghi nhận điều vừa làm được.",
+        "takeaway": "Đánh dấu một thành quả với người đã cùng góp sức."
+      },
+      "REVERSED": {
+        "interpretation": "Cảm giác thuộc về có thể chưa đến dù bề ngoài đang vui. Thử chọn một hình thức gặp gỡ hoặc nghỉ ngơi hợp với điều bạn thực sự cần.",
+        "takeaway": "Tạo một khoảng an toàn theo cách thoải mái với bạn."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Bạn từng cảm thấy được đón nhận ở đâu?",
+        "Nỗ lực chung nào xứng đáng được ghi nhận hôm nay?",
+        "Bạn muốn tạo một dịp gặp gỡ nào vừa sức với mọi người?"
+      ],
+      "LOVE": [
+        "Kiểu không gian chung nào khiến bạn dễ thả lỏng?",
+        "Có dịp nào bạn đang làm theo kỳ vọng của người khác?",
+        "Hai người có thể tạo một nếp gặp gỡ dễ chịu thế nào?"
+      ],
+      "WORK": [
+        "Cột mốc nào từng giúp nhóm thấy công sức của mình có ý nghĩa?",
+        "Ai đang góp phần tạo sự ổn định mà ít được nhắc tới?",
+        "Bạn có thể ghi nhận đóng góp của họ bằng cách nào?"
+      ]
+    }
+  },
+  {
+    "id": "five-of-wands",
+    "nameVi": "Năm Gậy",
+    "imagePath": "/cards/five-of-wands.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Năm Gậy gợi sự cọ xát khi nhiều người cùng muốn tiến. Khác biệt có thể giúp thử ý tưởng tốt hơn nếu mọi người đồng ý về mục tiêu của cuộc trao đổi.",
+        "takeaway": "Nói rõ mục tiêu chung trước khi tranh luận về cách làm."
+      },
+      "REVERSED": {
+        "interpretation": "Bạn có thể đang tránh bất đồng hoặc mất sức vì một cuộc hơn thua vụn vặt. Xác định điều nào đáng nói thẳng và điều nào có thể bỏ qua.",
+        "takeaway": "Chọn một bất đồng có ảnh hưởng thật để xử lý trước."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Cuộc tranh luận nào từng khiến bạn nghĩ ra cách tốt hơn?",
+        "Bạn và người khác đang khác nhau ở mục tiêu hay cách làm?",
+        "Điều gì bạn có thể bỏ qua để cuộc trao đổi bớt căng?"
+      ],
+      "LOVE": [
+        "Bạn muốn hai người tranh luận công bằng theo những nguyên tắc nào?",
+        "Có chuyện nhỏ nào đang che một nhu cầu lớn hơn?",
+        "Bạn có thể mở lời về chuyện đó khi cả hai bình tĩnh thế nào?"
+      ],
+      "WORK": [
+        "Lần nào góp ý trái chiều từng cải thiện phương án của nhóm?",
+        "Nhóm đang cần tranh luận thêm hay đang thiếu một quyết định?",
+        "Bạn muốn đặt tiêu chí nào để chọn giữa các ý kiến?"
+      ]
+    }
+  },
+  {
+    "id": "six-of-wands",
+    "nameVi": "Sáu Gậy",
+    "imagePath": "/cards/six-of-wands.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Sáu Gậy là khoảnh khắc tiến bộ được nhìn thấy. Hãy nhận lời ghi nhận và nhớ đến những người hoặc thói quen đã đưa bạn tới đây.",
+        "takeaway": "Ghi nhận thành quả và gọi tên một đóng góp giúp bạn đạt được nó."
+      },
+      "REVERSED": {
+        "interpretation": "Khi thiếu lời khen, bạn có thể vô tình xem nhẹ điều mình đã làm. Đặt lại thước đo bằng sự tiến bộ bạn trực tiếp nhìn thấy.",
+        "takeaway": "Đo tiến bộ bằng một điều cụ thể thay vì chờ được công nhận."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Bạn từng vượt qua việc gì mà giờ thường quên nhắc đến?",
+        "Dấu hiệu nào cho thấy bạn đã tiến xa hơn trước?",
+        "Bạn muốn chia sẻ tin vui với ai theo cách giản dị?"
+      ],
+      "LOVE": [
+        "Bạn mong nỗ lực của mình được nhìn nhận ra sao?",
+        "Bạn có đang chờ sự tán thành từ bên ngoài hơn là nghe người bên cạnh?",
+        "Bạn muốn nói một lời công nhận cụ thể nào với ai đó?"
+      ],
+      "WORK": [
+        "Thành quả nào có bằng chứng rõ nhưng chưa được ghi lại?",
+        "Công lao của ai dễ bị bỏ qua trong kết quả hôm nay?",
+        "Bạn có thể chia sẻ thành quả ấy cùng những người đã góp phần thế nào?"
+      ]
+    }
+  },
+  {
+    "id": "seven-of-wands",
+    "nameVi": "Bảy Gậy",
+    "imagePath": "/cards/seven-of-wands.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Bảy Gậy gợi giữ vị trí của mình trước nhiều ý kiến. Nêu lý do và giới hạn thật rõ có thể giúp bạn giữ điều quan trọng mà đỡ phải chống đỡ mọi thứ.",
+        "takeaway": "Giữ một ranh giới bằng lý do ngắn gọn và rõ ràng."
+      },
+      "REVERSED": {
+        "interpretation": "Luôn trong thế phòng thủ dễ làm bạn kiệt sức. Hãy phân biệt lời góp ý có ích với áp lực mà bạn có thể từ chối.",
+        "takeaway": "Chọn một cuộc tranh luận bạn có thể bước ra."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Lần nào bạn đã bảo vệ được điều thực sự cần giữ?",
+        "Bạn có đang phòng thủ trước cả ý kiến giúp được mình?",
+        "Giới hạn nào bạn muốn nói rõ một lần rồi thôi giải thích thêm?"
+      ],
+      "LOVE": [
+        "Bạn cần khoảng riêng nào để thấy thoải mái khi ở gần nhau?",
+        "Bạn đang cố tự bảo vệ trước điều cụ thể nào?",
+        "Bạn có thể nói giới hạn của mình bằng một đề nghị ra sao?"
+      ],
+      "WORK": [
+        "Quyết định chuyên môn nào bạn từng bảo vệ bằng dữ kiện?",
+        "Phản hồi nào cần cân nhắc và đòi hỏi nào vượt phạm vi?",
+        "Bạn muốn nói câu nào để từ chối việc ngoài cam kết?"
+      ]
+    }
+  },
+  {
+    "id": "eight-of-wands",
+    "nameVi": "Tám Gậy",
+    "imagePath": "/cards/eight-of-wands.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Tám Gậy gợi tốc độ và tin tức đến liên tiếp. Khi việc đã thuận, một thông điệp rõ và một thứ tự ưu tiên sẽ giúp bạn giữ đà.",
+        "takeaway": "Gửi một thông điệp rõ về việc cần đi trước."
+      },
+      "REVERSED": {
+        "interpretation": "Sự dồn dập có thể khiến thông tin lệch hoặc việc bị trì. Hãy giảm nhịp đủ lâu để kiểm tra ai đang chờ điều gì.",
+        "takeaway": "Xác nhận một việc đang chậm và mốc phản hồi tiếp theo."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Chuyện nào từng đổi nhanh sau khi một điểm nghẽn được gỡ?",
+        "Việc gì đang tiến nhanh hơn phần còn lại?",
+        "Bạn sẽ kiểm tra chi tiết nào trước khi đồng ý làm ngay?"
+      ],
+      "LOVE": [
+        "Bạn muốn trao đổi điều gì trực tiếp thay vì đoán từ tin nhắn?",
+        "Nhịp liên lạc hiện tại có khiến ai đó thấy bị thúc?",
+        "Bạn muốn thống nhất một lúc đủ yên để nói chuyện thế nào?"
+      ],
+      "WORK": [
+        "Tin nhắn rõ ràng nào từng giúp việc đi nhanh hơn?",
+        "Ai đang thiếu thông tin để bắt tay vào việc kế tiếp?",
+        "Bạn sẽ báo một mốc và người phụ trách bằng lời nào?"
+      ]
+    }
+  },
+  {
+    "id": "nine-of-wands",
+    "nameVi": "Chín Gậy",
+    "imagePath": "/cards/nine-of-wands.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Chín Gậy gợi sự bền bỉ sau nhiều lần mỏi. Kinh nghiệm giúp bạn nhận ra đoạn khó, còn nghỉ đúng lúc giúp bạn đủ sức đi tiếp.",
+        "takeaway": "Giữ sức cho việc còn lại bằng một khoảng nghỉ có chủ ý."
+      },
+      "REVERSED": {
+        "interpretation": "Cảnh giác lâu ngày có thể thành kiệt sức hoặc khiến bạn chờ đợi mọi việc xấu đi. Nhìn lại điều kiện hiện tại để biết đâu là hỗ trợ mình cần.",
+        "takeaway": "Nhờ giúp một việc thay vì gồng thêm một mình."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Khó khăn nào đã cho bạn một kinh nghiệm hữu ích?",
+        "Việc gì đang lấy nhiều sức hơn bạn dự tính?",
+        "Ai hoặc điều gì có thể giúp bạn tới mốc kế tiếp?"
+      ],
+      "LOVE": [
+        "Trải nghiệm cũ nào giúp bạn hiểu mình cần được đối xử ra sao?",
+        "Bạn có đang phản ứng với chuyện đã qua nhiều hơn chuyện hôm nay?",
+        "Bạn muốn xin một nhịp chậm lại bằng lời nào?"
+      ],
+      "WORK": [
+        "Thử thách nào chứng minh bạn biết giữ việc đi tới cùng?",
+        "Bạn đang cần nghỉ, thêm người hay giảm yêu cầu?",
+        "Bạn có thể nhờ ai san sẻ việc nào trong tuần này?"
+      ]
+    }
+  },
+  {
+    "id": "ten-of-wands",
+    "nameVi": "Mười Gậy",
+    "imagePath": "/cards/ten-of-wands.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Mười Gậy cho thấy một gánh nặng thường đến từ nhiều việc nhỏ chồng lên nhau. Có thể bạn đã gần đích và cần chọn phần nào thật sự phải mang theo.",
+        "takeaway": "Giao bớt hoặc bỏ một việc không cần bạn tự làm."
+      },
+      "REVERSED": {
+        "interpretation": "Khi trách nhiệm vượt sức, buông bớt là một cách lấy lại nhịp. Xem điều gì bạn tự nhận mà chưa từng bàn lại với người liên quan.",
+        "takeaway": "Thương lượng lại một trách nhiệm đã vượt khả năng."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Bạn bắt đầu ôm thêm việc từ lúc nào?",
+        "Phần nào trong gánh việc hiện tại có thể được san sẻ?",
+        "Việc nào bạn sẽ không nhận thêm trong vài ngày tới?"
+      ],
+      "LOVE": [
+        "Bạn muốn các trách nhiệm chung được chia thế nào?",
+        "Bạn đã nói rõ mình mệt ở phần nào chưa?",
+        "Bạn có thể nhờ ai giúp một việc cụ thể hôm nay?"
+      ],
+      "WORK": [
+        "Cách nhận việc nào từng khiến bạn vượt quá sức?",
+        "Việc nào đang phụ thuộc vào một mình bạn một cách không cần thiết?",
+        "Bạn muốn chuyển giao đầu việc nào với thông tin bàn giao gì?"
+      ]
+    }
+  },
+  {
+    "id": "page-of-wands",
+    "nameVi": "Tiểu Đồng Gậy",
+    "imagePath": "/cards/page-of-wands.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Tiểu Đồng Gậy mang sự tò mò của người vừa tìm thấy thứ muốn khám phá. Thử nghiệm giúp bạn hiểu hứng thú này có bền hơn cảm giác mới lạ ban đầu hay không.",
+        "takeaway": "Dành một buổi ngắn để học qua việc làm thử."
+      },
+      "REVERSED": {
+        "interpretation": "Bạn có thể mở nhiều việc mới rồi bỏ dở khi hết vui. Giữ một câu hỏi đủ cụ thể để biết mình muốn học gì từ lần thử này.",
+        "takeaway": "Chọn một thử nghiệm có điểm kết thúc vừa sức."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Bạn từng tò mò về điều gì mà chưa kịp tìm hiểu?",
+        "Ý tưởng nào đang cho bạn cảm giác muốn tìm tòi nhất?",
+        "Bạn muốn thử đến mốc nào rồi quyết định có tiếp tục?"
+      ],
+      "LOVE": [
+        "Bạn muốn khám phá điều gì về một người theo nhịp tự nhiên?",
+        "Sự mới lạ đang che đi chi tiết nào bạn cần để ý?",
+        "Bạn muốn cùng làm một hoạt động ngắn nào để hiểu nhau hơn?"
+      ],
+      "WORK": [
+        "Việc gì bạn đã học nhanh nhờ tự mày mò?",
+        "Chủ đề nào đáng thử trước khi đăng ký một cam kết dài?",
+        "Kết quả đơn giản nào sẽ cho thấy lần thử có ích?"
+      ]
+    }
+  },
+  {
+    "id": "knight-of-wands",
+    "nameVi": "Hiệp Sĩ Gậy",
+    "imagePath": "/cards/knight-of-wands.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Hiệp Sĩ Gậy gợi năng lượng dồi dào và sẵn sàng lao vào việc mới. Bạn có thể dùng đà ấy để khởi động và đặt điểm dừng để còn sức theo đến cùng.",
+        "takeaway": "Dùng đà để bắt đầu rồi chọn một mốc kiểm tra tiến độ."
+      },
+      "REVERSED": {
+        "interpretation": "Lúc nóng lòng, bạn dễ tiến nhanh hơn cam kết mình thực sự giữ được. Chậm lại một nhịp để cân việc sẽ phải làm sau lời đồng ý.",
+        "takeaway": "Kiểm tra khả năng theo đuổi trước khi hứa."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Lần nào sự mạnh dạn từng đưa bạn qua đoạn khó nhất?",
+        "Bạn đang đi nhanh vì rõ hướng hay vì không muốn chờ?",
+        "Bạn sẽ dừng ở mốc nào để đánh giá lại?"
+      ],
+      "LOVE": [
+        "Bạn muốn giữ sự nồng nhiệt bằng hành động gì có thể lặp lại?",
+        "Có lời hứa nào đến nhanh hơn sự hiểu nhau?",
+        "Bạn có thể chủ động tiến một bước mà vẫn tôn trọng nhịp của người kia thế nào?"
+      ],
+      "WORK": [
+        "Bạn từng tạo đà tốt nhất cho công việc bằng cách nào?",
+        "Đề nghị nào nghe hào hứng nhưng đang giấu phần theo đuổi dài?",
+        "Bạn muốn cam kết mốc nào mà mình chắc có sức giữ?"
+      ]
+    }
+  },
+  {
+    "id": "queen-of-wands",
+    "nameVi": "Nữ Hoàng Gậy",
+    "imagePath": "/cards/queen-of-wands.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Nữ Hoàng Gậy gợi sự tự tin ấm áp, nơi bạn có thể lên tiếng và chừa chỗ cho người khác cùng tỏa sáng. Hãy dùng sự hiện diện ấy để khuyến khích điều mình tin.",
+        "takeaway": "Nói rõ một thế mạnh của mình và tạo chỗ cho người khác góp sức."
+      },
+      "REVERSED": {
+        "interpretation": "So sánh có thể khiến bạn co lại hoặc tự ép mình phải rực rỡ suốt ngày. Hãy chọn một không gian nơi bạn được thoải mái là mình.",
+        "takeaway": "Ghi nhận một thế mạnh mà bạn vẫn có ngay cả khi ít được chú ý."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Bạn từng thấy tự tin nhất khi được làm gì theo cách của mình?",
+        "Bạn có đang cần lên tiếng cho một ý tưởng mình tin?",
+        "Bạn muốn dùng sự tự tin để khích lệ ai?"
+      ],
+      "LOVE": [
+        "Bạn mong được đón nhận phần cá tính nào của mình?",
+        "Bạn đang so mình với ai và việc đó ảnh hưởng thế nào?",
+        "Bạn muốn chia sẻ điều mình yêu thích với người kia ra sao?"
+      ],
+      "WORK": [
+        "Khi nào bạn đã khuyến khích một người tự tin đóng góp?",
+        "Trong nhóm, tiếng nói nào đang thiếu chỗ để cất lên?",
+        "Bạn có thể mời người khác tham gia một cách cụ thể thế nào?"
+      ]
+    }
+  },
+  {
+    "id": "king-of-wands",
+    "nameVi": "Vua Gậy",
+    "imagePath": "/cards/king-of-wands.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Vua Gậy gợi tầm nhìn đi cùng trách nhiệm thực hiện. Một hướng đủ rõ sẽ giúp người khác tự góp cách làm và giúp bạn dành sức cho phần quan trọng.",
+        "takeaway": "Nêu đích đến rồi giao cho mỗi người khoảng tự chủ phù hợp."
+      },
+      "REVERSED": {
+        "interpretation": "Ý muốn tiến nhanh có thể khiến bạn áp nhịp của mình lên người khác. Hãy lắng nghe trở ngại trước khi đòi cam kết.",
+        "takeaway": "Hỏi người liên quan cần điều kiện gì để theo được kế hoạch."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Bạn từng kéo một nhóm về cùng mục tiêu bằng cách nào?",
+        "Mục tiêu bạn đang theo có dễ hiểu với những người liên quan không?",
+        "Bạn có thể giao bớt quyền quyết định phần nào?"
+      ],
+      "LOVE": [
+        "Bạn mong người kia hiểu định hướng dài hơn của mình ra sao?",
+        "Ở đâu bạn đang muốn quyết hộ phần của người khác?",
+        "Bạn có thể biến một kế hoạch riêng thành cuộc bàn bạc chung thế nào?"
+      ],
+      "WORK": [
+        "Bạn từng giữ đích đến rõ mà vẫn linh hoạt bằng cách nào?",
+        "Phần kế hoạch nào đang phụ thuộc quá nhiều vào một người chỉ đạo?",
+        "Bạn sẽ giải thích mục tiêu và để nhóm tự chọn cách làm ở bước nào?"
+      ]
+    }
+  },
+  {
+    "id": "ace-of-cups",
+    "nameVi": "Át Cốc",
+    "imagePath": "/cards/ace-of-cups.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Át Cốc gợi cảm xúc vừa mở ra, như dòng nước bắt đầu đầy lại. Hãy nhận ra điều đem đến sự dịu dàng và cho mình đón nhận nó.",
+        "takeaway": "Để ý một nguồn quan tâm hoặc cảm hứng đang đến gần."
+      },
+      "REVERSED": {
+        "interpretation": "Cảm xúc có thể đầy đến mức bạn muốn giữ lại cho riêng mình. Bạn có thể chọn nơi an toàn để thừa nhận điều đang cảm thấy.",
+        "takeaway": "Ghi ra một cảm xúc mình thường vội gạt qua."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Khi nào bạn từng cảm thấy được đón nhận một cách tự nhiên?",
+        "Điều gì đang làm bạn xúc động hoặc thấy nhẹ nhõm?",
+        "Bạn muốn dành chỗ cho cảm xúc nào thay vì bận để quên đi?"
+      ],
+      "LOVE": [
+        "Bạn mong đón nhận sự quan tâm dưới hình thức nào?",
+        "Có cảm xúc nào còn quá mới để gọi tên vội?",
+        "Bạn có thể đáp lại một cử chỉ tử tế ra sao?"
+      ],
+      "WORK": [
+        "Hoạt động nào từng làm công việc trở nên có ý nghĩa hơn với bạn?",
+        "Bạn đang cần lắng nghe phản ứng của mình về việc gì?",
+        "Bạn có thể dành thời gian cho một việc khơi lại cảm hứng thế nào?"
+      ]
+    }
+  },
+  {
+    "id": "two-of-cups",
+    "nameVi": "Hai Cốc",
+    "imagePath": "/cards/two-of-cups.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Hai Cốc gợi một cuộc gặp có sự hồi đáp từ hai phía. Sự kết nối sâu hơn khi mỗi người vừa được lắng nghe vừa có thể nêu điều mình cần.",
+        "takeaway": "Chọn một cuộc trao đổi mà hai bên cùng được nghe."
+      },
+      "REVERSED": {
+        "interpretation": "Sự trao đổi có thể đã lệch về một phía hoặc mắc trong một hiểu lầm. Hãy nói về nhu cầu cụ thể trước khi đoán động cơ của nhau.",
+        "takeaway": "Hỏi một câu để kiểm tra sự hiểu nhau trước khi kết luận."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Bạn từng nhận ra sự tin cậy qua một cuộc trò chuyện nào?",
+        "Ai đang đáp lại nỗ lực kết nối của bạn theo cách bạn thấy rõ?",
+        "Bạn có thể xây thêm sự tin cậy bằng việc gì vừa tầm?"
+      ],
+      "LOVE": [
+        "Bạn mong hai người trao và nhận điều gì ngang nhau?",
+        "Chỗ nào đang có khoảng cách giữa lời bạn nói và điều người kia nghe?",
+        "Bạn muốn hỏi lại điều gì để hiểu nhau hơn?"
+      ],
+      "WORK": [
+        "Lần hợp tác nào từng có phần đóng góp cân xứng?",
+        "Có đầu việc nào chỉ một bên đang chủ động giữ liên lạc?",
+        "Bạn muốn thống nhất cách phản hồi với cộng sự thế nào?"
+      ]
+    }
+  },
+  {
+    "id": "three-of-cups",
+    "nameVi": "Ba Cốc",
+    "imagePath": "/cards/three-of-cups.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Ba Cốc gợi niềm vui khi có bạn bè chia sẻ cả việc nhỏ. Bạn có thể tìm lại cảm giác kết nối bằng một lời mời, một cuộc gọi hoặc lời chúc chân thành.",
+        "takeaway": "Chủ động chia sẻ một niềm vui nhỏ với bạn bè."
+      },
+      "REVERSED": {
+        "interpretation": "Ở giữa nhiều người vẫn có lúc thấy lạc lõng. Hãy tìm kiểu gặp gỡ nuôi bạn thay vì cố hiện diện ở tất cả mọi nơi.",
+        "takeaway": "Chọn một cuộc gặp nơi bạn có thể thoải mái nói thật."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Nhóm bạn nào từng giúp bạn vui hơn khi cuộc sống bận rộn?",
+        "Bạn muốn chia sẻ chuyện gì với ai đó hôm nay?",
+        "Bạn có thể sắp một dịp gặp nhau dễ thực hiện như thế nào?"
+      ],
+      "LOVE": [
+        "Bạn mong có sự ủng hộ nào từ bạn bè khi nghĩ về chuyện tình cảm?",
+        "Ý kiến của nhóm đang giúp bạn rõ hơn hay khiến bạn càng rối?",
+        "Bạn muốn dành một khoảng thời gian riêng cho tình bạn nào?"
+      ],
+      "WORK": [
+        "Lần nào nhóm đã chia sẻ thành quả vui một cách tự nhiên?",
+        "Trong nhóm có ai đang bị bỏ sót khỏi cuộc trao đổi?",
+        "Bạn có thể tổ chức một dịp ghi nhận nhỏ nào cho cả nhóm?"
+      ]
+    }
+  },
+  {
+    "id": "four-of-cups",
+    "nameVi": "Bốn Cốc",
+    "imagePath": "/cards/four-of-cups.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Bốn Cốc gợi lúc những lựa chọn trước mắt đều có vẻ nhạt. Một khoảng dừng có thể giúp bạn phân biệt sự mệt mỏi nhất thời với việc đã thật sự hết hứng.",
+        "takeaway": "Nghỉ một nhịp rồi nhìn lại lời mời đang có trước mặt."
+      },
+      "REVERSED": {
+        "interpretation": "Bức màn thờ ơ có thể đang mỏng đi. Hãy để ý điều nhỏ vừa làm bạn quan tâm trở lại và thử đáp lại bằng một bước nhẹ.",
+        "takeaway": "Chọn một tín hiệu mới để chủ động đáp lại."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Lần nào vì quá mệt mà bạn bỏ qua một đề nghị hữu ích?",
+        "Bạn cần nghỉ ngơi hay cần đổi điều đang làm?",
+        "Bạn muốn kiểm tra lại lựa chọn nào sau khi có thêm sức?"
+      ],
+      "LOVE": [
+        "Bạn muốn được quan tâm bằng cách nào mà mình dễ nhận ra?",
+        "Có cử chỉ nào bạn đã bỏ qua vì đang thu mình?",
+        "Bạn muốn nói ra một điều khiến mình hứng thú trở lại thế nào?"
+      ],
+      "WORK": [
+        "Việc nào từng trở nên thú vị hơn sau khi bạn đổi nhịp?",
+        "Có lựa chọn nào đang bị gạt đi vì bạn bận với việc khác?",
+        "Bạn có thể thử một đầu việc mới trong thời lượng bao lâu?"
+      ]
+    }
+  },
+  {
+    "id": "five-of-cups",
+    "nameVi": "Năm Cốc",
+    "imagePath": "/cards/five-of-cups.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Năm Cốc gợi nỗi hụt hẫng khi sự chú ý dồn vào phần đã mất. Hãy cho phép mình tiếc và nhìn xem điều gì vẫn còn để nâng đỡ bạn.",
+        "takeaway": "Gọi tên điều đáng tiếc và một nguồn nâng đỡ vẫn còn."
+      },
+      "REVERSED": {
+        "interpretation": "Bạn có thể đã sẵn sàng rời khỏi vòng tự trách. Một hành động nhỏ hướng về hiện tại giúp bạn dùng lại phần năng lượng từng dành cho nuối tiếc.",
+        "takeaway": "Chọn một việc của hôm nay mà bạn vẫn muốn chăm chút."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Điều gì đã mất mà lúc đó bạn chưa cho mình đủ thời gian tiếc?",
+        "Ai hoặc điều gì vẫn còn bên bạn trong chuyện này?",
+        "Bạn có thể quay lại một nếp sinh hoạt quen nào trong vài ngày tới?"
+      ],
+      "LOVE": [
+        "Bạn mong mất mát của mình được lắng nghe theo cách nào?",
+        "Bạn có đang nhìn cả mối quan hệ qua một thất vọng duy nhất?",
+        "Bạn muốn chăm một kết nối vẫn còn bằng cử chỉ nào?"
+      ],
+      "WORK": [
+        "Thất vọng nào từng chỉ cho bạn điều quan trọng trong công việc?",
+        "Bạn còn giữ được kỹ năng hoặc quan hệ nào sau một kết quả hụt?",
+        "Bước nào giúp bạn dùng lại một nguồn lực đang còn?"
+      ]
+    }
+  },
+  {
+    "id": "six-of-cups",
+    "nameVi": "Sáu Cốc",
+    "imagePath": "/cards/six-of-cups.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Sáu Cốc mang ký ức về những cử chỉ đơn sơ và thân thuộc. Bạn có thể lấy sự ấm áp từ chuyện xưa để chăm một điều đang có hôm nay.",
+        "takeaway": "Đem một điều tử tế từ ký ức vào hiện tại."
+      },
+      "REVERSED": {
+        "interpretation": "Hoài niệm đôi khi làm quá khứ có vẻ đẹp hơn lúc nó thật sự xảy ra. Hãy nhìn xem nhu cầu của bạn đã đổi thế nào kể từ ngày đó.",
+        "takeaway": "Giữ một phần đẹp của ký ức và xem lại một kỳ vọng cũ."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Ký ức nào làm bạn nhớ mình từng được chăm sóc ra sao?",
+        "Bạn có đang so ngày hôm nay với phần đẹp nhất của chuyện xưa?",
+        "Bạn muốn tái tạo một niềm vui giản dị nào theo cách hiện tại?"
+      ],
+      "LOVE": [
+        "Kỷ niệm đẹp nào gợi kiểu kết nối bạn mong có?",
+        "Bạn đang nhớ một người hay nhớ cảm giác của thời điểm ấy?",
+        "Bạn sẽ làm gì tử tế với một người đang thực sự có mặt?"
+      ],
+      "WORK": [
+        "Thú vui cũ nào từng dẫn bạn đến một kỹ năng hữu ích?",
+        "Cách làm nào bạn tiếp tục chỉ vì đã quen từ trước?",
+        "Bạn có thể dùng lại ý tưởng cũ nào và điều chỉnh cho bây giờ?"
+      ]
+    }
+  },
+  {
+    "id": "seven-of-cups",
+    "nameVi": "Bảy Cốc",
+    "imagePath": "/cards/seven-of-cups.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Bảy Cốc gợi nhiều khả năng hấp dẫn cùng hiện ra. Hãy giữ chỗ cho trí tưởng tượng và so điều mình mong với những gì từng lựa chọn thực tế đòi hỏi.",
+        "takeaway": "Đưa một lựa chọn hấp dẫn qua tiêu chí có thể kiểm chứng."
+      },
+      "REVERSED": {
+        "interpretation": "Khi lựa chọn quá nhiều, bạn có thể muốn loại bớt để lấy lại sự sáng rõ. Bắt đầu từ điều không đáp ứng một nhu cầu thiết yếu.",
+        "takeaway": "Bỏ một phương án đẹp trên giấy nhưng thiếu điều bạn cần."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Lần nào một viễn cảnh đẹp đã khiến bạn nhìn nhẹ phần thực tế?",
+        "Lựa chọn nào có lợi ích rõ và chi phí mà bạn chấp nhận được?",
+        "Bạn sẽ thử phương án nào trước khi thu hẹp danh sách?"
+      ],
+      "LOVE": [
+        "Bạn đang hình dung điều gì về một người từ phần mình trực tiếp biết?",
+        "Kỳ vọng nào vẫn chỉ nằm trong tưởng tượng?",
+        "Bạn muốn hỏi câu nào để biết hai người đang thật sự chọn gì?"
+      ],
+      "WORK": [
+        "Cơ hội nào từng có hình ảnh hấp dẫn hơn nội dung công việc?",
+        "Phương án nào chưa có người làm, thời gian hoặc nguồn lực rõ?",
+        "Bạn sẽ so hai phương án gần nhất theo tiêu chí nào?"
+      ]
+    }
+  },
+  {
+    "id": "eight-of-cups",
+    "nameVi": "Tám Cốc",
+    "imagePath": "/cards/eight-of-cups.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Tám Cốc gợi việc rời một điều đã hết nuôi dưỡng bạn dù trong đó có nhiều công sức. Bạn có thể đi tìm điều phù hợp hơn với mình hiện tại.",
+        "takeaway": "Nói rõ bạn muốn đi tới đâu trước khi quyết định rời đi."
+      },
+      "REVERSED": {
+        "interpretation": "Ở lại có thể là lựa chọn có chủ ý hoặc thói quen vì sợ bắt đầu lại. Hãy tách lý do còn đáng ở khỏi phần chỉ khiến mình ngại đổi.",
+        "takeaway": "Viết một lý do thật sự đáng ở lại hoặc rời đi."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Bạn từng bỏ lại điều gì sau khi đã làm hết phần mình?",
+        "Điều gì trong hiện tại không còn cho bạn ý nghĩa như trước?",
+        "Bạn muốn tìm lại điều gì ở hướng khác?"
+      ],
+      "LOVE": [
+        "Bạn thật sự cần điều gì để tiếp tục ở trong một mối quan hệ?",
+        "Bạn có đang ở lại vì đầu tư đã bỏ ra, dù nhu cầu đã đổi?",
+        "Bạn có thể nói về việc cần khoảng cách một cách rõ ràng thế nào?"
+      ],
+      "WORK": [
+        "Vai trò nào trước đây bạn đã trưởng thành ra ngoài nó?",
+        "Điều gì còn đáng giữ ở công việc hiện tại?",
+        "Bạn muốn tìm hiểu một hướng mới trước khi quyết định bằng cách nào?"
+      ]
+    }
+  },
+  {
+    "id": "nine-of-cups",
+    "nameVi": "Chín Cốc",
+    "imagePath": "/cards/nine-of-cups.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Chín Cốc gợi sự hài lòng khi dừng lại để nhận điều đang có. Niềm vui dễ thấy hơn khi bạn gọi tên nó bằng một trải nghiệm thật cụ thể.",
+        "takeaway": "Dành thời gian tận hưởng một điều đang làm bạn thấy đủ."
+      },
+      "REVERSED": {
+        "interpretation": "Một phần thưởng dễ thấy đôi khi chưa chạm tới điều bạn thực sự cần. Thử nhận ra khi nào sự thỏa mãn đến từ bên trong và khi nào chỉ qua nhanh.",
+        "takeaway": "Chọn phần thưởng đáp ứng đúng điều bạn đang thiếu."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Bạn đã từng ước có điều gì mà bây giờ thấy quá quen?",
+        "Điều gì đang cho bạn niềm vui kể cả khi không ai nhìn thấy?",
+        "Bạn muốn ăn mừng một việc theo cách nào thật sự vui với mình?"
+      ],
+      "LOVE": [
+        "Bạn muốn giữ nguồn vui riêng nào bên cạnh chuyện hai người?",
+        "Bạn có đang trông một người đáp ứng hết mọi nhu cầu của mình?",
+        "Bạn muốn mời người ấy chia sẻ một điều đang khiến bạn hài lòng ra sao?"
+      ],
+      "WORK": [
+        "Thành quả nào đã đem lại sự hài lòng bền hơn lời khen?",
+        "Bạn có đang chạy theo một phần thưởng lệch với mục tiêu của mình?",
+        "Bạn muốn tự thưởng thế nào sau khi hoàn tất một cột mốc?"
+      ]
+    }
+  },
+  {
+    "id": "ten-of-cups",
+    "nameVi": "Mười Cốc",
+    "imagePath": "/cards/ten-of-cups.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Mười Cốc gợi cảm giác bình yên khi thấy mình được nâng đỡ trong một cộng đồng gần gũi. Những thói quen nhỏ cùng nhau thường làm nên cảm giác ấy.",
+        "takeaway": "Chăm một thói quen chung làm mọi người thấy có chỗ thuộc về."
+      },
+      "REVERSED": {
+        "interpretation": "Hình ảnh về sự hòa thuận có thể che nhu cầu khác nhau bên trong. Hãy làm rõ điều gì khiến từng người cảm thấy được kể đến.",
+        "takeaway": "Hỏi từng người cần điều gì để thấy thoải mái hơn khi ở cùng nhau."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Nếp sum họp nào đã cho bạn cảm giác an toàn?",
+        "Bạn đang dùng hình dung của ai để định nghĩa hạnh phúc?",
+        "Bạn muốn vun một truyền thống nhỏ mới nào với người gần gũi?"
+      ],
+      "LOVE": [
+        "Với bạn, một ngày bình yên bên nhau gồm những gì?",
+        "Có nhu cầu nào bị bỏ qua vì mọi người muốn giữ yên chuyện?",
+        "Bạn có thể đề xuất một việc chung mà mỗi người đều thấy vui thế nào?"
+      ],
+      "WORK": [
+        "Bạn từng thấy mình thuộc về tập thể nào và vì sao?",
+        "Cách nhóm làm việc hiện có đang hợp với ai và làm khó ai?",
+        "Việc nhỏ nào sẽ giúp thêm một người thấy được mời tham gia?"
+      ]
+    }
+  },
+  {
+    "id": "page-of-cups",
+    "nameVi": "Tiểu Đồng Cốc",
+    "imagePath": "/cards/page-of-cups.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Tiểu Đồng Cốc gợi một lời nhắn dịu dàng hoặc ý tưởng đến từ chỗ bất ngờ. Hãy cho sự tò mò với cảm xúc một lối ra bằng một câu nói hoặc nét vẽ.",
+        "takeaway": "Bày tỏ một cảm xúc bằng cách đơn giản và vừa sức."
+      },
+      "REVERSED": {
+        "interpretation": "Nhạy cảm có thể khiến bạn rút vào tưởng tượng hoặc giữ mãi một lời chưa nói. Hãy bắt đầu ở nơi có thể chia sẻ nhẹ nhàng.",
+        "takeaway": "Chọn một người đáng tin để tập nói về điều mình cảm thấy."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Bạn từng phát hiện cảm xúc gì qua một hoạt động sáng tạo?",
+        "Có tín hiệu nhỏ nào vừa làm bạn thấy ấm áp?",
+        "Bạn muốn thử cách nào để diễn đạt cảm xúc trong hôm nay?"
+      ],
+      "LOVE": [
+        "Bạn muốn trao một lời nhắn chân thành mang điều gì?",
+        "Bạn có đang xây một câu chuyện từ một cử chỉ rất nhỏ?",
+        "Bạn có thể hỏi người ấy một câu nhẹ nhàng nào?"
+      ],
+      "WORK": [
+        "Ý tưởng khác thường nào từng giúp bạn mở hướng làm mới?",
+        "Phản hồi nào khiến bạn chạnh lòng và đáng được hiểu rõ thêm?",
+        "Bạn có thể đem một phác thảo cho ai xem trước?"
+      ]
+    }
+  },
+  {
+    "id": "knight-of-cups",
+    "nameVi": "Hiệp Sĩ Cốc",
+    "imagePath": "/cards/knight-of-cups.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Hiệp Sĩ Cốc gợi bước tiến theo điều bạn coi trọng về cảm xúc. Một lời mời chân thành có sức nặng khi đi cùng thời gian và hành động thực tế.",
+        "takeaway": "Đi cùng lời mời bằng một việc bạn có thể giữ lời."
+      },
+      "REVERSED": {
+        "interpretation": "Hình dung lãng mạn có thể chạy xa hơn sự hiểu nhau hoặc khả năng thực hiện. Hãy nhìn cách mình và người khác đáp lại sau lời nói đẹp.",
+        "takeaway": "Đối chiếu một lời hứa với cách nó được thực hiện."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Lời mời nào từng giúp bạn làm một điều có ý nghĩa?",
+        "Bạn có bước nào muốn đi vì thực sự quan tâm?",
+        "Bạn có thể nói rõ thời gian và việc mình muốn làm như thế nào?"
+      ],
+      "LOVE": [
+        "Bạn muốn bày tỏ thiện chí theo cách nào hợp với mình?",
+        "Cử chỉ lãng mạn nào cần thêm sự nhất quán để bạn tin?",
+        "Bạn sẽ đề nghị một cuộc gặp cụ thể ra sao?"
+      ],
+      "WORK": [
+        "Việc gì từng cho bạn cảm giác làm đúng giá trị của mình?",
+        "Đề xuất nào giàu cảm hứng nhưng đang thiếu phần triển khai?",
+        "Bạn có thể nêu một bước thực hiện cho lời hứa của mình ra sao?"
+      ]
+    }
+  },
+  {
+    "id": "queen-of-cups",
+    "nameVi": "Nữ Hoàng Cốc",
+    "imagePath": "/cards/queen-of-cups.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Nữ Hoàng Cốc gợi khả năng lắng nghe sâu và giữ chỗ cho cảm xúc. Sự thấu cảm sẽ bền hơn khi bạn biết đâu là phần mình có thể nâng đỡ.",
+        "takeaway": "Lắng nghe một người trong giới hạn bạn đủ sức giữ."
+      },
+      "REVERSED": {
+        "interpretation": "Bạn có thể đang ôm cảm xúc của người khác như trách nhiệm của mình. Dành một khoảng riêng để hiểu điều thuộc về bạn và điều cần gửi lại cho họ.",
+        "takeaway": "Đặt lại ranh giới giữa sự quan tâm và việc chịu thay."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Khi nào bạn từng thấy được hiểu nhờ một người thực sự lắng nghe?",
+        "Cảm xúc nào của người khác đang tràn sang nhịp sống của bạn?",
+        "Bạn muốn cho mình khoảng lặng ở đâu trong ngày?"
+      ],
+      "LOVE": [
+        "Bạn mong được lắng nghe mà không bị vội đưa lời khuyên trong chuyện gì?",
+        "Có phần cảm xúc nào bạn đang cố xử lý thay người kia?",
+        "Bạn muốn nói “mình có thể lắng nghe đến đây” theo cách nào?"
+      ],
+      "WORK": [
+        "Sự tinh tế từng giúp bạn hiểu nhu cầu của nhóm như thế nào?",
+        "Bạn đang nhận phần hỗ trợ nào vượt trách nhiệm của mình?",
+        "Bạn có thể đưa ai tới đúng người hỗ trợ thay vì tự ôm việc thế nào?"
+      ]
+    }
+  },
+  {
+    "id": "king-of-cups",
+    "nameVi": "Vua Cốc",
+    "imagePath": "/cards/king-of-cups.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Vua Cốc gợi sự bình tĩnh giữa cảm xúc đang chuyển động. Bạn có thể công nhận cảm giác của mình và chọn cách phản hồi khi đã đủ vững.",
+        "takeaway": "Gọi tên cảm xúc trước khi chọn cách trả lời."
+      },
+      "REVERSED": {
+        "interpretation": "Bề ngoài điềm tĩnh đôi khi giấu việc đã dồn nén quá lâu. Hãy tìm cách nói thẳng và nhẹ về điều mình chưa sẵn sàng chia sẻ trước đây.",
+        "takeaway": "Nói ra một nhu cầu trước khi nó tích thành bực bội."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Lần nào tự cho mình thời gian đã giúp bạn phản ứng điềm hơn?",
+        "Bạn đang nén cảm xúc nào để giữ mọi việc yên ổn?",
+        "Bạn muốn nói điều gì với giọng bình tĩnh sau một khoảng nghỉ?"
+      ],
+      "LOVE": [
+        "Bạn mong người bên cạnh phản hồi thế nào khi hai người bất đồng?",
+        "Bạn có đang điềm tĩnh bên ngoài nhưng giữ một nỗi bực chưa nói?",
+        "Bạn có thể nêu nhu cầu của mình bằng câu bắt đầu với “mình” thế nào?"
+      ],
+      "WORK": [
+        "Khi nào bạn đã giữ được bình tĩnh trong lúc nhóm căng thẳng?",
+        "Chỗ nào cần được nói rõ thay vì để mọi người tự đoán thái độ của bạn?",
+        "Bạn sẽ dành lúc nào để trao đổi một vấn đề khó một cách bình tĩnh?"
+      ]
+    }
+  },
+  {
+    "id": "ace-of-swords",
+    "nameVi": "Át Kiếm",
+    "imagePath": "/cards/ace-of-swords.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Át Kiếm gợi một ý nghĩ đủ sắc để tách điều cốt lõi khỏi phần nhiễu. Khi nói được vấn đề bằng lời giản dị, bạn dễ biết nên làm gì tiếp.",
+        "takeaway": "Viết vấn đề chính thành một câu rõ ràng."
+      },
+      "REVERSED": {
+        "interpretation": "Trí óc có thể đang bận đến mức vội xem một giả định là sự thật. Hãy thử kiểm tra cách hiểu trước khi nói hoặc quyết định dứt khoát.",
+        "takeaway": "Xác nhận một dữ kiện trước khi hành động theo kết luận của mình."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Phát hiện nào từng giúp bạn hiểu một chuyện rối theo cách đơn giản hơn?",
+        "Câu hỏi nào sẽ đưa bạn gần sự thật nhất lúc này?",
+        "Bạn có thể giải thích vấn đề bằng một câu thế nào?"
+      ],
+      "LOVE": [
+        "Bạn muốn sự thẳng thắn xuất hiện ở đâu trong cuộc trò chuyện?",
+        "Bạn đang chắc về nhận định nào mà chưa hỏi người kia?",
+        "Bạn có thể nói một điều thật mà vẫn giữ giọng tử tế ra sao?"
+      ],
+      "WORK": [
+        "Lần nào một câu hỏi rõ từng tiết kiệm nhiều công sức cho nhóm?",
+        "Thông tin nào là dữ kiện và thông tin nào mới là giả thuyết?",
+        "Bạn muốn làm rõ thuật ngữ hoặc tiêu chí nào trước khi bắt đầu?"
+      ]
+    }
+  },
+  {
+    "id": "two-of-swords",
+    "nameVi": "Hai Kiếm",
+    "imagePath": "/cards/two-of-swords.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Hai Kiếm gợi thế cân bằng tạm thời giữa hai lựa chọn khó. Khi đã liệt kê điều chưa biết, bạn có thể kiểm tra thông tin ảnh hưởng nhất đến quyết định.",
+        "takeaway": "Chọn một thông tin cần xác minh trước khi quyết định."
+      },
+      "REVERSED": {
+        "interpretation": "Việc để lâu có thể làm hai lựa chọn khó hơn hoặc khiến người khác chọn hộ bạn. Chấp nhận một phần chưa chắc chắn và định thời điểm xem lại.",
+        "takeaway": "Đặt một mốc để đưa ra lựa chọn với thông tin đang có."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Bạn từng bị kẹt khi muốn có câu trả lời chắc chắn cho cả hai hướng?",
+        "Bạn đang thiếu dữ kiện hay đang ngại mất một phương án?",
+        "Chuyện gì sẽ đổi nếu bạn để quyết định này thêm một tuần?"
+      ],
+      "LOVE": [
+        "Bạn mong điều gì được làm rõ trước khi chọn tiếp tục?",
+        "Bạn đang im lặng để nghĩ kỹ hay để né một câu khó?",
+        "Bạn có thể nói rõ khi nào mình sẵn sàng trả lời thế nào?"
+      ],
+      "WORK": [
+        "Tiêu chí nào từng giúp bạn chọn giữa hai ý kiến ngang nhau?",
+        "Ai đang chờ quyết định và cần biết tới mốc nào?",
+        "Bạn có thể thống nhất một thời điểm chốt việc với người liên quan ra sao?"
+      ]
+    }
+  },
+  {
+    "id": "three-of-swords",
+    "nameVi": "Ba Kiếm",
+    "imagePath": "/cards/three-of-swords.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Ba Kiếm gợi nỗi đau khi một sự thật hoặc lời nói khó chạm tới bạn. Gọi đúng tên điều làm mình buồn là một bước để xử lý nó.",
+        "takeaway": "Tách điều đã xảy ra khỏi lời tự trách đang theo sau."
+      },
+      "REVERSED": {
+        "interpretation": "Nỗi buồn đang có thể dịu đi từng phần. Hãy cho mình thời gian và chọn cách diễn đạt giúp bạn nghe lại câu chuyện với sự tử tế.",
+        "takeaway": "Nói về điều đã đau theo cách bớt gay gắt với mình."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Chuyện nào từng đau vì bạn chưa hiểu điều gì đã xảy ra?",
+        "Lời nói hay sự kiện nào đang chạm đúng phần nhạy cảm?",
+        "Bạn muốn tìm sự nâng đỡ ở đâu khi cần nhắc lại chuyện đó?"
+      ],
+      "LOVE": [
+        "Bạn mong được lắng nghe phần tổn thương nào?",
+        "Điểm đau này đến từ một hành động cụ thể hay từ suy diễn nối dài?",
+        "Bạn có thể nói về ảnh hưởng của lời nói kia thế nào?"
+      ],
+      "WORK": [
+        "Một lần nhận phản hồi khó từng cho bạn bài học gì?",
+        "Phần nào trong góp ý mô tả việc làm và phần nào bạn đang gắn lên giá trị của mình?",
+        "Bạn muốn hỏi thêm một ví dụ cụ thể nào từ người góp ý?"
+      ]
+    }
+  },
+  {
+    "id": "four-of-swords",
+    "nameVi": "Bốn Kiếm",
+    "imagePath": "/cards/four-of-swords.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Bốn Kiếm gợi khoảng nghỉ sau thời gian căng. Lùi lại đủ lâu để ngủ, yên tĩnh hoặc đổi nhịp có thể giúp bạn trở lại với suy nghĩ rõ hơn.",
+        "takeaway": "Bảo vệ một khoảng nghỉ có thời điểm bắt đầu và kết thúc."
+      },
+      "REVERSED": {
+        "interpretation": "Bạn có thể đang bồn chồn vì nghỉ chưa đủ hoặc đã trì hoãn quay lại quá lâu. Kiểm tra mình cần phục hồi thêm hay cần một bước trở lại thật nhẹ.",
+        "takeaway": "Chọn nhịp quay lại phù hợp với sức hiện tại."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Kiểu nghỉ nào trước đây đã thực sự giúp bạn hồi sức?",
+        "Việc gì sẽ được làm tốt hơn nếu bạn đợi đến khi tỉnh táo?",
+        "Bạn muốn để trống khoảng nào trong lịch?"
+      ],
+      "LOVE": [
+        "Bạn cần bao nhiêu khoảng riêng trước khi nói tiếp chuyện khó?",
+        "Người kia đã hiểu rằng bạn đang cần bình tĩnh lại chưa?",
+        "Bạn có thể hẹn một lúc để quay lại cuộc trò chuyện thế nào?"
+      ],
+      "WORK": [
+        "Lần nào nghỉ đúng lúc từng giúp bạn tránh sai sót?",
+        "Đầu việc nào hiện có thể dừng để bớt quá tải?",
+        "Bạn muốn trở lại bằng việc đơn giản nào sau giờ nghỉ?"
+      ]
+    }
+  },
+  {
+    "id": "five-of-swords",
+    "nameVi": "Năm Kiếm",
+    "imagePath": "/cards/five-of-swords.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Năm Kiếm gợi một cuộc hơn thua có thể làm mất nhiều hơn phần thắng. Hãy cân giá của việc tiếp tục với điều bạn thật sự muốn bảo vệ.",
+        "takeaway": "Quyết định bạn muốn giải quyết vấn đề nào trước khi tranh phần đúng."
+      },
+      "REVERSED": {
+        "interpretation": "Sự căng thẳng có thể nguội bớt nếu một người chịu gọi tên phần mình đã làm. Bạn có thể chọn sửa một điều hoặc rời khỏi vòng tranh cãi.",
+        "takeaway": "Thừa nhận một phần mình có thể sửa và đề xuất bước dừng."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Bạn từng thắng lý nhưng tiếc điều gì sau đó?",
+        "Việc đang tranh có còn phục vụ mục tiêu ban đầu?",
+        "Bạn muốn đặt điều kiện nào để tiếp tục trao đổi?"
+      ],
+      "LOVE": [
+        "Bạn muốn được hiểu về điều gì khi hai người dễ chuyển sang hơn thua?",
+        "Có lời nào đã làm đau người kia dù bạn đang có lý?",
+        "Bạn có thể mở lời sửa một việc cụ thể như thế nào?"
+      ],
+      "WORK": [
+        "Bất đồng nào từng kéo nhóm xa khỏi công việc cần giải quyết?",
+        "Ai đang chịu chi phí của cuộc tranh luận này?",
+        "Bạn có thể đưa cuộc trao đổi về một kết quả chung bằng câu hỏi nào?"
+      ]
+    }
+  },
+  {
+    "id": "six-of-swords",
+    "nameVi": "Sáu Kiếm",
+    "imagePath": "/cards/six-of-swords.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Sáu Kiếm gợi chuyển từ vùng nước động sang nhịp bình hơn. Bạn có thể mang theo kinh nghiệm cũ trong khi để lại những va chạm đã qua.",
+        "takeaway": "Chọn một bước chuyển êm và giữ theo điều bạn đã học."
+      },
+      "REVERSED": {
+        "interpretation": "Một chuyển đổi có thể chậm vì bạn còn một cam kết chưa khép. Hãy xác định điều cần làm xong trước khi thấy mình thật sự rời bến.",
+        "takeaway": "Xử lý một đầu việc còn níu bạn ở bước cũ."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Bạn đã từng rời một hoàn cảnh căng bằng cách nào?",
+        "Phần nào cần mang theo và phần nào có thể để lại?",
+        "Bạn muốn nhờ ai hỗ trợ đoạn chuyển tiếp?"
+      ],
+      "LOVE": [
+        "Bạn mong sự yên ổn trở lại bằng thay đổi cụ thể nào?",
+        "Một chuyện cũ đang tiếp tục đi cùng hai người theo cách nào?",
+        "Bạn có thể chọn một bước chuyển ít sức ép cho cả hai như thế nào?"
+      ],
+      "WORK": [
+        "Thay đổi môi trường nào trước đây giúp bạn làm việc bình tĩnh hơn?",
+        "Có công việc bàn giao nào còn thiếu người nhận?",
+        "Bạn muốn lập mốc cho giai đoạn chuyển giao ra sao?"
+      ]
+    }
+  },
+  {
+    "id": "seven-of-swords",
+    "nameVi": "Bảy Kiếm",
+    "imagePath": "/cards/seven-of-swords.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Bảy Kiếm gợi việc chọn cách đi kín đáo hoặc đi vòng. Hãy phân biệt giữ riêng một điều chính đáng với bỏ qua thông tin mà người liên quan cần biết.",
+        "takeaway": "Xác định điều cần giữ riêng và điều nên nói rõ với người liên quan."
+      },
+      "REVERSED": {
+        "interpretation": "Chuyện né nói có thể đang trở thành gánh nặng. Chọn một cách giải thích trung thực và chịu trách nhiệm cho phần đã giấu hoặc bỏ sót.",
+        "takeaway": "Chủ động nói về một điều cần được làm rõ."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Khi nào cách đi vòng từng có ích, và bạn đã phải trả giá gì?",
+        "Có điều gì bạn chưa nói vì nghĩ như vậy dễ hơn?",
+        "Bạn muốn nói ở đâu và với ai để sự việc được hiểu đúng?"
+      ],
+      "LOVE": [
+        "Bạn muốn giữ khoảng riêng nào mà vẫn tôn trọng người kia?",
+        "Có sự im lặng nào đang làm hai người phải phỏng đoán?",
+        "Bạn có thể làm rõ một hiểu lầm bằng câu nào?"
+      ],
+      "WORK": [
+        "Lần nào một cách làm kín đáo đã giúp bảo vệ sự tập trung của bạn?",
+        "Thông tin nào thiếu đang khiến đồng nghiệp quyết định sai hướng?",
+        "Bạn có thể cập nhật cho người cần biết vào lúc nào?"
+      ]
+    }
+  },
+  {
+    "id": "eight-of-swords",
+    "nameVi": "Tám Kiếm",
+    "imagePath": "/cards/eight-of-swords.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Tám Kiếm gợi cảm giác bị vây bởi giới hạn. Nhìn từng rào cản riêng có thể cho thấy đâu là quy định thật và đâu là điều mình còn thử được.",
+        "takeaway": "Phân biệt một giới hạn có thật với một giả định của mình."
+      },
+      "REVERSED": {
+        "interpretation": "Bạn có thể bắt đầu thấy một khoảng trống giữa các rào cản. Tìm sự trợ giúp hoặc thử bước nhỏ vào phần bạn có quyền chọn.",
+        "takeaway": "Thử một lựa chọn nhỏ từng nghĩ mình không có."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Rào cản nào trước đây hóa ra dễ đổi hơn bạn tưởng?",
+        "Trong những điều khiến bạn kẹt, điều nào có thể kiểm chứng?",
+        "Bước nhỏ nào nằm trong quyền quyết định của bạn?"
+      ],
+      "LOVE": [
+        "Bạn cần thêm quyền tự quyết ở phần nào của mối quan hệ?",
+        "Có câu “mình phải” nào chưa từng được hai người bàn cùng nhau?",
+        "Bạn có thể nói một lựa chọn của mình thành lời ra sao?"
+      ],
+      "WORK": [
+        "Bạn từng thoát khỏi một giới hạn công việc bằng cách hỏi ai?",
+        "Khâu nào bị kẹt bởi quy định, và khâu nào do sợ xin ý kiến?",
+        "Bạn muốn thử xin phép hoặc hỗ trợ cho việc gì?"
+      ]
+    }
+  },
+  {
+    "id": "nine-of-swords",
+    "nameVi": "Chín Kiếm",
+    "imagePath": "/cards/nine-of-swords.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Chín Kiếm gợi đêm dài khi suy nghĩ lặp lại. Viết điều đang lo và điều đã biết có thể giúp bạn nhìn rõ phần việc đáng xử lý lúc sáng.",
+        "takeaway": "Ghi lại một nỗi lo và thời điểm bạn sẽ xem nó trong ngày."
+      },
+      "REVERSED": {
+        "interpretation": "Bạn có thể bắt đầu nhìn một nỗi lo dưới ánh sáng dịu hơn. Chia sẻ nó với người đáng tin có thể cho bạn thêm một góc nhìn.",
+        "takeaway": "Nói về một nỗi lo thay vì tự lặp lại nó trong đầu."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Lo lắng nào trước đây đã nhẹ đi khi bạn có thêm thông tin?",
+        "Chi tiết nào có thật và chi tiết nào đang được bạn hình dung thêm?",
+        "Bạn muốn để việc gì tới khi đủ tỉnh táo rồi mới xử lý?"
+      ],
+      "LOVE": [
+        "Bạn mong được trấn an bằng thông tin thực tế nào?",
+        "Có câu nói nào đang được bạn diễn lại nhiều lần mà chưa hỏi nghĩa?",
+        "Bạn có thể chọn một lúc yên để hỏi trực tiếp ra sao?"
+      ],
+      "WORK": [
+        "Điều nào từng khiến bạn mất ngủ dù sau đó có cách xử lý?",
+        "Hậu quả nào là khả năng, và dấu hiệu thực tế bạn đang thấy là gì?",
+        "Bạn có thể nhờ ai cùng xem lại vấn đề vào ngày mai?"
+      ]
+    }
+  },
+  {
+    "id": "ten-of-swords",
+    "nameVi": "Mười Kiếm",
+    "imagePath": "/cards/ten-of-swords.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Mười Kiếm gợi một cách làm đã cạn đường. Việc thừa nhận đã tới điểm dừng có thể giải phóng sức cho phần cần thu dọn và bắt đầu lại.",
+        "takeaway": "Xác định phần đã kết thúc để thôi dồn thêm sức vào đó."
+      },
+      "REVERSED": {
+        "interpretation": "Sau một kết thúc khó, việc hồi phục có thể chậm hơn kỳ vọng. Hãy chọn một dấu hiệu nhỏ cho thấy bạn đang lấy lại nhịp.",
+        "takeaway": "Theo dõi một việc nhỏ giúp bạn ổn định ngày hôm nay."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Điểm dừng nào trước đây hóa ra giúp bạn giữ được sức?",
+        "Việc gì bạn đang cố sửa dù nền tảng của nó đã đổi?",
+        "Bạn muốn làm gì đầu tiên để lấy lại nhịp của mình?"
+      ],
+      "LOVE": [
+        "Bạn cần ghi nhận điều gì đã kết thúc trong chuyện tình cảm?",
+        "Có thói quen nào kéo bạn trở lại một cuộc cãi vã đã khép?",
+        "Bạn muốn giữ khoảng cách phù hợp với mình trong bao lâu?"
+      ],
+      "WORK": [
+        "Lần nào dừng một cách làm cũ đã dành chỗ cho cách tốt hơn?",
+        "Việc nào đã đủ bằng chứng để ngừng hoặc thiết kế lại?",
+        "Bạn có thể thu dọn một phần và ghi lại bài học nào trước?"
+      ]
+    }
+  },
+  {
+    "id": "page-of-swords",
+    "nameVi": "Tiểu Đồng Kiếm",
+    "imagePath": "/cards/page-of-swords.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Tiểu Đồng Kiếm gợi một người ham hỏi và quan sát nhanh. Sự tò mò có giá trị khi bạn kiểm tra nguồn và cho người khác thời gian trả lời.",
+        "takeaway": "Đặt một câu hỏi rõ và xem nguồn trước khi chuyển lời."
+      },
+      "REVERSED": {
+        "interpretation": "Muốn biết mọi chuyện ngay có thể dẫn đến tin đồn hoặc lời nói hấp tấp. Tạm giữ một thông tin chưa được xác nhận cho đến khi bạn hiểu nó hơn.",
+        "takeaway": "Kiểm tra thông tin trước khi chia sẻ hoặc bình luận."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Bạn từng tìm được một sự thật nhờ hỏi thêm câu nào?",
+        "Chi tiết nào đang khiến bạn tò mò nhất?",
+        "Bạn muốn tìm nguồn trực tiếp nào để kiểm tra điều đó?"
+      ],
+      "LOVE": [
+        "Bạn muốn biết điều gì về người kia bằng câu hỏi thân thiện?",
+        "Có chuyện nào bạn đang tìm câu trả lời từ người ngoài thay vì hỏi thẳng?",
+        "Bạn có thể mở cuộc trao đổi bằng một câu không quy kết thế nào?"
+      ],
+      "WORK": [
+        "Câu hỏi ngây ngô nào từng phát hiện một lỗi trong quy trình?",
+        "Tin nào đang được nhắc lại mà chưa rõ nguồn?",
+        "Bạn sẽ kiểm tra thông tin này ở tài liệu hay người phụ trách nào?"
+      ]
+    }
+  },
+  {
+    "id": "knight-of-swords",
+    "nameVi": "Hiệp Sĩ Kiếm",
+    "imagePath": "/cards/knight-of-swords.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Hiệp Sĩ Kiếm gợi sự táo bạo khi ý tưởng đã rõ và có việc cần xử lý nhanh. Đặt một điểm kiểm tra giúp sự quyết đoán đi cùng độ chính xác.",
+        "takeaway": "Tiến một bước rõ và kiểm tra ảnh hưởng trước bước tiếp."
+      },
+      "REVERSED": {
+        "interpretation": "Vội nói hoặc vội làm có thể khiến người khác không theo kịp. Hãy chậm lại đủ để nghe hết thông tin và giải thích ý định của mình.",
+        "takeaway": "Nghe trọn một ý kiến trước khi trả lời hoặc quyết định."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Lần nào hành động dứt khoát đã giúp bạn giải một việc gấp?",
+        "Bạn đã kiểm tra hệ quả nào của bước đang muốn làm?",
+        "Bạn sẽ báo trước cho ai để họ có thể theo kịp?"
+      ],
+      "LOVE": [
+        "Bạn muốn nói điều khó theo cách thẳng và dễ nghe ra sao?",
+        "Cuộc nói chuyện nào đang nhanh hơn khả năng nghe nhau?",
+        "Bạn có thể dừng một nhịp và hỏi họ đang hiểu gì thế nào?"
+      ],
+      "WORK": [
+        "Lần nào phản ứng nhanh đã cứu tiến độ của đội?",
+        "Đâu là việc gấp thật và đâu là việc chỉ được nói gấp?",
+        "Bạn sẽ xác nhận yêu cầu nào trước khi triển khai ngay?"
+      ]
+    }
+  },
+  {
+    "id": "queen-of-swords",
+    "nameVi": "Nữ Hoàng Kiếm",
+    "imagePath": "/cards/queen-of-swords.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Nữ Hoàng Kiếm gợi sự tỉnh táo đi cùng ranh giới rõ. Bạn có thể nói thật bằng lời cụ thể và để người nghe có chỗ trả lời.",
+        "takeaway": "Nêu một quyết định hoặc ranh giới bằng lời bình tĩnh."
+      },
+      "REVERSED": {
+        "interpretation": "Trải nghiệm khó từng làm bạn sắc sảo cũng có thể khiến giọng nói trở nên lạnh. Hãy giữ ý chính và đổi cách diễn đạt để người khác hiểu được.",
+        "takeaway": "Sửa một câu quá bén thành lời cụ thể và tử tế."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Kinh nghiệm nào dạy bạn đưa ra một lời từ chối rõ?",
+        "Bạn đang cần bảo vệ ranh giới mà mình chưa từng gọi tên nào?",
+        "Bạn có thể nói điều đó bằng lời nào vừa chắc vừa dễ nghe?"
+      ],
+      "LOVE": [
+        "Bạn muốn sự thành thật đi cùng sự dịu dàng ra sao?",
+        "Bạn có đang dùng khoảng cách để tránh một phần dễ tổn thương?",
+        "Bạn sẵn sàng nói thật điều gì và muốn người kia được nói điều gì?"
+      ],
+      "WORK": [
+        "Khi nào bạn đã đưa phản hồi thẳng mà vẫn giữ được quan hệ tốt?",
+        "Có tiêu chí nào cần nêu ra để bớt đánh giá cảm tính?",
+        "Bạn muốn sửa lời góp ý nào thành mô tả hành vi và kết quả?"
+      ]
+    }
+  },
+  {
+    "id": "king-of-swords",
+    "nameVi": "Vua Kiếm",
+    "imagePath": "/cards/king-of-swords.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Vua Kiếm gợi dùng lý lẽ để ra một quyết định có thể giải thích. Hãy áp cùng tiêu chí cho các lựa chọn và sẵn sàng sửa khi có dữ kiện mới.",
+        "takeaway": "Ra quyết định bằng tiêu chí mà bạn có thể nói rõ cho người khác."
+      },
+      "REVERSED": {
+        "interpretation": "Lập luận mạch lạc vẫn có thể thành áp đặt nếu bạn bỏ qua ảnh hưởng lên người chịu quyết định. Hãy chừa chỗ cho phản hồi và kiểm tra quyền hạn của mình.",
+        "takeaway": "Hỏi người bị ảnh hưởng điều bạn còn chưa tính đến."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Quy tắc rõ nào từng giúp bạn đưa ra quyết định khó?",
+        "Bạn có đủ dữ kiện cho quyết định này hay đang dựa vào thói quen?",
+        "Bạn sẽ ghi rõ lý do và lúc nào cần xem lại ra sao?"
+      ],
+      "LOVE": [
+        "Bạn mong hai người giải quyết bất đồng dựa trên điều gì?",
+        "Bạn đang dùng lý lẽ để hiểu nhau hay để kết thúc phần người kia nói?",
+        "Bạn muốn hỏi gì về ảnh hưởng của một quyết định lên người kia?"
+      ],
+      "WORK": [
+        "Quyết định nào giữ được sự công bằng nhờ tiêu chí công khai?",
+        "Ai chịu ảnh hưởng mà chưa được hỏi trong việc này?",
+        "Bạn có thể ghi lại quyết định và cách phản hồi cho nhóm thế nào?"
+      ]
+    }
+  },
+  {
+    "id": "ace-of-pentacles",
+    "nameVi": "Át Tiền",
+    "imagePath": "/cards/ace-of-pentacles.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Át Tiền gợi một cơ hội cụ thể có thể cầm nắm, học hoặc bắt tay xây. Hãy xem điều kiện nào sẽ giúp cơ hội bén rễ trong lịch sống của bạn.",
+        "takeaway": "Đặt một nguồn lực có sẵn vào bước khởi đầu thực tế."
+      },
+      "REVERSED": {
+        "interpretation": "Một lời mời có vẻ chắc đôi khi chưa có đủ thời gian, kinh phí hoặc điều kiện đi kèm. Kiểm tra phần nền trước khi nhận thêm trách nhiệm.",
+        "takeaway": "Xác nhận một điều kiện thực tế trước khi nhận cơ hội."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Điểm khởi đầu nhỏ nào trước đây đã lớn dần qua thời gian?",
+        "Cơ hội nào có dấu hiệu cụ thể ngay trước mắt bạn?",
+        "Bạn muốn gieo một thói quen mới bằng việc đầu tiên nào?"
+      ],
+      "LOVE": [
+        "Bạn muốn sự quan tâm được thể hiện bằng việc thiết thực nào?",
+        "Kế hoạch chung đang thiếu điều kiện cụ thể nào?",
+        "Bạn có thể thu xếp một khoảng thời gian thật để gặp nhau thế nào?"
+      ],
+      "WORK": [
+        "Nguồn lực nhỏ nào từng giúp bạn bắt đầu thuận lợi?",
+        "Đề nghị nào đi kèm điều kiện còn cần nói rõ?",
+        "Bạn có thể thử xây phần nền nào trong tuần này?"
+      ]
+    }
+  },
+  {
+    "id": "two-of-pentacles",
+    "nameVi": "Hai Tiền",
+    "imagePath": "/cards/two-of-pentacles.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Hai Tiền gợi việc giữ nhịp giữa các phần trách nhiệm đang thay đổi. Linh hoạt nhất khi bạn biết điều gì cần ưu tiên và điều gì có thể trượt sang hôm khác.",
+        "takeaway": "Chọn một ưu tiên cố định và một việc được phép dời."
+      },
+      "REVERSED": {
+        "interpretation": "Khi phải tung hứng quá lâu, việc nhỏ cũng dễ rơi. Hãy bớt một việc lặp lại hoặc xin thời hạn rõ hơn cho phần đang dồn.",
+        "takeaway": "Bỏ bớt một việc để giảm số thứ bạn phải nhớ cùng lúc."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Bạn từng cân hai trách nhiệm bằng cách nào ít mệt nhất?",
+        "Việc nào cần sự có mặt trọn vẹn của bạn hôm nay?",
+        "Bạn muốn để khoảng đệm ở đâu trong lịch?"
+      ],
+      "LOVE": [
+        "Bạn mong sắp xếp thời gian cho nhau linh hoạt đến mức nào?",
+        "Việc gì đang dồn khiến một người liên tục phải đổi lịch?",
+        "Hai người có thể giữ một lịch hẹn ngắn nhưng ổn định thế nào?"
+      ],
+      "WORK": [
+        "Bạn từng xoay lịch hiệu quả trong thời gian bận ra sao?",
+        "Đầu việc nào đang chiếm chỗ của ưu tiên lớn hơn?",
+        "Bạn có thể đề nghị dời một hạn chót nào và báo sớm cho ai?"
+      ]
+    }
+  },
+  {
+    "id": "three-of-pentacles",
+    "nameVi": "Ba Tiền",
+    "imagePath": "/cards/three-of-pentacles.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Ba Tiền gợi một công việc tiến lên nhờ nhiều tay nghề. Cho nhau xem phần đang làm và xin góp ý đúng lúc giúp các mảnh ghép vừa với nhau.",
+        "takeaway": "Xin góp ý về phần đang làm từ người có thể bổ sung góc nhìn."
+      },
+      "REVERSED": {
+        "interpretation": "Hợp tác có thể chậm khi ai cũng cố làm tốt phần mình mà thiếu phối hợp. Hãy làm rõ tiêu chuẩn chung và chỗ cần bàn giao.",
+        "takeaway": "Thống nhất một tiêu chuẩn để mọi người ráp việc với nhau."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Việc nào tốt hơn hẳn sau khi có thêm người góp tay?",
+        "Phần nào bạn có thể đưa cho người khác xem sớm?",
+        "Bạn muốn học tay nghề nào qua một lần làm chung?"
+      ],
+      "LOVE": [
+        "Bạn muốn hai người chia nhau làm gì theo thế mạnh mỗi người?",
+        "Việc chung nào thiếu lời bàn trước về kỳ vọng?",
+        "Bạn có thể chọn một việc nhỏ để tập phối hợp cùng nhau thế nào?"
+      ],
+      "WORK": [
+        "Khi nào kỹ năng khác nhau từng giúp nhóm giải một việc khó?",
+        "Mỗi người đang hiểu “xong việc” theo cùng tiêu chí chưa?",
+        "Ở mốc nào nhóm nên xem thử kết quả của nhau?"
+      ]
+    }
+  },
+  {
+    "id": "four-of-pentacles",
+    "nameVi": "Bốn Tiền",
+    "imagePath": "/cards/four-of-pentacles.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Bốn Tiền gợi việc bảo vệ thứ đã khó nhọc tích lũy. Một khoảng dự phòng có ích khi bạn vẫn còn chỗ dùng nguồn lực cho điều mình coi trọng.",
+        "takeaway": "Đặt ranh giới rõ cho phần cần giữ và phần có thể dùng."
+      },
+      "REVERSED": {
+        "interpretation": "Việc giữ mọi thứ sát mình có thể thành căng thẳng hoặc chi dùng vội lúc mệt. Xem nhu cầu thật trước khi siết thêm hoặc buông toàn bộ.",
+        "takeaway": "Chọn một mức vừa sức thay vì giữ chặt hoặc buông hết."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Điều gì từng giúp bạn thấy yên tâm hơn vì có phần dự trữ?",
+        "Bạn đang giữ thứ gì vượt quá mức cần thiết?",
+        "Bạn có thể san sẻ gì mà vẫn thấy đủ an toàn?"
+      ],
+      "LOVE": [
+        "Bạn muốn được tôn trọng quyền giữ không gian riêng ở đâu?",
+        "Có nỗi sợ mất mát nào đang biến thành sự kiểm soát?",
+        "Bạn có thể nới một kỳ vọng khi cả hai đã thống nhất giới hạn nào?"
+      ],
+      "WORK": [
+        "Cách giữ nguồn lực nào từng giúp bạn vượt thời điểm thiếu?",
+        "Chỗ nào đang giữ thông tin hoặc quyền quyết định quá chặt?",
+        "Bạn có thể chia sẻ phần nào để nhóm làm việc dễ hơn?"
+      ]
+    }
+  },
+  {
+    "id": "five-of-pentacles",
+    "nameVi": "Năm Tiền",
+    "imagePath": "/cards/five-of-pentacles.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Năm Tiền gợi giai đoạn nguồn lực eo hẹp hoặc cảm giác đứng ngoài. Nhận ra mình đang thiếu gì có thể giúp bạn tìm đúng nơi xin hỗ trợ.",
+        "takeaway": "Gọi tên một nhu cầu cụ thể và một nơi bạn có thể hỏi."
+      },
+      "REVERSED": {
+        "interpretation": "Bạn có thể bắt đầu tìm được đường tới sự hỗ trợ. Chấp nhận một giúp đỡ nhỏ có thể là cách lấy lại nhịp sau thời gian tự xoay xở.",
+        "takeaway": "Đón nhận một hỗ trợ cụ thể mà bạn thấy thoải mái."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Lần thiếu nguồn lực nào từng dạy bạn biết nhờ ai?",
+        "Điều gì bạn cần nhất trong lúc này?",
+        "Bạn sẽ hỏi người đáng tin bằng một đề nghị cụ thể nào?"
+      ],
+      "LOVE": [
+        "Bạn muốn được đồng hành thế nào khi thấy mình đứng ngoài?",
+        "Người kia có biết bạn đang cần giúp ở phần nào không?",
+        "Bạn có thể mở lời nhờ một việc nhỏ ra sao?"
+      ],
+      "WORK": [
+        "Nguồn hỗ trợ nào từng giúp bạn vượt một giai đoạn thiếu thốn?",
+        "Bạn đang thiếu thời gian, chỉ dẫn hay người cùng làm?",
+        "Bạn muốn tìm đến ai để hỏi về một nguồn hỗ trợ sẵn có?"
+      ]
+    }
+  },
+  {
+    "id": "six-of-pentacles",
+    "nameVi": "Sáu Tiền",
+    "imagePath": "/cards/six-of-pentacles.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Sáu Tiền gợi sự trao đổi khi mỗi người có thể cho hoặc nhận tùy lúc. Hỗ trợ có ích nhất khi điều kiện và nhu cầu được nói rõ.",
+        "takeaway": "Thỏa thuận cụ thể một cách cho hoặc nhận mà cả hai thấy công bằng."
+      },
+      "REVERSED": {
+        "interpretation": "Một sự giúp đỡ có thể đi kèm nghĩa vụ chưa được nói ra. Hỏi rõ điều kiện hoặc trách nhiệm trước khi nhận hay tiếp tục cho.",
+        "takeaway": "Làm rõ phần kỳ vọng đi kèm một lời đề nghị giúp đỡ."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Lần nào được giúp đúng lúc đã thay đổi việc bạn có thể làm?",
+        "Sự trao đổi hiện tại có khiến bên nào thấy mắc nợ?",
+        "Bạn muốn san sẻ gì cho phù hợp với sức mình?"
+      ],
+      "LOVE": [
+        "Bạn mong sự chăm sóc được trao đổi ra sao khi mỗi người có sức khác nhau?",
+        "Có việc gì bạn nhận lời giúp rồi thấy khó từ chối về sau?",
+        "Hai người có thể bàn lại điều kiện của một cam kết thế nào?"
+      ],
+      "WORK": [
+        "Lần nào cho hoặc nhận thời gian của người khác đã giúp việc tiến lên?",
+        "Công sức hỗ trợ nào đang thiếu một thỏa thuận rõ?",
+        "Bạn có thể hỏi ai cần hỗ trợ gì trước khi phân bổ thời gian?"
+      ]
+    }
+  },
+  {
+    "id": "seven-of-pentacles",
+    "nameVi": "Bảy Tiền",
+    "imagePath": "/cards/seven-of-pentacles.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Bảy Tiền gợi đứng lại xem việc đã gieo đang lớn thế nào. Kiên nhẫn có ích khi bạn theo dõi được tiến bộ và biết lúc nào nên đổi cách chăm.",
+        "takeaway": "Định một mốc để xem lại cả kết quả lẫn công sức đã bỏ ra."
+      },
+      "REVERSED": {
+        "interpretation": "Bạn có thể đang nôn nóng bỏ một việc chưa kịp cho quả hoặc tiếp tục một việc không tiến triển. Xem bằng chứng của cả hai khả năng.",
+        "takeaway": "Dựa vào kết quả thực tế để chọn tiếp tục, điều chỉnh hoặc dừng."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Bạn từng kiên trì với việc gì và nhận lại kết quả muộn hơn dự tính?",
+        "Công sức nào đang tạo thay đổi có thể quan sát được?",
+        "Khi nào bạn muốn chốt xem có nên đầu tư thêm?"
+      ],
+      "LOVE": [
+        "Điều gì trong mối quan hệ đã lớn lên nhờ cả hai chăm đều?",
+        "Bạn có bằng chứng về sự tiến triển hay chỉ đang chờ một hy vọng?",
+        "Hai người có thể bàn một mốc nhìn lại điều đã hứa thế nào?"
+      ],
+      "WORK": [
+        "Thói quen theo dõi nào từng giúp bạn kiên nhẫn với dự án dài?",
+        "Nỗ lực nào đang tiêu tốn quá nhiều so với kết quả thấy được?",
+        "Bạn sẽ dùng số liệu hoặc phản hồi nào khi đánh giá bước tới?"
+      ]
+    }
+  },
+  {
+    "id": "eight-of-pentacles",
+    "nameVi": "Tám Tiền",
+    "imagePath": "/cards/eight-of-pentacles.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Tám Tiền nói về sự lành nghề đến từ việc làm đi làm lại với chú ý. Chọn một chi tiết nhỏ để học và quan sát độ khá lên qua từng lần.",
+        "takeaway": "Luyện một chi tiết cụ thể và so với lần làm trước."
+      },
+      "REVERSED": {
+        "interpretation": "Lặp lại quá nhiều có thể thành làm cho xong hoặc mắc trong cầu toàn. Xác định mức hoàn thành đủ tốt và dành sức cho phần cần học nhất.",
+        "takeaway": "Đặt một chuẩn đủ tốt trước khi tiếp tục chỉnh sửa."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Kỹ năng nào của bạn đã lên tay nhờ chịu luyện đều?",
+        "Bạn đang làm cho xong hay thật sự để ý chi tiết nào?",
+        "Bạn có thể luyện một phần ngắn nào với phản hồi rõ ràng?"
+      ],
+      "LOVE": [
+        "Bạn muốn luyện một thói quen giao tiếp nào cùng người kia?",
+        "Sự cầu toàn có làm những cử chỉ đơn giản trở nên nặng nề không?",
+        "Bạn có thể tập giữ một lời hẹn nhỏ trong tuần như thế nào?"
+      ],
+      "WORK": [
+        "Bài tập nhỏ nào từng tăng chất lượng công việc của bạn?",
+        "Chi tiết nào mất nhiều thời gian mà ít cải thiện kết quả?",
+        "Bạn muốn nhận phản hồi cụ thể về khâu nào trong lần làm tới?"
+      ]
+    }
+  },
+  {
+    "id": "nine-of-pentacles",
+    "nameVi": "Chín Tiền",
+    "imagePath": "/cards/nine-of-pentacles.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Chín Tiền gợi cảm giác đứng vững nhờ những gì bạn tự vun. Hãy tận hưởng một chút thành quả và ghi nhận nếp sống đã nuôi nó.",
+        "takeaway": "Tận hưởng một kết quả cụ thể từ công sức của chính bạn."
+      },
+      "REVERSED": {
+        "interpretation": "Tự lập có thể trở thành áp lực khi bạn thấy phải tự lo tất cả. Nhìn xem đâu là niềm vui của việc tự chọn và đâu là việc có thể nhờ giúp.",
+        "takeaway": "Chia sẻ một trách nhiệm mà vẫn giữ quyền tự quyết."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Bạn từng tự xây được điều gì nhờ những bước đều đặn?",
+        "Bạn đã dành thời gian tận hưởng thành quả ấy chưa?",
+        "Bạn muốn giữ phần tự chủ nào trong lựa chọn sắp tới?"
+      ],
+      "LOVE": [
+        "Bạn muốn hai người giữ đời sống riêng ở mức nào?",
+        "Bạn có đang từ chối nhận quan tâm chỉ vì quen tự xoay xở?",
+        "Bạn muốn chia sẻ thành quả của mình mà vẫn giữ niềm vui riêng như thế nào?"
+      ],
+      "WORK": [
+        "Bạn đã tự xây được thế mạnh nào đáng ghi nhận?",
+        "Việc nào đang tốn sức vì bạn chưa chịu giao cho ai?",
+        "Bạn có thể xin hỗ trợ phần nào để tập trung vào thế mạnh của mình?"
+      ]
+    }
+  },
+  {
+    "id": "ten-of-pentacles",
+    "nameVi": "Mười Tiền",
+    "imagePath": "/cards/ten-of-pentacles.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Mười Tiền gợi nền tảng bền nhờ nhiều người góp qua thời gian. Hãy nghĩ về điều bạn muốn giữ lâu dài và cách giúp người đến sau sử dụng được nó.",
+        "takeaway": "Ghi lại một kinh nghiệm hoặc thỏa thuận có giá trị lâu dài."
+      },
+      "REVERSED": {
+        "interpretation": "Cam kết lâu dài có thể tạo sức ép khi mọi người hiểu khác về lợi ích và trách nhiệm. Hãy nói lại điều mình có thể đóng góp với những người liên quan.",
+        "takeaway": "Làm rõ một phần trách nhiệm chung trước khi cam kết dài hạn."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Điều gì được truyền lại đã giúp bạn có chỗ đứng hôm nay?",
+        "Bạn đang gìn giữ điều gì vì có ích, và điều gì do áp lực?",
+        "Bạn muốn để lại tài liệu hoặc kinh nghiệm nào cho người khác?"
+      ],
+      "LOVE": [
+        "Bạn muốn cùng ai đó xây nền tảng chung từ thói quen cụ thể nào?",
+        "Kỳ vọng của gia đình đang ảnh hưởng đến quyết định của hai người ra sao?",
+        "Bạn có thể bàn trách nhiệm dài hạn bằng một cuộc trao đổi nào?"
+      ],
+      "WORK": [
+        "Quy trình nào cho thấy ích lợi của việc lưu lại kinh nghiệm?",
+        "Công việc dài hạn nào thiếu người tiếp nhận khi bạn vắng?",
+        "Bạn có thể viết lại quy trình hoặc bàn giao cho ai ngay từ bây giờ?"
+      ]
+    }
+  },
+  {
+    "id": "page-of-pentacles",
+    "nameVi": "Tiểu Đồng Tiền",
+    "imagePath": "/cards/page-of-pentacles.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Tiểu Đồng Tiền gợi tinh thần học việc trước một cơ hội thiết thực. Chọn một kỹ năng cụ thể và theo dõi việc luyện nó bằng kết quả nhỏ.",
+        "takeaway": "Chọn một kỹ năng và dành thời gian cho lần luyện đầu tiên."
+      },
+      "REVERSED": {
+        "interpretation": "Ý định học có thể kéo dài mà chưa thành thói quen. Hãy giảm phạm vi, chọn một nguồn học đủ rõ và đánh dấu thời gian thực hành.",
+        "takeaway": "Đặt một buổi thực hành ngắn lên lịch thay cho việc tìm thêm tài liệu."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Bạn từng học được điều gì nhờ đặt tay làm sớm?",
+        "Kỹ năng nào sẽ thay đổi chất lượng ngày thường của bạn?",
+        "Bạn muốn làm xong một bài nhỏ nào trong tuần này?"
+      ],
+      "LOVE": [
+        "Bạn muốn học cách quan tâm nào mà người kia dễ nhận ra?",
+        "Lời định làm nào vẫn chưa có thời gian cụ thể?",
+        "Bạn có thể biến nó thành một lịch hẹn vừa sức thế nào?"
+      ],
+      "WORK": [
+        "Lần nào bạn từng học việc tốt nhờ người khác làm mẫu?",
+        "Trong các kỹ năng đang muốn học, kỹ năng nào có chỗ dùng ngay?",
+        "Bạn muốn xin phản hồi từ ai sau buổi tập đầu tiên?"
+      ]
+    }
+  },
+  {
+    "id": "knight-of-pentacles",
+    "nameVi": "Hiệp Sĩ Tiền",
+    "imagePath": "/cards/knight-of-pentacles.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Hiệp Sĩ Tiền gợi tiến độ đến từ việc giữ lời và trở lại đều đặn. Một nhịp chậm nhưng quan sát được có thể hoàn thành điều lớn theo thời gian.",
+        "takeaway": "Chọn một việc nhỏ có thể làm đều và theo dõi tiến độ."
+      },
+      "REVERSED": {
+        "interpretation": "Nếp đều đặn có thể hóa trì trệ khi bạn lặp quy trình đã hết hợp. Tìm phần cần giữ cho ổn định và thử đổi một khâu gây chậm.",
+        "takeaway": "Điều chỉnh một khâu mà vẫn giữ nhịp cho các việc thiết yếu."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Thói quen bền nào từng đưa bạn đi xa hơn dự kiến?",
+        "Bạn làm điều gì đều đặn nhưng chưa xem lại hiệu quả?",
+        "Bạn có thể thử đổi một bước nhỏ vào ngày nào?"
+      ],
+      "LOVE": [
+        "Bạn mong sự tin cậy được thể hiện bằng việc làm thường ngày nào?",
+        "Có nếp nào của hai người đang khiến mọi việc đều đều một cách mệt mỏi?",
+        "Bạn muốn giữ nhịp quen đồng thời thử đổi điều gì?"
+      ],
+      "WORK": [
+        "Quy trình nào từng giúp bạn giữ lời với đồng nghiệp?",
+        "Khâu lặp nào hiện tốn công hơn giá trị của nó?",
+        "Bạn có thể thử cải tiến một bước rồi so kết quả thế nào?"
+      ]
+    }
+  },
+  {
+    "id": "queen-of-pentacles",
+    "nameVi": "Nữ Hoàng Tiền",
+    "imagePath": "/cards/queen-of-pentacles.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Nữ Hoàng Tiền gợi chăm sóc bằng điều thực tế như bữa ăn, chỗ nghỉ hay một khoảng thời gian được giữ lại. Sự ổn định của mình cũng cần được chăm.",
+        "takeaway": "Tạo điều kiện cụ thể để bạn và người quanh mình có thể hồi sức."
+      },
+      "REVERSED": {
+        "interpretation": "Khi lo từng chi tiết cho người khác, bạn dễ bỏ quên phần chăm mình. Hãy nhìn nhu cầu thiết yếu nào đáng được xếp lên trước.",
+        "takeaway": "Giữ một khoảng thời gian hoặc nguồn lực cho nhu cầu của mình."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Bạn từng thấy biết ơn cử chỉ chăm sóc cụ thể nào?",
+        "Nhu cầu nào của cơ thể hoặc lịch sống đang bị xem nhẹ?",
+        "Bạn có thể chuẩn bị một điều nhỏ giúp ngày mai dễ hơn không?"
+      ],
+      "LOVE": [
+        "Bạn muốn được chăm sóc bằng một việc thường ngày nào?",
+        "Có việc chăm nhà hay chăm nhau nào đang dồn về một người?",
+        "Bạn có thể nhờ chia bớt một phần bằng đề nghị nào?"
+      ],
+      "WORK": [
+        "Thói quen nào từng giúp bạn có sức làm việc bền hơn?",
+        "Bạn đang nhận việc hậu cần nào mà chưa được tính vào thời gian?",
+        "Bạn muốn thu xếp thế nào để các việc cần chăm được san sẻ?"
+      ]
+    }
+  },
+  {
+    "id": "king-of-pentacles",
+    "nameVi": "Vua Tiền",
+    "imagePath": "/cards/king-of-pentacles.webp",
+    "meanings": {
+      "UPRIGHT": {
+        "interpretation": "Vua Tiền gợi cách dùng nguồn lực có trách nhiệm và nhìn xa hơn lợi ích tức thời. Sự vững chãi có thể giúp bạn tạo điều kiện cho người khác cùng lớn lên.",
+        "takeaway": "Dùng một nguồn lực đang có cho việc tạo giá trị lâu dài."
+      },
+      "REVERSED": {
+        "interpretation": "Nếu quá chú ý sở hữu hoặc kết quả, bạn có thể bỏ qua thời gian, quan hệ và sự nghỉ ngơi. Thử đo sự ổn định bằng nhiều mặt hơn.",
+        "takeaway": "Xem một quyết định qua cả nguồn lực, thời gian và quan hệ."
+      }
+    },
+    "reflections": {
+      "GENERAL": [
+        "Bạn từng tạo được nền ổn định bằng quyết định thực tế nào?",
+        "Bạn đang lấy thứ gì làm thước đo duy nhất cho thành công?",
+        "Bạn muốn dùng phần dư nào để giúp mình hoặc ai đó đi đường dài?"
+      ],
+      "LOVE": [
+        "Bạn mong sự vững chãi đi cùng cử chỉ hào phóng nào?",
+        "Có bất đồng nào về việc sử dụng nguồn lực chung chưa được nói rõ?",
+        "Bạn có thể cùng người kia bàn một ưu tiên lâu dài ra sao?"
+      ],
+      "WORK": [
+        "Khoản đầu tư thời gian hoặc nguồn lực nào từng tạo giá trị bền?",
+        "Chỉ tiêu nào dễ làm nhóm quên chất lượng hoặc sức người?",
+        "Bạn muốn cân lại nguồn lực của việc tới bằng tiêu chí nào?"
+      ]
+    }
   }
 ]
