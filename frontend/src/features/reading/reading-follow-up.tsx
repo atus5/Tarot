@@ -247,7 +247,7 @@ export function ReadingFollowUp({ reading, concern, selected, remoteFollowUpAvai
           />
           <div className="follow-up-form-actions">
             <button className="button button-outline" type="submit" disabled={replying}>
-              {replying ? "Đang soạn gợi ý…" : "Xem gợi ý trả lời"}
+              Xem gợi ý trả lời
             </button>
             {completed && !replying && (
               <button className="exit-button" type="button" onClick={() => onResultChange(true)}>Xem lại gợi ý</button>
@@ -264,7 +264,26 @@ export function ReadingFollowUp({ reading, concern, selected, remoteFollowUpAvai
           <article className="reading-surface follow-up-result-surface">
             <h1 className="display-title" id="follow-up-result-title" tabIndex={-1} ref={resultHeading}>Gợi ý trả lời</h1>
             {replying || !completed ? (
-              <p className="form-note" role="status">Đang soạn gợi ý…</p>
+              <div role="status">
+                <p className="sr-only">Đang tải lời gợi ý.</p>
+                <div className="follow-up-loader" aria-hidden="true">
+                  {reading.cards.map((card) => (
+                    <span className="follow-up-loader-card" key={card.id}>
+                      <span className="card-float">
+                        <span className="card-inner">
+                          <span className="card-side card-back">
+                            <Image src="/cards/back.webp" alt="" fill unoptimized loading="eager" />
+                          </span>
+                          <span className="card-side card-front">
+                            <Image src={card.imagePath} alt="" fill unoptimized loading="eager"
+                              className={card.orientation === "REVERSED" ? "card-art card-art-reversed" : "card-art"} />
+                          </span>
+                        </span>
+                      </span>
+                    </span>
+                  ))}
+                </div>
+              </div>
             ) : (
               <>
                 <FollowUpResultBody result={completed.result} />

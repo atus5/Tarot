@@ -889,6 +889,44 @@ body {
   line-height: 1.18;
 }
 
+.follow-up-loader {
+  --card-border: #d8b87990;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.6rem, 3vw, 1rem);
+  width: min(100%, 14rem);
+  margin: clamp(1.25rem, 4vw, 2rem) auto 0.5rem;
+}
+
+.follow-up-loader-card {
+  position: relative;
+  aspect-ratio: 2 / 3.5;
+  border-radius: 0.4rem;
+}
+
+.follow-up-loader .card-inner {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .follow-up-loader .card-inner {
+    animation: follow-up-card-flip 2.4s ease-in-out infinite both;
+  }
+
+  .follow-up-loader-card:nth-child(2) .card-inner {
+    animation-delay: 180ms;
+  }
+
+  .follow-up-loader-card:nth-child(3) .card-inner {
+    animation-delay: 360ms;
+  }
+
+  @keyframes follow-up-card-flip {
+    0%, 15%, 85%, 100% { transform: rotateY(0deg); }
+    42%, 58% { transform: rotateY(180deg); }
+  }
+}
+
 .follow-up-result-surface h1:focus,
 .reading-summary-title:focus {
   outline: none;

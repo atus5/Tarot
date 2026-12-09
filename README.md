@@ -8,7 +8,7 @@ Lá & Trăng là website Tarot tiếng Việt dành cho một lượt chiêm ngh
 - **Mình có một câu hỏi** cho phép chọn chủ đề Tổng quan, Tình cảm hoặc Công việc. Trình duyệt nhận diện mối băn khoăn để điều chỉnh gợi ý và xóa câu hỏi gốc khi bắt đầu trải.
 - Lật theo thứ tự hoặc chọn bất kỳ lá nào để xem ảnh và lời giải theo vị trí, chiều xuôi hay ngược. Khi lá thứ ba lật xong, bàn bài chuyển sang **Tổng kết ba lá** và **Hỏi tiếp về lượt trải** bằng hiệu ứng xoay như lật thẻ. Với tùy chọn giảm chuyển động của hệ điều hành, trang đổi màn ngay.
 - **Gợi ý sau trải bài** kết nối ý nghĩa của ba lá vừa lật với mối băn khoăn của người xem. Nút **Xem lại ba lá** mở lại đúng bộ bài đã rút.
-- **Xem gợi ý trả lời** mở màn kết quả trong cùng tab, với ảnh từng lá bên cạnh lời giải. **Trò chuyện tiếp** đưa bạn về ô hỏi và giữ mạch trao đổi. Với câu hỏi cụ thể, khách có thể rút thêm một **lá làm rõ**. Trang dùng gợi ý có sẵn trên thiết bị khi dịch vụ trả lời chưa được cấu hình hoặc không phản hồi.
+- **Xem gợi ý trả lời** mở màn kết quả trong cùng tab. Trong lúc chờ, ba lá vừa rút lật qua lại lệch nhịp. Khi có gợi ý, ảnh từng lá hiện bên cạnh lời giải. Nếu bật giảm chuyển động, ba lá đứng yên trong lúc chờ. **Trò chuyện tiếp** đưa bạn về ô hỏi và giữ mạch trao đổi. Với câu hỏi cụ thể, khách có thể rút thêm một **lá làm rõ**. Trang dùng gợi ý có sẵn trên thiết bị khi dịch vụ trả lời chưa được cấu hình hoặc không phản hồi.
 
 ## Chạy local trên Windows
 
@@ -107,6 +107,8 @@ Mở Network trong Chromium và đi qua cả hai nhánh trên mobile và desktop
 Khi chạy thiếu khóa API, sau khi lật đủ ba lá, thử tâm sự “Mình vẫn nhớ người ấy quá”, rồi trả lời “mỗi ngày” và “vào buổi tối”. Lời gợi ý bám vào chi tiết mới và đúng chiều của ba lá đã lật. Hỏi “Tối nay mình nên làm gì khi lại muốn nhắn cho người ấy?” để kiểm tra tùy chọn **Rút 1 lá làm rõ**. Network chỉ có thêm một POST với mã lượt trải sau khi bấm rút thêm. Lá làm rõ có mã khác ba lá ban đầu và có thể được hỏi lại trong cùng lượt.
 
 Khi có khóa API, kiểm tra Network lúc nhập câu hỏi và lúc bấm **Xem gợi ý trả lời**. Trình duyệt chỉ gửi câu hỏi tới `/api/readings/follow-up` trên cùng origin khi gửi biểu mẫu. Kết quả hiện trong cùng tab. Đối chiếu hình, chiều và lời giải từng lá rồi bấm **Trò chuyện tiếp** để thử gửi câu hỏi thứ hai trong cùng lượt. Nếu xử lý lỗi hoặc hết thời gian chờ, trang dùng gợi ý có sẵn.
+
+Dùng phản hồi mô phỏng có độ trễ để kiểm tra ba lá lật lệch nhịp trong lúc chờ. Bật chế độ giảm chuyển động để kiểm tra ba lá đứng yên. Ở cả hai chế độ, hoạt ảnh chờ nhường chỗ cho lời giải khi có phản hồi.
 
 Dừng Spring Boot để kiểm tra trạng thái lỗi. Sau khi chạy lại backend, bấm **Thử lại** để nhận ba lá với cùng chủ đề.
 
