@@ -16,7 +16,7 @@ type Session =
   | { step: "failed"; concern?: QuestionConcern }
   | { step: "spread"; reading: Reading; concern?: QuestionConcern };
 
-export function ReadingSession({ automatic }: { automatic: boolean }) {
+export function ReadingSession({ automatic, geminiAvailable }: { automatic: boolean; geminiAvailable: boolean }) {
   const router = useRouter();
   const questionDraft = useRef<HTMLTextAreaElement>(null);
   const [topic, setTopic] = useState<ReadingTopic>("GENERAL");
@@ -166,7 +166,8 @@ export function ReadingSession({ automatic }: { automatic: boolean }) {
           )}
 
           {session.step === "spread" && (
-            <ReadingTable key={session.reading.readingId} reading={session.reading} concern={session.concern} />
+            <ReadingTable key={session.reading.readingId} reading={session.reading} concern={session.concern}
+              geminiAvailable={geminiAvailable} />
           )}
 
           {!isQuestion && (

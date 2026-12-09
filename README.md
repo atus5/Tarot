@@ -7,7 +7,7 @@ Lá & Trăng là website Tarot tiếng Việt dành cho một lượt chiêm ngh
 - **Rút 3 lá** bắt đầu lượt Tổng quan theo ba vị trí Quá khứ, Hiện tại và Tương lai.
 - **Mình có một câu hỏi** cho phép chọn chủ đề Tổng quan, Tình cảm hoặc Công việc. Trình duyệt nhận diện mối băn khoăn để điều chỉnh gợi ý và xóa câu hỏi gốc khi bắt đầu trải.
 - Lật bài theo thứ tự hoặc chọn bất kỳ lá nào. Mỗi lá có hình minh họa và lời giải theo chiều xuôi, chiều ngược và vị trí. Sau lá thứ ba, phần tổng kết hiện cùng một gợi ý hành động kết nối cả lượt trải.
-- **Hỏi tiếp về lượt trải** xuất hiện sau khi lật đủ ba lá. Bạn có thể hỏi về một lá hoặc bước tiếp theo. Với câu hỏi về chuyện buông bỏ, trang nối lời an ủi với ý nghĩa của từng lá theo chiều đã lật rồi gợi một việc nhỏ có thể làm. Phần này dùng lại lượt trải hiện tại.
+- **Hỏi tiếp về lượt trải** xuất hiện sau khi lật đủ ba lá. Bạn có thể tâm sự hoặc hỏi tiếp dựa trên những lá vừa lật. Khi máy chủ được cấu hình, tùy chọn **Dùng Gemini để hỏi sâu hơn** nối câu hỏi mới với các lượt trước đó và giải từng lá theo đúng chiều đã rút. Gợi ý biên soạn vẫn có sẵn trên thiết bị. Nếu còn một điểm cần giải thích, bạn có thể chọn rút một **lá làm rõ**.
 
 ## Chạy local trên Windows
 
@@ -34,9 +34,24 @@ Mở [trang chủ Lá & Trăng](http://localhost:3000) hoặc [mở thẳng bi�
 
 Route handler phía server của Next.js chuyển tiếp `/api/readings` đến `http://localhost:8080` theo mặc định. Khi chạy backend tại một origin khác, đặt `TAROT_API_ORIGIN` trong môi trường hoặc trong `frontend/.env.local` trước khi khởi động. `frontend/.env.example` liệt kê biến cần cấu hình. Bản mặc định dùng hai cổng local và các gói nhúng sẵn font tiếng Việt.
 
+### Bật Gemini cho phần hỏi tiếp
+
+Tạo API key ở [Google AI Studio](https://aistudio.google.com/api-keys). Mở hoặc tạo `frontend/.env.local` và điền `GEMINI_API_KEY` bằng khóa của bạn. `GEMINI_MODEL` là tùy chọn, mặc định `gemini-3.6-flash`. Khởi động lại Next.js để nạp cấu hình. Khóa chỉ dùng trong header của kết nối từ Next.js tới Google. [Hướng dẫn giữ khóa Gemini phía server](https://aistudio.google.com/docs/api-key#security)
+
+```dotenv
+GEMINI_API_KEY=
+# GEMINI_MODEL=gemini-3.6-flash
+```
+
+Sau khi lật đủ ba lá, bật **Dùng Gemini để hỏi sâu hơn** rồi bấm **Hỏi Gemini**. Next.js dùng tối đa ba lượt hỏi đáp gần nhất ở chế độ Gemini. Chỉ gửi nội dung bạn muốn chia sẻ với Google. Google khuyến cáo giữ thông tin nhạy cảm, bí mật hoặc cá nhân ngoài dịch vụ miễn phí. [Điều khoản dữ liệu Gemini](https://aistudio.google.com/docs/terms#data-use-unpaid)
+
 ## API và bộ bài
 
 `POST /api/readings` nhận một trường `topic` với mã `GENERAL`, `LOVE` hoặc `WORK`. API trả về `readingId`, `topic`, đúng ba `cards` theo thứ tự trải, `summary` cho từng vị trí, `guidance` cho lời gợi ý chung và `guidanceParts` để trình duyệt điều chỉnh gợi ý theo mối băn khoăn của người xem. Mỗi lá có `id`, `nameVi`, `position`, `orientation`, `imagePath`, `interpretation` và `followUp` với hai trường `focus` và `movingOn` theo chiều đã rút. Chủ đề sai nhận HTTP 400 với mã `INVALID_TOPIC`. JSON sai hoặc chứa trường ngoài hợp đồng nhận HTTP 400 với mã `INVALID_REQUEST`. Phản hồi thành công và lỗi dữ liệu đặt `Cache-Control: no-store`.
+
+`POST /api/readings/clarifier` nhận `readingId` và trả về `{ readingId, card }`. Spring Boot dành lá kế tiếp từ cùng bộ bài đã xáo và trả lại đúng lá đó nếu thử lại. Mã lượt nằm trong bộ nhớ tiến trình và có hiệu lực rút thêm tối đa hai giờ. Khi lượt trải đã hết hiệu lực hoặc Spring Boot đã khởi động lại, API trả HTTP 404 với mã `READING_EXPIRED`.
+
+`POST /api/readings/follow-up` của Next.js nhận mã lượt, câu hỏi, bối cảnh hỏi đáp gần đây và xác nhận dùng Gemini. Next.js lấy các lá của lượt từ Spring Boot, rồi gọi Gemini bằng khóa máy chủ. API trả lời tiếng Việt gồm mở đầu, diễn giải từng lá, phần tổng hợp, các bước có thể thử và một câu tiếp nối khi cần. Nếu gọi Gemini thất bại, giao diện hiện lời gợi ý biên soạn.
 
 ```powershell
 $body = @{ topic = 'GENERAL' } | ConvertTo-Json -Compress
@@ -47,10 +62,10 @@ Bộ bài có **78 lá** gồm 22 lá Ẩn chính và 56 lá Ẩn phụ. Bốn b
 
 ## Bảo mật và dữ liệu
 
-- Trình duyệt chọn lời gợi ý biên soạn sẵn theo ý hỏi và ba lá của lượt trải. Câu hỏi ban đầu được xóa khỏi ô nhập khi bắt đầu trải. Câu hỏi tiếp theo được xóa sau khi bấm xem gợi ý. Máy chủ chỉ nhận mã chủ đề lúc rút bài. Câu hỏi ngoài các tình huống nhận diện được dùng lời gợi ý chung của lượt trải.
+- Câu hỏi ban đầu được xử lý trong trình duyệt và xóa khi bắt đầu trải. Chế độ hỏi tiếp trên thiết bị cũng xử lý cục bộ. Khi người xem bật Gemini, Next.js lược bỏ một số dạng email, số điện thoại và mã định danh thường gặp trước khi gọi Google. Lịch sử nằm trong bộ nhớ trình duyệt và được xóa khi tắt Gemini, kết thúc lượt hoặc rời trang. Ứng dụng không ghi câu hỏi hoặc câu trả lời vào cookie, web storage hay log.
 - Giữ khóa dịch vụ trong môi trường phía server hoặc kho bí mật. Git bỏ qua các tệp `.env*` thật và một số định dạng khóa riêng. Thư mục `public` dành cho tài sản hiển thị. Next.js từ chối cấu hình có tệp bí mật trong đó hoặc biến `NEXT_PUBLIC_` có tên khóa, token hay mật khẩu. [Biến môi trường của Next.js](https://nextjs.org/docs/app/guides/environment-variables)
-- Bản production dùng CSP có nonce cho JavaScript và tắt source map trình duyệt. Thông báo lỗi từ API dùng mã cố định. API chỉ chuyển tiếp mã chủ đề và chọn các trường cần dùng khi trả kết quả. [CSP của Next.js](https://nextjs.org/docs/app/guides/content-security-policy)
-- API giới hạn JSON đầu vào ở 1 KiB và 60 lượt gọi hợp lệ/phút trên mỗi tiến trình Next.js. Cổng public cần HTTPS và hạn mức tại reverse proxy hoặc nền tảng triển khai, đặc biệt khi chạy nhiều tiến trình. [OWASP API4](https://api-security.owasp.org/editions/2023/en/0xa4-unrestricted-resource-consumption/)
+- Bản production dùng CSP có nonce cho JavaScript và tắt source map trình duyệt. Thông báo lỗi từ API dùng mã cố định. API lọc trường gửi đến Spring Boot và trường trả kết quả. [CSP của Next.js](https://nextjs.org/docs/app/guides/content-security-policy)
+- API rút bài nhận tối đa 1 KiB JSON và giới hạn 60 lượt gọi hợp lệ mỗi phút trên mỗi tiến trình Next.js. API Gemini nhận tối đa 32 KiB. Mỗi phút, API nhận tối đa 5 câu hỏi cho một lượt trải và 15 câu hỏi trên một tiến trình. Cổng public cần HTTPS và hạn mức tại reverse proxy hoặc nền tảng triển khai, đặc biệt khi chạy nhiều tiến trình. [OWASP API4](https://api-security.owasp.org/editions/2023/en/0xa4-unrestricted-resource-consumption/)
 
 ## Cây thư mục
 
@@ -88,7 +103,9 @@ Từ `frontend`, chạy `npm.cmd ci`, sau đó chạy `npm.cmd run typecheck`, `
 
 Mở Network trong Chromium và đi qua cả hai nhánh ở độ rộng desktop hoặc mobile. Bấm đúp nút rút tạo một POST có đúng `topic`. Đối chiếu từng lá hiển thị với response của Spring Boot. Lật đủ ba lá và xem lại lá đầu tạo 0 POST mới. Khi kết thúc rồi rút lại, lượt mới có `readingId` khác, câu hỏi trống và bàn bài bắt đầu ở 0/3.
 
-Sau khi lật đủ ba lá, hỏi “Làm sao để quên một người?” rồi hỏi “Giờ mình nên làm gì trước?”. Kiểm tra gợi ý bám vào chuyện buông bỏ và đúng chiều của ba lá đã lật. Hai câu hỏi được xử lý trong trình duyệt, số request rút bài giữ nguyên.
+Sau khi lật đủ ba lá, thử tâm sự “Mình vẫn nhớ người ấy quá”, rồi trả lời “mỗi ngày” và “vào buổi tối”. Lời gợi ý bám vào chi tiết mới và đúng chiều của ba lá đã lật. Hỏi “Tối nay mình nên làm gì khi lại muốn nhắn cho người ấy?” để kiểm tra tùy chọn **Rút 1 lá làm rõ**. Network chỉ có thêm một POST với mã lượt trải sau khi bấm rút thêm. Lá làm rõ có mã khác ba lá ban đầu và có thể được hỏi lại trong cùng lượt.
+
+Khi cấu hình Gemini, thử lại chuỗi câu trên ở chế độ Gemini và kiểm tra Network. Trình duyệt gửi câu hỏi tới `/api/readings/follow-up` trên cùng origin. Nếu Gemini lỗi hoặc hết thời gian chờ, trang dùng gợi ý có sẵn để người xem tiếp tục.
 
 Dừng Spring Boot để kiểm tra trạng thái lỗi. Sau khi chạy lại backend, bấm **Thử lại** để nhận ba lá với cùng chủ đề.
 

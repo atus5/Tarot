@@ -827,6 +827,27 @@ body {
   margin-top: 0.8rem;
 }
 
+.follow-up-opt-in {
+  margin-top: 0.65rem;
+}
+
+.follow-up-opt-in label {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+
+.follow-up-opt-in input {
+  flex: none;
+  accent-color: var(--gold);
+}
+
+.follow-up-opt-in .form-note {
+  margin-top: 0;
+}
+
 .follow-up-answer p + p {
   margin-top: 0.6rem;
 }
@@ -854,6 +875,97 @@ body {
   margin-bottom: 0.2rem;
   color: var(--muted);
   font-size: 0.77rem;
+}
+
+.follow-up-detail {
+  margin-top: 0.85rem;
+  border-top: 1px solid var(--line);
+  padding-top: 0.65rem;
+}
+
+.follow-up-detail h4 {
+  margin-bottom: 0.25rem;
+  color: #e3c992;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.follow-up-detail ol {
+  list-style: decimal;
+  padding-inline-start: 1.4rem;
+}
+
+.follow-up-detail li + li {
+  margin-top: 0.35rem;
+}
+
+.follow-up-detail + .follow-up-reflection {
+  margin-top: 0.85rem;
+}
+
+.clarifier-area {
+  margin-top: 1rem;
+  border-top: 1px solid var(--line);
+  padding-top: 0.8rem;
+}
+
+.clarifier-area .form-note {
+  margin-top: 0;
+}
+
+.clarifier-area .button {
+  margin-top: 0.7rem;
+}
+
+.clarifier-result {
+  color: var(--text);
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+.clarifier-result h3,
+.clarifier-result h4 {
+  color: #e3c992;
+  font-weight: 600;
+}
+
+.clarifier-card {
+  display: grid;
+  grid-template-columns: clamp(3rem, 12vw, 5.5rem) minmax(0, 1fr);
+  gap: 0.35rem clamp(0.6rem, 3vw, 1rem);
+  align-items: start;
+  margin-top: 0.55rem;
+}
+
+.clarifier-image {
+  grid-row: span 2;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+}
+
+.clarifier-card p + p {
+  margin-top: 0.35rem;
+}
+
+.clarifier-connection {
+  margin-top: 0.65rem;
+  color: var(--muted);
+}
+
+@media (max-width: 420px) {
+  .clarifier-image {
+    grid-row: auto;
+  }
+
+  .clarifier-card h4 {
+    align-self: center;
+  }
+
+  .clarifier-card > div {
+    grid-column: 1 / -1;
+  }
 }
 
 .end-session {

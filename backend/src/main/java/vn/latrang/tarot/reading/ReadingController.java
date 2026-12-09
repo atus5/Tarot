@@ -30,6 +30,30 @@ public class ReadingController {
         return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(readings.draw(topic));
     }
 
+    @PostMapping(path = "/api/readings/clarifier", consumes = "application/json", produces = "application/json")
+    public ResponseEntity<?> clarify(@RequestBody ReadingIdRequest request) {
+        if (request.readingId() == null) return invalidRequest();
+
+        var response = readings.clarify(request.readingId());
+        if (response.isEmpty()) {
+            return ResponseEntity.status(404).cacheControl(CacheControl.noStore())
+                    .body(new ApiError("READING_EXPIRED", "Lượt này đã hết hiệu lực để rút thêm lá."));
+        }
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(response.get());
+    }
+
+    @PostMapping(path = "/api/readings/context", consumes = "application/json", produces = "application/json")
+    public ResponseEntity<?> context(@RequestBody ReadingIdRequest request) {
+        if (request.readingId() == null) return invalidRequest();
+
+        var response = readings.context(request.readingId());
+        if (response.isEmpty()) {
+            return ResponseEntity.status(404).cacheControl(CacheControl.noStore())
+                    .body(new ApiError("READING_EXPIRED", "Mã lượt trải đã hết hiệu lực."));
+        }
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(response.get());
+    }
+
     @ExceptionHandler(InvalidTopicException.class)
     ResponseEntity<ApiError> invalidTopic() {
         return ResponseEntity.badRequest().cacheControl(CacheControl.noStore())
@@ -39,7 +63,7 @@ public class ReadingController {
     @ExceptionHandler(HttpMessageNotReadableException.class)
     ResponseEntity<ApiError> invalidRequest() {
         return ResponseEntity.badRequest().cacheControl(CacheControl.noStore())
-                .body(new ApiError("INVALID_REQUEST", "Lượt trải chỉ nhận mã chủ đề."));
+                .body(new ApiError("INVALID_REQUEST", "Dữ liệu lượt trải chưa hợp lệ."));
     }
 
     private static class InvalidTopicException extends RuntimeException {}

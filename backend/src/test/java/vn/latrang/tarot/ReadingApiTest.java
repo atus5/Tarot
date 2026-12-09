@@ -17,6 +17,7 @@ import vn.latrang.tarot.reading.ReadingTopic;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -119,6 +120,90 @@ class ReadingApiTest {
         assertThat(publicParts.get("firstFocus").asText()).isEqualTo(guidanceParts.get(0));
         assertThat(publicParts.get("action").asText()).isEqualTo(guidanceParts.get(1));
         assertThat(publicParts.get("lastFocus").asText()).isEqualTo(guidanceParts.get(2));
+    }
+
+    @Test
+    void clarifierIsFromTheSameShuffleAndStaysTheSameWhenRetried() throws Exception {
+        var initial = api.perform(post("/api/readings").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"topic\":\"LOVE\"}"))
+                .andExpect(status().isOk()).andReturn().getResponse();
+        var reading = mapper.readTree(initial.getContentAsByteArray());
+        var readingId = reading.get("readingId").asText();
+        var request = mapper.createObjectNode().put("readingId", readingId).toString();
+
+        var result = api.perform(post("/api/readings/clarifier").contentType(MediaType.APPLICATION_JSON).content(request))
+                .andExpect(status().isOk())
+                .andExpect(header().string(HttpHeaders.CACHE_CONTROL, "no-store"))
+                .andExpect(jsonPath("$.readingId").value(readingId))
+                .andReturn().getResponse();
+
+        var card = mapper.readTree(result.getContentAsByteArray()).get("card");
+        var id = card.get("id").asText();
+        assertThat(reading.get("cards")).hasSize(3).noneMatch(original -> id.equals(original.get("id").asText()));
+        assertThat(card.get("position").asText()).isEqualTo("Lá làm rõ");
+        var source = deck.cards().stream().filter(entry -> entry.id().equals(id)).findFirst().orElseThrow();
+        var meaning = source.meanings().get(Orientation.valueOf(card.get("orientation").asText()));
+        assertThat(card.get("nameVi").asText()).isEqualTo(source.nameVi());
+        assertThat(card.get("imagePath").asText()).isEqualTo(source.imagePath());
+        assertThat(card.get("interpretation").asText()).isEqualTo(meaning.interpretation() + "\n\n" + meaning.takeaway());
+        assertThat(card.get("followUp").get("movingOn").asText()).isEqualTo(meaning.guidance().movingOn());
+
+        var retry = api.perform(post("/api/readings/clarifier").contentType(MediaType.APPLICATION_JSON).content(request))
+                .andExpect(status().isOk()).andReturn().getResponse();
+        assertThat(mapper.readTree(retry.getContentAsByteArray())).isEqualTo(mapper.readTree(result.getContentAsByteArray()));
+    }
+
+    @Test
+    void refusesClarifierWhenTheReadingIsUnavailable() throws Exception {
+        var request = mapper.createObjectNode().put("readingId", UUID.randomUUID().toString());
+        api.perform(post("/api/readings/clarifier").contentType(MediaType.APPLICATION_JSON).content(request.toString()))
+                .andExpect(status().isNotFound())
+                .andExpect(header().string(HttpHeaders.CACHE_CONTROL, "no-store"))
+                .andExpect(jsonPath("$.code").value("READING_EXPIRED"));
+    }
+
+    @Test
+    void retrievesTheOriginalSpreadAndOnlyIncludesAnOpenedClarifier() throws Exception {
+        var initial = api.perform(post("/api/readings").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"topic\":\"WORK\"}"))
+                .andExpect(status().isOk()).andReturn().getResponse();
+        var reading = mapper.readTree(initial.getContentAsByteArray());
+        var lookup = mapper.createObjectNode().put("readingId", reading.get("readingId").asText()).toString();
+
+        var response = api.perform(post("/api/readings/context").contentType(MediaType.APPLICATION_JSON).content(lookup))
+                .andExpect(status().isOk())
+                .andExpect(header().string(HttpHeaders.CACHE_CONTROL, "no-store"))
+                .andExpect(jsonPath("$.topic").value("WORK"))
+                .andReturn().getResponse();
+        var context = mapper.readTree(response.getContentAsByteArray());
+        assertThat(context.get("cards")).isEqualTo(reading.get("cards"));
+        assertThat(context.get("clarifier").isNull()).isTrue();
+
+        var clarifier = api.perform(post("/api/readings/clarifier").contentType(MediaType.APPLICATION_JSON).content(lookup))
+                .andExpect(status().isOk()).andReturn().getResponse();
+        var opened = api.perform(post("/api/readings/context").contentType(MediaType.APPLICATION_JSON).content(lookup))
+                .andExpect(status().isOk()).andReturn().getResponse();
+        assertThat(mapper.readTree(opened.getContentAsByteArray()).get("clarifier"))
+                .isEqualTo(mapper.readTree(clarifier.getContentAsByteArray()).get("card"));
+    }
+
+    @Test
+    void rejectsMissingReadingContext() throws Exception {
+        var lookup = mapper.createObjectNode().put("readingId", UUID.randomUUID().toString());
+        api.perform(post("/api/readings/context").contentType(MediaType.APPLICATION_JSON).content(lookup.toString()))
+                .andExpect(status().isNotFound())
+                .andExpect(header().string(HttpHeaders.CACHE_CONTROL, "no-store"))
+                .andExpect(jsonPath("$.code").value("READING_EXPIRED"));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"{}", "{\"readingId\":\"invalid\"}",
+            "{\"readingId\":\"7abcb94a-7a5d-449b-8edb-b4b4a990db67\",\"question\":\"sample\"}"})
+    void clarifierRejectsAnyDataOtherThanTheReadingId(String request) throws Exception {
+        api.perform(post("/api/readings/clarifier").contentType(MediaType.APPLICATION_JSON).content(request))
+                .andExpect(status().isBadRequest())
+                .andExpect(header().string(HttpHeaders.CACHE_CONTROL, "no-store"))
+                .andExpect(jsonPath("$.code").value("INVALID_REQUEST"));
     }
 
     @ParameterizedTest

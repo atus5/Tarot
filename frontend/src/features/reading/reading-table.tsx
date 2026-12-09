@@ -64,7 +64,11 @@ function CardTile({
   );
 }
 
-export function ReadingTable({ reading, concern }: { reading: Reading; concern?: QuestionConcern }) {
+export function ReadingTable({ reading, concern, geminiAvailable }: {
+  reading: Reading;
+  concern?: QuestionConcern;
+  geminiAvailable: boolean;
+}) {
   const [{ revealed, selected }, setOpen] = useState<OpenCards>({ revealed: [], selected: null });
   const allOpen = revealed.length === reading.cards.length;
   const active = selected === null ? null : reading.cards[selected];
@@ -158,7 +162,7 @@ export function ReadingTable({ reading, concern }: { reading: Reading; concern?:
           )}
         </section>
       )}
-      {allOpen && <ReadingFollowUp reading={reading} concern={concern} selected={active} />}
+      {allOpen && <ReadingFollowUp reading={reading} concern={concern} selected={active} geminiAvailable={geminiAvailable} />}
     </>
   );
 }

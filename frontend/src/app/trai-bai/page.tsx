@@ -11,5 +11,6 @@ export default async function ReadingPage({
   searchParams: Promise<{ "che-do"?: string | string[] }>;
 }) {
   const automatic = (await searchParams)["che-do"] === "tong-quan";
-  return <ReadingSession key={automatic ? "automatic" : "question"} automatic={automatic} />;
+  const geminiAvailable = Boolean(process.env.GEMINI_API_KEY?.trim());
+  return <ReadingSession key={automatic ? "automatic" : "question"} automatic={automatic} geminiAvailable={geminiAvailable} />;
 }

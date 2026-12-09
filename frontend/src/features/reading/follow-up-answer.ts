@@ -1,4 +1,7 @@
 import type { DrawnCard, Reading } from "@/lib/readings";
+import type { GeneratedFollowUp } from "@/lib/follow-up";
+import { movingOnReply, readFollowUpFrequency, readMovingOnSituation } from "./moving-on-follow-up";
+import type { FollowUpFrequency, MovingOnContext } from "./moving-on-follow-up";
 import { guidanceForQuestion, identifyQuestionConcern, normalizeQuestion, stepForConcern } from "./question-guidance";
 import type { QuestionConcern } from "./question-guidance";
 
@@ -10,13 +13,30 @@ type CardNote = {
   text: string;
 };
 
-type FollowUpAnswer = {
+export type Clarification = {
+  anchorId: string;
+  focus: "card" | "next-step" | "question";
+  concern?: QuestionConcern;
+};
+
+type SharingFeeling = "sad" | "tired" | "worried" | "open";
+
+type FollowUpContext =
+  | { kind: "moving-on"; details: MovingOnContext }
+  | { kind: "sharing"; feeling: SharingFeeling; frequency?: FollowUpFrequency };
+
+export type FollowUpAnswer = {
   reply: string;
   cardNotes?: CardNote[];
+  connection?: string;
+  steps?: string[];
   reflection?: string;
   concern?: QuestionConcern;
   whenUnsure?: string;
   cardId?: string;
+  clarification?: Clarification;
+  context?: FollowUpContext;
+  clarifierNote?: CardNote;
 };
 
 const spreadOpenings = [
@@ -29,47 +49,40 @@ function directionOf(card: DrawnCard) {
   return card.orientation === "REVERSED" ? "chiều ngược" : "chiều xuôi";
 }
 
+function noteForCard(card: DrawnCard, text: string): CardNote {
+  return { id: card.id, name: card.nameVi, position: card.position, direction: directionOf(card), text };
+}
+
+export function withGeneratedAnswer(
+  original: FollowUpAnswer,
+  generated: GeneratedFollowUp,
+  reading: Reading,
+  clarifier?: DrawnCard,
+): FollowUpAnswer {
+  return {
+    ...original,
+    reply: generated.opening,
+    cardNotes: generated.cardNotes.map((note, index) => noteForCard(reading.cards[index], note)),
+    connection: generated.synthesis || undefined,
+    steps: generated.steps,
+    reflection: generated.nextQuestion || undefined,
+    clarifierNote: clarifier && generated.clarifierNote ? noteForCard(clarifier, generated.clarifierNote) : undefined,
+  };
+}
+
 function notesFromSpread(reading: Reading, movingOn = false): CardNote[] {
   return reading.cards.map((card, index) => {
     const [meaning] = card.interpretation.split("\n\n");
     const followUp = card.followUp;
     const note = followUp && (movingOn ? followUp.movingOn : spreadOpenings[index] + followUp.focus + ".");
-    return {
-      id: card.id,
-      name: card.nameVi,
-      position: card.position,
-      direction: directionOf(card),
-      text: note ?? meaning,
-    };
+    return noteForCard(card, note ?? meaning);
   });
 }
 
-const movingOnSteps = [
-  {
-    pattern: /\b(?:xem lai (?:anh|tin nhan|trang ca nhan)|doc lai tin nhan|vao trang ca nhan|kiem tra trang ca nhan|theo doi ho)\b/,
-    step: "Khi muốn đọc lại tin nhắn hay xem lại ảnh, thử hẹn mình chờ mười phút. Trong lúc đó, đặt điện thoại xuống và làm một việc nhỏ hoặc gọi cho người mình tin. Hết khoảng chờ, bạn có thể chọn lại.",
-  },
-  {
-    pattern: /\b(?:phai gap|van gap|gap nhau (?:hang ngay|moi ngay)|lam chung|hoc cung)\b/,
-    step: "Nếu vẫn gặp nhau thường xuyên, bạn có thể giới hạn cuộc trao đổi vào việc cần làm. Sau lần gặp, dành cho mình vài phút ở một chỗ yên hoặc hẹn nói chuyện với người khiến bạn thoải mái.",
-  },
-  {
-    pattern: /\b(?:ban dem|buoi toi|truoc khi ngu|kho ngu|mat ngu|khong ngu duoc)\b/,
-    step: "Nếu nỗi nhớ thường nặng về tối, bạn có thể ghi một dòng rồi để chuyện đó đến sáng. Chọn một nếp nhẹ cho phần còn lại của buổi tối, như tắm hoặc đọc vài trang sách.",
-  },
-];
-
-const movingOnFirstStep = "Hôm nay, hãy chọn một lúc bạn hay nhớ người ấy và chuẩn bị một việc nhỏ cho lúc đó. Chẳng hạn, nếu thường mở lại tin nhắn khi ở một mình, bạn có thể nhắn hẹn một người bạn hoặc ra ngoài đi bộ vài phút.";
-
-function movingOnAnswer(reading: Reading, step?: string, card?: DrawnCard | null): FollowUpAnswer {
-  return {
-    reply: "Khi một người từng quan trọng, nỗi nhớ có thể trở lại cả vào những lúc bạn tưởng mình đã ổn hơn. Bạn có thể cho mình thời gian. Hôm nay, việc cần làm có thể chỉ là giúp mình dễ chịu hơn một chút.",
-    cardNotes: notesFromSpread(reading, true),
-    reflection: step ?? "Chọn một việc nhỏ trong những gợi ý trên để thử trước. Nếu nhìn lại ảnh hay tin nhắn làm bạn mệt, bạn có thể để việc đó sang một lúc khác và dùng khoảng ấy để ăn một bữa, đi bộ hoặc trò chuyện với người mình tin.",
-    concern: "moving-on",
-    whenUnsure: "Bạn có thể bắt đầu bằng một việc thật nhỏ trong những lúc hay nhớ nhất. Chẳng hạn, dành vài phút cho một việc chăm mình rồi xem bạn thấy thế nào.",
-    cardId: card?.id,
-  };
+function connectSpread(reading: Reading, closing: string) {
+  const [first, middle, last] = reading.cards;
+  if (!first.followUp || !middle.followUp || !last.followUp) return closing;
+  return `${first.nameVi} gợi bạn nhìn lại ${first.followUp.focus}. ${middle.nameVi} chuyển sự chú ý sang ${middle.followUp.focus}. Với ${last.nameVi}, bạn có thể cân nhắc ${last.followUp.focus}. ${closing}`;
 }
 
 const cardPositions = [
@@ -78,9 +91,17 @@ const cardPositions = [
   /\bla (?:bai )?(?:cuoi(?: cung)?|(?:thu |so )?(?:3|ba)|thu ba)\b/,
 ];
 
-function referencedCard(question: string, cards: Reading["cards"], selected: DrawnCard | null, previousCardId?: string) {
+function referencedCard(
+  question: string,
+  cards: Reading["cards"],
+  selected: DrawnCard | null,
+  previousCardId?: string,
+  clarifier?: DrawnCard,
+) {
+  if (clarifier && /\bla (?:bai )?(?:lam ro|bo sung|(?:so |thu )?(?:4|bon)|thu tu)\b/.test(question)) return clarifier;
+  const available = clarifier ? [...cards, clarifier] : cards;
   const words = " " + question + " ";
-  const named = cards.find((card) => [card.nameVi, card.id].some((value) => {
+  const named = available.find((card) => [card.nameVi, card.id].some((value) => {
     const name = normalizeQuestion(value);
     return question === name || question.startsWith(name + " ")
       || words.includes(" la " + name + " ") || words.includes(" la bai " + name + " ");
@@ -96,7 +117,7 @@ function referencedCard(question: string, cards: Reading["cards"], selected: Dra
   });
   if (positioned) return positioned;
   if (/\bla (?:bai )?(?:do|ay|vua noi)\b/.test(question)) {
-    return cards.find(({ id }) => id === previousCardId);
+    return available.find(({ id }) => id === previousCardId);
   }
   const refersToSelection = /\bla (?:bai )?(?:nay|dang xem|vua lat)\b/.test(question)
     && !/\b(?:2|3|hai|ba|cac) la\b/.test(question);
@@ -146,6 +167,53 @@ const unsureSteps: Record<Reading["topic"], string> = {
   WORK: "Hãy chọn một việc đang khiến bạn lưỡng lự. Ghi một điều bạn đã biết và một thông tin còn thiếu để làm bước tiếp theo.",
 };
 
+const sharedFeelings = [
+  {
+    id: "sad",
+    pattern: /\b(?:buon|co don|chanh long|ton thuong|hut hang|trong rong|dau long|muon khoc|khoc nhieu)\b/,
+    reply: "Nghe như chuyện này đang làm bạn nặng lòng. Bạn có thể nói ra một phần, theo nhịp mà bạn thấy dễ chịu.",
+    invitation: "Điều gì khiến bạn thấy nặng lòng nhất lúc này?",
+    closing: "Đặt các lá cạnh nhau, thử gọi tên phần khiến bạn buồn rồi chọn một điều dịu dàng mình có thể làm cho chính mình ở hiện tại.",
+    steps: [
+      "Chọn lần gần đây nhất bạn thấy nặng lòng và viết một câu về điều bạn lúc đó cần nghe. Bạn có thể viết câu đó cho chính mình.",
+      "Nếu hôm nay bạn muốn có người ở cạnh, có thể nhờ một người bạn tin nghe mình kể trong vài phút. Bạn có quyền chọn kể đến đâu.",
+    ],
+  },
+  {
+    id: "tired",
+    pattern: /\b(?:kiet suc|qua tai|met moi|met qua|(?:toi|minh|em) (?:thay |rat )?met|cang thang|ap luc|khong con suc)\b/,
+    reply: "Khi đã mệt, việc nghĩ tiếp cũng có thể thấy quá sức. Bạn có thể dành một lúc để thở và kể về phần đang lấy nhiều sức nhất.",
+    invitation: "Trong những việc đang dồn lại, việc nào khiến bạn mệt nhất?",
+    closing: "Bạn có thể dùng ba lá để nhìn lại phần đang lấy sức, nguồn hỗ trợ bạn đang có và việc nào nên xử lý trước.",
+    steps: [
+      "Thử ghi hai việc đang chiếm nhiều sức nhất. Với mỗi việc, đánh dấu xem mình cần làm ngay, có thể lùi lại, hay có thể nhờ người khác làm cùng.",
+      "Chọn một việc có thể bớt đi hôm nay. Nếu muốn nhờ hỗ trợ, hãy nói rõ bạn cần giúp ở khâu nào và đến khi nào.",
+    ],
+  },
+  {
+    id: "worried",
+    pattern: /\b(?:lo qua|lo lang|bat an|roi boi|hoang mang|so qua|so se|toi so|minh so|em so|that vong|buc minh|u uat|be tac|am uc)\b/,
+    reply: "Có vẻ chuyện này vẫn còn làm bạn bận lòng. Bạn có thể dành một chút thời gian để gọi tên điều mình đang cảm thấy.",
+    invitation: "Có khoảnh khắc nào khiến cảm giác ấy rõ nhất không?",
+    closing: "Khi đọc cả ba lá, hãy thử tách điều đã thực sự xảy ra, cách bạn đang hiểu chuyện đó và điều bạn còn có thể kiểm tra.",
+    steps: [
+      "Viết hai dòng về chuyện đang khiến bạn lo. Một dòng là điều bạn biết chắc và một dòng là điều bạn còn đoán.",
+      "Từ dòng thứ hai, chọn một điều bạn có thể hỏi hoặc xác nhận. Bạn có thể dành phần còn lại sang lúc mình bình tĩnh hơn.",
+    ],
+  },
+] satisfies Array<{ id: SharingFeeling; pattern: RegExp; reply: string; invitation: string; closing: string; steps: string[] }>;
+
+const askingToShare = {
+  id: "open" as const,
+  reply: "Bạn có thể kể từng chút, theo nhịp mà bạn thấy thoải mái.",
+  invitation: "Điều gì đang khiến bạn bận lòng nhất?",
+  closing: "Bạn có thể xem ý của lá nào gần với điều mình đang muốn nói nhất và dùng nó để bắt đầu kể.",
+  steps: [
+    "Chọn một khoảnh khắc cụ thể và viết điều đã xảy ra bằng một câu.",
+    "Thêm một câu về cảm giác lúc ấy hoặc điều bạn mong có người hiểu. Bạn có thể dừng ở bất kỳ phần nào thấy đủ.",
+  ],
+};
+
 const practicalReplies = [
   {
     pattern: /\b(?:tha thu|bo qua chuyen do|cho (?:ho|nguoi ay|nguoi kia|nhau) them (?:mot )?co hoi)\b/,
@@ -192,35 +260,98 @@ export function answerFollowUp(
   initialConcern?: QuestionConcern,
   selected: DrawnCard | null = null,
   previous?: FollowUpAnswer,
+  clarifier?: DrawnCard,
 ): FollowUpAnswer {
   const normalized = normalizeQuestion(question)
     .replace(/\b(?:ko|k|hok|hong)(?= (?:biet|ro|hieu|rep|tra loi|phan hoi|nhan tin)\b)/g, "khong");
   const lastConcern = previous?.concern ?? initialConcern;
+  const lastContext = previous?.context;
   if (isUnsureReply(normalized)) {
     return {
       reply: "Bạn có thể chậm lại một nhịp. " + (previous?.whenUnsure ?? knownFirstStep(lastConcern) ?? unsureSteps[reading.topic]),
       concern: lastConcern,
       whenUnsure: "Hãy dành vài phút nghỉ và chọn lúc bạn muốn quay lại với câu hỏi.",
       cardId: previous?.cardId,
+      context: lastContext,
     };
   }
 
-  const card = referencedCard(normalized, reading.cards, selected, previous?.cardId);
+  const card = referencedCard(normalized, reading.cards, selected, previous?.cardId, clarifier);
   const concern = identifyQuestionConcern(question);
   const context = concern && !["conversation", "decision", "uncertainty", "overwhelm"].includes(concern)
     ? concern
     : lastConcern;
+  const asksToElaborate = /\b(?:cu the hon|noi them|noi ro hon|noi ky hon|noi ki hon|y la sao|giai thich them|giai thich ky hon|tai sao|vi sao|vay la sao)\b/.test(normalized);
+  const asksForNextStep = /\b(?:bat dau|buoc tiep theo|buoc (?:dau|nho)|viec dau tien|(?:nen|can|phai|co the) lam (?:gi|sao|the nao)|lam gi (?:truoc|bay gio|tiep)|gio (?:thi )?sao|(?:gio|bay gio|vay) (?:phai )?lam sao|hom nay|uu tien)\b/.test(normalized);
+  const asksAboutCard = card && /\b(?:nghia|giai thich|muon (?:noi|nhac)|noi len|noi gi|co y gi|la gi|hieu (?:the nao|sao))\b/.test(normalized);
   const practical = practicalReplies.find(({ pattern }) => pattern.test(normalized));
-  const asksToElaborate = /\b(?:cu the hon|noi them|noi ro hon|y la sao|giai thich them|tai sao|vi sao|vay la sao)\b/.test(normalized);
-  const asksForNextStep = /\b(?:bat dau|buoc tiep theo|buoc (?:dau|nho)|viec dau tien|(?:nen|co the) lam (?:gi|sao|the nao)|lam gi (?:truoc|bay gio|tiep)|gio (?:thi )?sao|(?:gio|bay gio|vay) (?:phai )?lam sao|hom nay|uu tien)\b/.test(normalized);
-  const movingOnStep = movingOnSteps.find(({ pattern }) => pattern.test(normalized))?.step;
-  const stillMissingSomeone = /\b(?:van nho|cu nho|nho qua|nghi ve ho|van dau long|khong the quen)\b/.test(normalized);
+  const directQuestion = /\b(?:co nen|nen (?:chon|hoi|noi|nhan|gap|doi)|(?:nen|co the|can|phai) lam (?:gi|sao)|lam (?:sao|cach nao) de|cach de|the nao|ra sao|gi truoc|bat dau tu dau|buoc (?:dau|nho|tiep theo) nao|dau hieu|can chu y dieu gi|(?:nen|muon) (?:biet|hieu|lam ro) dieu gi)\b/.test(normalized)
+    || Boolean(practical && /\b(?:thi sao|con (?:yeu|thuong|quan tam) .+ khong)\b/.test(normalized));
+  const asksToShare = /\b(?:chi muon (?:tam su|than tho|ke ra|noi ra|duoc lang nghe)|muon tam su|can nguoi (?:nghe|lang nghe))\b/.test(normalized);
+  const previousClarification = asksToElaborate && !directQuestion ? previous?.clarification : undefined;
+  const specificQuestion = !asksToShare && Boolean(asksAboutCard || directQuestion
+    || (asksToElaborate && card) || previousClarification);
+  const clarification: Clarification | undefined = specificQuestion ? {
+    anchorId: card?.id ?? previousClarification?.anchorId ?? reading.cards[2].id,
+    focus: card ? "card" : asksForNextStep ? "next-step" : (previousClarification?.focus ?? "question"),
+    concern: context,
+  } : undefined;
+  const frequency = readFollowUpFrequency(normalized);
+  const situation = readMovingOnSituation(normalized);
+  const missesSomeone = /\bnho (?:(?:ve|den) )?(?:nguoi (?:ay|kia|do|cu|yeu cu|ta)|anh ay|co ay|ban ay|ho|nyc)\b/.test(normalized)
+    || /\b(?:toi|minh|em|tui|tao) (?:(?:van |con |cu |rat )?nho (?:qua|lam)|(?:van |con )?thuong (?:ho|nguoi ay|anh ay|co ay))\b/.test(normalized);
+  const stillMissingSomeone = /\b(?:van (?:con )?nho|cu nho|(?:nghi (?:ve|den)) (?:ho|nguoi ay|anh ay|co ay)|van dau long|khong the quen)\b/.test(normalized);
   const asksForHelpMovingOn = context === "moving-on" && !card && !practical && (asksToElaborate || asksForNextStep);
-  const followsUpOnMovingOn = (context === "moving-on" || context === "after-breakup")
-    && (!concern || ["after-breakup", "uncertainty", "overwhelm"].includes(concern))
-    && (movingOnStep || stillMissingSomeone || asksForHelpMovingOn);
+  const followsUpOnMovingOn = (!concern || ["after-breakup", "uncertainty", "overwhelm", "conversation"].includes(concern))
+    && (missesSomeone || ((context === "moving-on" || context === "after-breakup")
+      && (frequency || situation || stillMissingSomeone || asksForHelpMovingOn)));
+  if (card && asksAboutCard) {
+    return { ...explainCard(card, concern === "moving-on" || missesSomeone ? "moving-on" : context), clarification, context: lastContext };
+  }
+
   if (concern === "moving-on" || followsUpOnMovingOn) {
-    return movingOnAnswer(reading, movingOnStep ?? (asksForHelpMovingOn ? movingOnFirstStep : undefined), card);
+    const prior = lastContext?.kind === "moving-on" ? lastContext.details : undefined;
+    const details = { frequency: frequency ?? prior?.frequency, situation: situation ?? prior?.situation };
+    const mode = asksToElaborate ? "elaborate" : asksForNextStep ? "next-step" : specificQuestion ? "question" : "sharing";
+    const response = movingOnReply(details, { frequency, situation }, mode);
+    return {
+      ...response,
+      connection: connectSpread(reading, response.connection),
+      cardNotes: notesFromSpread(reading, true),
+      concern: "moving-on",
+      whenUnsure: "Bạn có thể bắt đầu bằng một việc thật nhỏ trong những lúc hay nhớ nhất. Hãy chọn một việc khiến ngày hôm nay dễ đi qua hơn một chút.",
+      clarification: clarification && { ...clarification, concern: "moving-on" },
+      context: { kind: "moving-on", details },
+    };
+  }
+
+  const recurring = (!concern || concern === "uncertainty") && (frequency || asksToElaborate) && lastContext?.kind === "sharing"
+    ? lastContext : undefined;
+  const sharing = !specificQuestion && (sharedFeelings.find(({ pattern }) => pattern.test(normalized))
+    ?? (recurring ? sharedFeelings.find(({ id }) => id === recurring.feeling) ?? askingToShare : undefined)
+    ?? (asksToShare ? askingToShare : undefined));
+  if (sharing) {
+    const repeated = frequency === "all-day" ? "Cảm giác này kéo dài gần như cả ngày có thể làm bạn rất mệt. "
+      : frequency === "daily" ? "Nếu ngày nào cảm giác này cũng trở lại, bạn có thể bắt đầu từ một khoảnh khắc cụ thể. "
+        : frequency === "sometimes" ? "Hãy chọn lần gần đây nhất cảm giác này xuất hiện. " : "";
+    return {
+      reply: repeated + sharing.reply,
+      cardNotes: notesFromSpread(reading),
+      connection: connectSpread(reading, sharing.closing),
+      steps: sharing.steps,
+      reflection: recurring ? "Trong lần gần đây nhất, điều gì đã xảy ra ngay trước khi bạn thấy như vậy?" : sharing.invitation,
+      concern: context === "moving-on" ? undefined : context,
+      whenUnsure: "Bạn có thể bắt đầu bằng một câu về lúc mình thấy như vậy. Chỉ kể phần bạn muốn chia sẻ.",
+      context: { kind: "sharing", feeling: sharing.id, frequency: frequency ?? recurring?.frequency },
+    };
+  }
+
+  if (frequency && !concern) {
+    return {
+      reply: "Bạn đang nói về một điều thường quay lại. Hãy thử kể một lần gần đây, bắt đầu bằng việc xảy ra ngay trước đó.",
+      reflection: "Điều lặp lại là một chuyện bạn gặp, một nỗi lo hay một cảm giác? Biết thêm điều đó sẽ giúp nối câu chuyện với ba lá của bạn.",
+      concern: context,
+    };
   }
 
   const middle = reading.cards[1];
@@ -233,10 +364,6 @@ export function answerFollowUp(
   const cardPrompt = (context === "moving-on" ? card?.followUp?.movingOn : undefined)
     ?? card?.interpretation.split("\n\n")[1];
 
-  if (card && /\b(?:nghia|giai thich|muon (?:noi|nhac)|noi len|noi gi|la gi|hieu (?:the nao|sao))\b/.test(normalized)) {
-    return explainCard(card, context);
-  }
-
   const cardNotes = card ? undefined : notesFromSpread(reading);
   if (practical) {
     return {
@@ -244,6 +371,7 @@ export function answerFollowUp(
       reflection: cardPrompt,
       cardNotes,
       concern: context,
+      clarification,
       whenUnsure: practical.whenUnsure,
       cardId: card?.id,
     };
@@ -255,6 +383,7 @@ export function answerFollowUp(
       reflection: cardPrompt,
       cardNotes,
       concern: context,
+      clarification,
       whenUnsure: "Bắt đầu bằng việc gọi tên điều khiến bạn còn ngại. Bạn có thể chọn một lý do và giữ nó trong bản nháp cho riêng mình.",
     };
   }
@@ -265,6 +394,7 @@ export function answerFollowUp(
       reflection: cardPrompt,
       cardNotes,
       concern: context,
+      clarification,
       whenUnsure: "Bạn có thể tập mở lời trên một bản nháp. Thử viết một câu bắt đầu bằng “Điều mình muốn bạn hiểu là…” rồi đọc lại xem câu đó đã nói đúng ý mình chưa.",
     };
   }
@@ -277,6 +407,7 @@ export function answerFollowUp(
       reflection: cardPrompt,
       cardNotes,
       concern: context,
+      clarification,
       whenUnsure: "Thử chọn một việc bạn có thể kiểm tra trực tiếp, như một lời hẹn được giữ. Nếu chưa nghĩ ra ví dụ, bạn có thể để ý một việc cụ thể trong lần trao đổi tới.",
     };
   }
@@ -290,20 +421,21 @@ export function answerFollowUp(
       reflection: cardPrompt,
       cardNotes,
       concern: context,
+      clarification,
       whenUnsure: "Thu nhỏ việc đó đến phần có thể làm trong vài phút. Viết một câu đầu tiên hoặc chọn một thông tin cần biết thêm là đủ để bắt đầu.",
     };
   }
 
   if (card) {
-    return explainCard(card, context);
+    return { ...explainCard(card, context), clarification };
   }
 
   if (/\b(?:(?:ba|3) la|ca trai bai)\b/.test(normalized)) {
-    return { reply: guidanceForQuestion(reading, context) ?? unsureSteps[reading.topic], cardNotes, concern: context };
+    return { reply: guidanceForQuestion(reading, context) ?? unsureSteps[reading.topic], cardNotes, concern: context, clarification };
   }
 
   if (concern && concern !== "uncertainty") {
-    return { reply: knownFirstStep(concern) ?? unsureSteps[reading.topic], cardNotes, concern: context };
+    return { reply: knownFirstStep(concern) ?? unsureSteps[reading.topic], cardNotes, concern: context, clarification };
   }
 
   return {
@@ -311,8 +443,9 @@ export function answerFollowUp(
       ?? knownFirstStep(context)
       ?? reading.guidance
       ?? unsureSteps[reading.topic],
-    cardNotes: asksToElaborate ? cardNotes : undefined,
+    cardNotes: asksToElaborate || clarification ? cardNotes : undefined,
     concern: context,
+    clarification,
     whenUnsure: previous?.whenUnsure,
     cardId: previous?.cardId,
   };
