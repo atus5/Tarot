@@ -18,6 +18,7 @@ if (Object.keys(process.env).some((name) =>
 }
 
 const config: NextConfig = {
+  ...(process.env.TAROT_BUILD_STANDALONE === "1" ? { output: "standalone" as const } : {}),
   agentRules: false,
   experimental: { agentUpgrade: false },
   devIndicators: false,

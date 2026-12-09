@@ -12,13 +12,13 @@ Lá & Trăng là website Tarot tiếng Việt dành cho một lượt chiêm ngh
 
 ### Đường dẫn của lượt trải
 
-1. `/trai-bai` để chọn chủ đề và bắt đầu.
+1. `/` mở trang chủ. Chọn **Rút 3 lá** hoặc mở biểu mẫu bằng nút **Mình có một câu hỏi** ngay tại đây.
 2. `/lat-bai` để lật hoặc xem lại các lá.
 3. `/tong-ket` để đọc tổng kết của ba lá.
 4. `/hoi-tiep` để nhập câu hỏi tiếp.
 5. `/cau-tra-loi` để xem câu trả lời và trò chuyện tiếp.
 
-Nút Quay lại và Tiến tới của trình duyệt dùng dữ liệu của lượt đang mở trong tab. Các đường dẫn chỉ chứa tên bước. Khi tải lại hoặc mở đường dẫn của một bước trong tab mới, trang đưa khách về `/trai-bai` để bắt đầu lượt mới.
+Nút Quay lại và Tiến tới của trình duyệt dùng dữ liệu của lượt đang mở trong tab. Các đường dẫn chỉ chứa tên bước. Khi tải lại hoặc mở đường dẫn của một bước trong tab mới, trang đưa khách về trang chủ `/` để bắt đầu lượt mới. Đường dẫn cũ `/trai-bai` cũng dẫn về trang chủ.
 
 ## Chạy local trên Windows
 
@@ -41,7 +41,7 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-Mở [trang chủ Lá & Trăng](http://localhost:3000) hoặc [mở thẳng biểu mẫu trải bài](http://localhost:3000/trai-bai). Dừng từng tiến trình bằng `Ctrl+C` trong terminal tương ứng. Để mở bản production local, dùng `npm.cmd run build` rồi `npm.cmd run start` trong `frontend`.
+Mở [trang chủ Lá & Trăng](http://localhost:3000) để bắt đầu lượt trải. Dừng từng tiến trình bằng `Ctrl+C` trong terminal tương ứng. Để mở bản production local, dùng `npm.cmd run build` rồi `npm.cmd run start` trong `frontend`.
 
 Route handler phía server của Next.js chuyển tiếp `/api/readings` đến `http://localhost:8080` theo mặc định. Khi chạy backend tại một origin khác, đặt `TAROT_API_ORIGIN` trong môi trường hoặc trong `frontend/.env.local` trước khi khởi động. `frontend/.env.example` liệt kê biến cần cấu hình. Bản mặc định dùng hai cổng local và các gói nhúng sẵn font tiếng Việt.
 
@@ -55,6 +55,12 @@ GEMINI_API_KEY=
 ```
 
 Sau khi lật đủ ba lá, mở **Hỏi tiếp về lượt trải** rồi gửi câu hỏi bằng nút **Xem câu trả lời**. Khi tính năng máy chủ được cấu hình, Next.js gửi tới Google câu hỏi, chủ đề, các lá đã lật và tối đa ba lượt hỏi đáp gần nhất. Chi tiết về dữ liệu nằm trong mục **Quyền riêng tư** ở chân trang. [Điều khoản dữ liệu Gemini](https://aistudio.google.com/docs/terms#data-use-unpaid)
+
+## Chạy trên host
+
+Dockerfile ở thư mục gốc đóng gói Next.js và Spring Boot thành một web service. Next.js nghe trên `PORT` của host, mặc định `10000`. Spring Boot chỉ nhận kết nối nội bộ trên `127.0.0.1:8080`.
+
+Trên Render, dùng môi trường Docker và đường dẫn kiểm tra sức khỏe `/`. Đặt `GEMINI_API_KEY` trong mục **Environment** của web service. Docker build dùng các tệp mã nguồn được liệt kê trong `.dockerignore`. Khóa được nạp vào Next.js khi service chạy. [Triển khai web service trên Render](https://render.com/docs/web-services)
 
 ## API và bộ bài
 

@@ -15,8 +15,9 @@ export function proxy(request: NextRequest) {
     return new NextResponse(null, { status: 404, headers: { "Cache-Control": "no-store" } });
   }
 
-  if (path.startsWith(`${readingPaths.entry}/`)) {
-    const legacyStep = readingCheckpoint(path.slice(readingPaths.entry.length));
+  const legacyEntry = "/trai-bai";
+  if (path.startsWith(`${legacyEntry}/`)) {
+    const legacyStep = readingCheckpoint(path.slice(legacyEntry.length));
     if (legacyStep && legacyStep !== "entry") {
       return NextResponse.redirect(new URL(readingPaths.entry, request.url), {
         status: 307,
@@ -26,7 +27,7 @@ export function proxy(request: NextRequest) {
   }
 
   const isReading = readingCheckpoint(path) !== undefined;
-  if (path !== "/" && !isReading && path !== "/quyen-rien-tu") return NextResponse.next();
+  if (!isReading && path !== legacyEntry && path !== "/quyen-rien-tu") return NextResponse.next();
 
   const nonce = randomBytes(18).toString("base64");
   const development = process.env.NODE_ENV === "development";

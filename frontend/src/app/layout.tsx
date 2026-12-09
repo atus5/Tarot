@@ -24,10 +24,11 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <a className="skip-link" href="#noi-dung">Đến nội dung chính</a>
         <header className="site-header">
           <div className="site-header-inner flex items-center justify-between">
-            <Link href="/" className="wordmark">
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Leaving through the logo clears the in-memory reading. */}
+            <a href="/" className="wordmark">
               <span className="brand-mark" aria-hidden="true"><span>✦</span></span>
               Lá &amp; Trăng
-            </Link>
+            </a>
             <span aria-hidden="true" className="header-star">✧</span>
           </div>
         </header>

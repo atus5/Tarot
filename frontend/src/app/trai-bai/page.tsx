@@ -1,11 +1,6 @@
-import type { Metadata } from "next";
-import { ReadingSession } from "@/features/reading/reading-session";
-
-export const metadata: Metadata = {
-  title: "Trải bài Tarot",
-};
+import { redirect } from "next/navigation";
+import { readingPaths } from "@/features/reading/checkpoints";
 
 export default function ReadingPage() {
-  const remoteFollowUpAvailable = Boolean(process.env.GEMINI_API_KEY?.trim());
-  return <ReadingSession remoteFollowUpAvailable={remoteFollowUpAvailable} />;
+  redirect(readingPaths.entry);
 }

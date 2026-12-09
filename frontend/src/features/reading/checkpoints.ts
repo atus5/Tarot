@@ -1,5 +1,5 @@
 export const readingPaths = {
-  entry: "/trai-bai",
+  entry: "/",
   cards: "/lat-bai",
   summary: "/tong-ket",
   followUp: "/hoi-tiep",
