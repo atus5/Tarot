@@ -20,7 +20,7 @@ const slides = [
     description: "Có hai lối đi trước mắt. Điều gì ở mỗi lựa chọn khiến bạn bận lòng?",
   },
 ] as const;
-const slideDuration = 2_000;
+const slideDuration = 5_000;
 const motionQuery = "(prefers-reduced-motion: reduce)";
 
 function subscribeToMotion(onChange: () => void) {
@@ -37,7 +37,7 @@ function getServerMotion() {
   return false;
 }
 
-export function HomeHero({ children }: { children: ReactNode }) {
+export function HomeHero({ children, season }: { children: ReactNode; season: string }) {
   const reducedMotion = useSyncExternalStore(subscribeToMotion, getReducedMotion, getServerMotion);
   const [{ index, hasChanged }, setSlide] = useState({ index: 0, hasChanged: false });
   const timerPosition = useRef({ index: 0, remaining: slideDuration });
@@ -86,7 +86,10 @@ export function HomeHero({ children }: { children: ReactNode }) {
 
   return (
     <div className="hero-text" data-changed={hasChanged}>
-      <p className="eyebrow hero-eyebrow">Trải bài Tarot</p>
+      <p className="eyebrow hero-eyebrow">
+        <span>Trải bài Tarot</span>
+        <span className="hero-season"><span className="noel-pixel-flake" aria-hidden="true" />{season}</span>
+      </p>
       <span className="hero-celestial" aria-hidden="true" />
       <h1 id="home-title" className="display-title hero-title">
         {slides.map(({ lines: [first, second, emphasis], desktopLines }, slideIndex) => (

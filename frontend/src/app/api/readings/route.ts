@@ -1,6 +1,6 @@
-import { topicLabels } from "@/lib/readings";
-import type { GuidanceParts, Reading, ReadingTopic } from "@/lib/readings";
-import { apiError, forwardReading, publicDrawnCard, readReadingRequest } from "./reading-api";
+import { defaultReadingSpread, isReadingSpread, topicLabels } from "@/lib/readings";
+import type { GuidanceParts, Reading, ReadingSpread, ReadingTopic } from "@/lib/readings";
+import { apiError, forwardReading, isReadingId, publicSpreadCards, readReadingRequest } from "./reading-api";
 
 function publicGuidanceParts(parts: GuidanceParts | undefined): GuidanceParts | undefined {
   if (parts === undefined) return undefined;
@@ -15,24 +15,21 @@ function publicGuidanceParts(parts: GuidanceParts | undefined): GuidanceParts | 
   return { firstFocus, action, lastFocus };
 }
 
-function publicReading(payload: Reading, topic: ReadingTopic): Reading {
+function publicReading(payload: Reading, topic: ReadingTopic, spread: ReadingSpread): Reading {
   const { readingId, cards, summary, guidance, guidanceParts } = payload;
-  if (typeof readingId !== "string" || payload.topic !== topic ||
-      !Array.isArray(cards) || cards.length !== 3 || typeof summary !== "string") {
+  if (!isReadingId(readingId) || payload.topic !== topic || payload.spread !== spread || typeof summary !== "string") {
     throw new Error("Invalid reading response");
   }
   if (guidance !== undefined && (typeof guidance !== "string" || !guidance.trim())) {
     throw new Error("Invalid reading guidance");
   }
 
-  const publicCards = cards.map(publicDrawnCard) as Reading["cards"];
-
-  if (new Set(publicCards.map((card) => card.id)).size !== 3) throw new Error("Duplicate reading cards");
-  return { readingId, topic, cards: publicCards, summary, guidance, guidanceParts: publicGuidanceParts(guidanceParts) };
+  return { readingId, topic, spread, cards: publicSpreadCards(cards, spread), summary, guidance,
+    guidanceParts: publicGuidanceParts(guidanceParts ?? undefined) };
 }
 
 export async function POST(request: Request) {
-  const payload = await readReadingRequest(request, ["topic"], "Lượt trải chỉ nhận mã chủ đề.");
+  const payload = await readReadingRequest(request, ["topic", "spread"], "Lượt trải chỉ nhận mã chủ đề và kiểu trải.");
   if (payload instanceof Response) return payload;
 
   const { topic } = payload;
@@ -40,5 +37,11 @@ export async function POST(request: Request) {
     return apiError(400, "INVALID_TOPIC", "Hãy chọn Tổng quan, Tình cảm hoặc Công việc.");
   }
 
-  return forwardReading(request, "/api/readings", { topic }, (value) => publicReading(value as Reading, topic as ReadingTopic));
+  const spread = payload.spread === undefined ? defaultReadingSpread : payload.spread;
+  if (!isReadingSpread(spread)) {
+    return apiError(400, "INVALID_SPREAD", "Hãy chọn Một lá, Ba lá hoặc Nhịp tuần.");
+  }
+
+  return forwardReading(request, "/api/readings", { topic, spread },
+    (value) => publicReading(value as Reading, topic as ReadingTopic, spread));
 }

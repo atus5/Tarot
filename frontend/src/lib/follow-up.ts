@@ -19,6 +19,7 @@ export type FollowUpRequest = {
 
 export type GeneratedFollowUp = {
   opening: string;
+  explanation?: string[];
   cardNotes: string[];
   synthesis: string;
   steps: string[];

@@ -1,4 +1,5 @@
-import type { DrawnCard } from "@/lib/readings";
+import { readingSpreads } from "@/lib/readings";
+import type { DrawnCard, Reading, ReadingSpread } from "@/lib/readings";
 
 type ReadingPath = "/api/readings" | "/api/readings/clarifier" | "/api/readings/context";
 
@@ -155,4 +156,12 @@ export function publicDrawnCard(card: DrawnCard): DrawnCard {
     throw new Error("Invalid reading card");
   }
   return { id, nameVi, position, orientation, imagePath, interpretation, followUp: publicCardFollowUp(followUp) };
+}
+
+export function publicSpreadCards(cards: unknown, spread: ReadingSpread): Reading["cards"] {
+  const { count } = readingSpreads[spread];
+  if (!Array.isArray(cards) || cards.length !== count) throw new Error("Invalid reading card count");
+  const [first, ...rest] = cards.map(publicDrawnCard);
+  if (new Set([first.id, ...rest.map((card) => card.id)]).size !== count) throw new Error("Duplicate reading cards");
+  return [first, ...rest];
 }

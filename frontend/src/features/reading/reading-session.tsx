@@ -3,8 +3,8 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
-import { drawReading, topicLabels } from "@/lib/readings";
-import type { Reading, ReadingTopic } from "@/lib/readings";
+import { defaultReadingSpread, drawReading, readingSpreadChoices, readingSpreads, topicLabels } from "@/lib/readings";
+import type { Reading, ReadingSpread, ReadingTopic } from "@/lib/readings";
 import { readingCheckpoint, readingPaths } from "./checkpoints";
 import type { ReadingCheckpoint } from "./checkpoints";
 import { identifyQuestionConcern } from "./question-guidance";
@@ -37,21 +37,24 @@ export function ReadingSession({ remoteFollowUpAvailable }: { remoteFollowUpAvai
   const questionDraft = useRef<HTMLTextAreaElement>(null);
   const questionHeading = useRef<HTMLHeadingElement>(null);
   const [topic, setTopic] = useState<ReadingTopic>("GENERAL");
+  const [spread, setSpread] = useState<ReadingSpread>(defaultReadingSpread);
   const [session, setSession] = useState<Session>({ step: "idle" });
   const pending = useRef<AbortController | null>(null);
   const showHome = checkpoint === "entry" && !asking;
   const isQuestion = checkpoint === "entry" && asking;
 
-  async function start(nextTopic: ReadingTopic, concern?: QuestionConcern) {
+  async function start(nextTopic: ReadingTopic, nextSpread: ReadingSpread, concern?: QuestionConcern) {
     if (pending.current) return;
 
     const controller = new AbortController();
     pending.current = controller;
+    setTopic(nextTopic);
+    setSpread(nextSpread);
     setAsking(false);
     setSession({ step: "drawing" });
     openCheckpoint("cards");
     try {
-      const reading = await drawReading(nextTopic, controller.signal);
+      const reading = await drawReading(nextTopic, nextSpread, controller.signal);
       if (controller.signal.aborted) return;
       setSession({ step: "spread", reading, concern });
     } catch {
@@ -70,6 +73,7 @@ export function ReadingSession({ remoteFollowUpAvailable }: { remoteFollowUpAvai
       pending.current?.abort();
       pending.current = null;
       setTopic("GENERAL");
+      setSpread(defaultReadingSpread);
       setAsking(false);
       setSession({ step: "idle" });
       window.history.replaceState(null, "", readingPaths.entry);
@@ -102,7 +106,13 @@ export function ReadingSession({ remoteFollowUpAvailable }: { remoteFollowUpAvai
     const draft = questionDraft.current;
     const concern = draft ? identifyQuestionConcern(draft.value) : undefined;
     if (draft) draft.value = "";
-    void start(topic, concern);
+    void start(topic, spread, concern);
+  }
+
+  function openQuestion(nextSpread: ReadingSpread) {
+    setTopic("GENERAL");
+    setSpread(nextSpread);
+    setAsking(true);
   }
 
   function showHomepage() {
@@ -114,14 +124,15 @@ export function ReadingSession({ remoteFollowUpAvailable }: { remoteFollowUpAvai
     pending.current?.abort();
     pending.current = null;
     setTopic("GENERAL");
+    setSpread(defaultReadingSpread);
     setSession({ step: "idle" });
     window.history.replaceState(null, "", readingPaths.entry);
     showHomepage();
   }
 
   const activeScreen = session.step === "spread" ? checkpoint : "entry";
-  const wideScreen = activeScreen === "followUp" || activeScreen === "answer";
-  const readingClass = wideScreen ? "reading-shell follow-up-result-page" : "reading-shell";
+  const readingClass = activeScreen === "followUp" ? "reading-shell follow-up-question-page"
+    : activeScreen === "answer" ? "reading-shell follow-up-result-page" : "reading-shell";
   const intro = (
     <header className="reading-intro">
       <p className="eyebrow inline-flex items-center gap-3">
@@ -130,19 +141,17 @@ export function ReadingSession({ remoteFollowUpAvailable }: { remoteFollowUpAvai
         <span aria-hidden="true">✦</span>
       </p>
       <h1 className="display-title reading-title" id="reading-title" ref={questionHeading} tabIndex={-1}>
-        {isQuestion ? "Bạn muốn hỏi điều gì?" : "Ba lá dành cho bạn"}
+        {isQuestion ? "Bạn muốn hỏi điều gì?" : readingSpreads[spread].tableTitle}
       </h1>
-      {isQuestion && <p>Chọn một chủ đề và viết câu hỏi nếu bạn muốn.</p>}
+      {isQuestion && <p>Chọn kiểu trải, chủ đề và viết câu hỏi nếu bạn muốn.</p>}
     </header>
   );
 
   return (
-    <main id="noi-dung" className={showHome ? "home-main" : readingClass}
+    <main id="noi-dung" className={showHome ? "home-main home-christmas" : readingClass}
       aria-labelledby={showHome ? "home-title" : screenTitles[activeScreen]} tabIndex={-1}>
-      {showHome && <ReadingHome onDraw={() => {
-        setTopic("GENERAL");
-        void start("GENERAL");
-      }} onAsk={() => setAsking(true)} />}
+      {showHome && <ReadingHome onDraw={() => void start("GENERAL", defaultReadingSpread)}
+        onAsk={() => openQuestion(defaultReadingSpread)} onChooseSpread={openQuestion} />}
       {(!showHome || session.step === "spread") && (
         <>
           {checkpoint !== "entry" && session.step !== "spread" && intro}
@@ -153,6 +162,19 @@ export function ReadingSession({ remoteFollowUpAvailable }: { remoteFollowUpAvai
                 <span aria-hidden="true">←</span> Quay lại trang chủ
               </button>
               <form className="reading-surface question-form" onSubmit={submit} autoComplete="off">
+                <fieldset>
+                  <legend className="form-label">Kiểu trải</legend>
+                  <div className="spread-options">
+                    {readingSpreadChoices.map((option) => (
+                      <label key={option} className="topic-option spread-option">
+                        <input type="radio" name="spread" value={option} checked={spread === option}
+                          onChange={() => setSpread(option)} />
+                        <span>{readingSpreads[option].name}</span>
+                      </label>
+                    ))}
+                  </div>
+                  <p className="form-note">{readingSpreads[spread].description}</p>
+                </fieldset>
                 <div>
                   <label htmlFor="reading-question" className="form-label">
                     Câu hỏi của bạn
@@ -170,7 +192,7 @@ export function ReadingSession({ remoteFollowUpAvailable }: { remoteFollowUpAvai
                   />
                   <p className="form-note" id="question-privacy">
                     Trình duyệt dùng câu hỏi để điều chỉnh gợi ý và xóa nội dung khi bạn bắt đầu trải.
-                    Máy chủ chỉ nhận chủ đề bạn chọn.
+                    Máy chủ chỉ nhận chủ đề và kiểu trải bạn chọn.
                   </p>
                 </div>
 
@@ -194,7 +216,7 @@ export function ReadingSession({ remoteFollowUpAvailable }: { remoteFollowUpAvai
 
                 <button className="button button-gold" type="submit" disabled={session.step === "drawing"}>
                   <span aria-hidden="true" className="button-star">✦</span>
-                  Trải 3 lá
+                  Trải {readingSpreads[spread].count} lá
                 </button>
               </form>
             </div>
@@ -203,7 +225,7 @@ export function ReadingSession({ remoteFollowUpAvailable }: { remoteFollowUpAvai
           {checkpoint !== "entry" && session.step === "drawing" && (
             <div className="reading-surface draw-message" role="status">
               <span aria-hidden="true" className="draw-symbol">✧</span>
-              <button className="button button-gold" type="button" disabled>Đang rút bài…</button>
+              <p>Đang chia bài…</p>
             </div>
           )}
 
@@ -211,9 +233,9 @@ export function ReadingSession({ remoteFollowUpAvailable }: { remoteFollowUpAvai
             <div className="reading-surface draw-message">
               <div role="alert">
                 <h2>Mình chưa kết nối được với bàn bài</h2>
-                <p>Bạn có thể thử lại để rút ba lá.</p>
+                <p>Bạn có thể thử lại để rút {readingSpreads[spread].count} lá.</p>
               </div>
-              <button className="button button-gold" type="button" onClick={() => void start(topic, session.concern)}>
+              <button className="button button-gold" type="button" onClick={() => void start(topic, spread, session.concern)}>
                 Thử lại
               </button>
             </div>

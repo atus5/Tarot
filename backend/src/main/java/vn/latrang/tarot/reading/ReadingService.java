@@ -32,7 +32,7 @@ public class ReadingService {
         this.deck = deck;
     }
 
-    public ReadingResponse draw(ReadingTopic topic) {
+    public ReadingResponse draw(ReadingTopic topic, ReadingSpread spread) {
         var random = ThreadLocalRandom.current();
         var shuffled = new ArrayList<>(deck.cards());
         Collections.shuffle(shuffled, random);
@@ -40,25 +40,36 @@ public class ReadingService {
         var cards = new ArrayList<DrawnCard>();
         var takeaways = new ArrayList<String>();
         var guidance = new ArrayList<Guidance>();
-        for (int index = 0; index < topic.positions().size(); index++) {
+        for (int index = 0; index < spread.size(topic); index++) {
             var card = shuffled.get(index);
-            var position = topic.positions().get(index);
+            var position = spread.position(topic, index, card.reflections().get(topic));
             var orientation = random.nextBoolean() ? Orientation.UPRIGHT : Orientation.REVERSED;
             var meaning = card.meanings().get(orientation);
-            var reflection = card.reflections().get(topic).get(index);
-            cards.add(describe(card, position, orientation, meaning, reflection));
-            takeaways.add(position + " · " + card.nameVi() + "\n" + meaning.takeaway());
+            cards.add(describe(card, position.label(), orientation, meaning, position.reflection()));
+            takeaways.add(position.label() + " · " + card.nameVi() + "\n" + meaning.takeaway());
             guidance.add(meaning.guidance());
         }
 
-        var parts = new GuidanceParts(guidance.get(0).focus(), guidance.get(1).action(), guidance.get(2).focus());
-        var paragraph = topic.summarizeGuidance(parts.firstFocus(), parts.action(), parts.lastFocus());
+        var action = guidance.get(spread.actionIndex()).action();
+        var parts = spread == ReadingSpread.THREE
+                ? new GuidanceParts(guidance.getFirst().focus(), action, guidance.getLast().focus()) : null;
+        var paragraph = switch (spread) {
+            case ONE -> "%s gợi bạn để ý %s. Nếu điều đó đúng với chuyện bạn đang nghĩ tới, hôm nay bạn có thể %s."
+                    .formatted(cards.getFirst().nameVi(), guidance.getFirst().focus(), action);
+            case THREE -> topic.summarizeGuidance(parts.firstFocus(), parts.action(), parts.lastFocus());
+            case WEEKLY -> ("Về chủ đề của tuần, %s gợi bạn để ý %s. %s mở ra cơ hội nhìn kỹ hơn vào %s, "
+                    + "còn %s nhắc bạn chuẩn bị cho những lúc %s trở thành thử thách. "
+                    + "Khi phải chọn việc để ưu tiên, hãy thử %s theo gợi ý của %s.")
+                    .formatted(cards.get(0).nameVi(), guidance.get(0).focus(),
+                            cards.get(1).nameVi(), guidance.get(1).focus(),
+                            cards.get(2).nameVi(), guidance.get(2).focus(), action, cards.getLast().nameVi());
+        };
         var readingId = UUID.randomUUID();
         var clarifierDirection = random.nextBoolean() ? Orientation.UPRIGHT : Orientation.REVERSED;
         var nextCard = shuffled.get(cards.size());
         var nextMeaning = nextCard.meanings().get(clarifierDirection);
         var clarifier = describe(nextCard, "Lá làm rõ", clarifierDirection, nextMeaning, nextMeaning.takeaway());
-        var reading = new ReadingResponse(readingId, topic, List.copyOf(cards), String.join("\n\n", takeaways),
+        var reading = new ReadingResponse(readingId, topic, spread, List.copyOf(cards), String.join("\n\n", takeaways),
                 paragraph, parts);
         rememberReading(reading, clarifier);
         return reading;
@@ -77,7 +88,8 @@ public class ReadingService {
         var recent = findRecentReading(readingId);
         if (recent == null) return Optional.empty();
         var reading = recent.reading();
-        return Optional.of(new ReadingContext(reading.topic(), reading.cards(), recent.clarifierOpened() ? recent.clarifier() : null));
+        return Optional.of(new ReadingContext(reading.topic(), reading.spread(), reading.cards(),
+                recent.clarifierOpened() ? recent.clarifier() : null));
     }
 
     private static DrawnCard describe(TarotCard card, String position, Orientation orientation,

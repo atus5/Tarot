@@ -17,7 +17,7 @@ public class ReadingController {
     }
 
     @PostMapping(path = "/api/readings", consumes = "application/json", produces = "application/json")
-    public ResponseEntity<ReadingResponse> draw(@RequestBody ReadingRequest request) {
+    public ResponseEntity<?> draw(@RequestBody ReadingRequest request) {
         if (request.topic() == null) {
             throw new InvalidTopicException();
         }
@@ -27,7 +27,14 @@ public class ReadingController {
         } catch (IllegalArgumentException exception) {
             throw new InvalidTopicException();
         }
-        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(readings.draw(topic));
+        ReadingSpread spread;
+        try {
+            spread = request.spread() == null ? ReadingSpread.THREE : ReadingSpread.valueOf(request.spread());
+        } catch (IllegalArgumentException exception) {
+            return ResponseEntity.badRequest().cacheControl(CacheControl.noStore())
+                    .body(new ApiError("INVALID_SPREAD", "Bạn hãy chọn một kiểu trải hợp lệ."));
+        }
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(readings.draw(topic, spread));
     }
 
     @PostMapping(path = "/api/readings/clarifier", consumes = "application/json", produces = "application/json")

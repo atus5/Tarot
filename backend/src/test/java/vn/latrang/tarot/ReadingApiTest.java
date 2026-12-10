@@ -83,6 +83,7 @@ class ReadingApiTest {
                 .andExpect(header().string(HttpHeaders.CACHE_CONTROL, "no-store"))
                 .andExpect(jsonPath("$.readingId").isString())
                 .andExpect(jsonPath("$.topic").value(code))
+                .andExpect(jsonPath("$.spread").value("THREE"))
                 .andReturn().getResponse();
 
         var json = mapper.readTree(response.getContentAsByteArray());
@@ -120,6 +121,52 @@ class ReadingApiTest {
         assertThat(publicParts.get("firstFocus").asText()).isEqualTo(guidanceParts.get(0));
         assertThat(publicParts.get("action").asText()).isEqualTo(guidanceParts.get(1));
         assertThat(publicParts.get("lastFocus").asText()).isEqualTo(guidanceParts.get(2));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"ONE", "WEEKLY"})
+    void keepsSpreadPositionsAndCardsForFollowUp(String spread) throws Exception {
+        var positions = spread.equals("ONE") ? List.of("Điều cần để ý")
+                : List.of("Chủ đề của tuần", "Cơ hội", "Thử thách", "Điều nên ưu tiên");
+        var request = mapper.createObjectNode().put("topic", "WORK").put("spread", spread);
+        var draw = api.perform(post("/api/readings").contentType(MediaType.APPLICATION_JSON).content(request.toString()))
+                .andExpect(status().isOk())
+                .andExpect(header().string(HttpHeaders.CACHE_CONTROL, "no-store"))
+                .andExpect(jsonPath("$.spread").value(spread))
+                .andReturn().getResponse();
+        var reading = mapper.readTree(draw.getContentAsByteArray());
+        var cards = reading.get("cards");
+        var ids = new ArrayList<String>();
+        assertThat(cards).hasSize(positions.size());
+        for (int index = 0; index < positions.size(); index++) {
+            var card = cards.get(index);
+            ids.add(card.get("id").asText());
+            assertThat(card.get("position").asText()).isEqualTo(positions.get(index));
+            assertThat(card.get("interpretation").asText()).isNotBlank();
+            assertThat(reading.get("guidance").asText()).contains(card.get("nameVi").asText());
+        }
+        assertThat(ids).doesNotHaveDuplicates();
+
+        var lookup = mapper.createObjectNode().put("readingId", reading.get("readingId").asText()).toString();
+        var context = api.perform(post("/api/readings/context").contentType(MediaType.APPLICATION_JSON).content(lookup))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.spread").value(spread))
+                .andReturn().getResponse();
+        assertThat(mapper.readTree(context.getContentAsByteArray()).get("cards")).isEqualTo(cards);
+
+        var clarifier = api.perform(post("/api/readings/clarifier").contentType(MediaType.APPLICATION_JSON).content(lookup))
+                .andExpect(status().isOk()).andReturn().getResponse();
+        var clarifierId = mapper.readTree(clarifier.getContentAsByteArray()).get("card").get("id").asText();
+        assertThat(ids).doesNotContain(clarifierId);
+    }
+
+    @Test
+    void rejectsAnUnknownSpread() throws Exception {
+        api.perform(post("/api/readings").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"topic\":\"GENERAL\",\"spread\":\"UNKNOWN\"}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(header().string(HttpHeaders.CACHE_CONTROL, "no-store"))
+                .andExpect(jsonPath("$.code").value("INVALID_SPREAD"));
     }
 
     @Test

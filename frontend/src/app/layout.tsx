@@ -7,13 +7,14 @@ import "@fontsource/be-vietnam-pro/600.css";
 import "@fontsource/playfair-display/500.css";
 import "@fontsource/playfair-display/500-italic.css";
 import "./globals.css";
+import "./home-christmas.css";
 
 export const metadata: Metadata = {
   title: {
     default: "Lá & Trăng · Trải bài Tarot",
     template: "%s · Lá & Trăng",
   },
-  description: "Trải ba lá Tarot tiếng Việt để dành một khoảng lặng và tự chiêm nghiệm.",
+  description: "Chọn trải Một lá, Ba lá hoặc Nhịp tuần để dành một khoảng lặng và tự chiêm nghiệm.",
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

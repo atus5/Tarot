@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import type { FormEvent, KeyboardEvent } from "react";
 import { followUpHistoryAnswerLimit, followUpHistoryLimit, followUpQuestionLimit, requestFollowUp } from "@/lib/follow-up";
 import type { FollowUpTurn } from "@/lib/follow-up";
-import { drawClarifier } from "@/lib/readings";
+import { drawClarifier, readingCardBack, readingSpreads, topicLabels } from "@/lib/readings";
 import type { DrawnCard, Reading } from "@/lib/readings";
 import type { ReadingCheckpoint } from "./checkpoints";
 import { answerFollowUp, withGeneratedAnswer } from "./follow-up-answer";
@@ -19,7 +19,8 @@ type ClarifierState =
 
 function previousAnswerText(answer: FollowUpAnswer) {
   const ending = answer.reflection ? "\n" + answer.reflection : "";
-  const main = [answer.reply, answer.connection, ...(answer.steps ?? [])].filter(Boolean).join("\n");
+  const explanation = answer.explanation?.join("\n").slice(0, 500);
+  const main = [answer.reply, explanation, answer.connection, ...(answer.steps ?? [])].filter(Boolean).join("\n");
   return main.slice(0, followUpHistoryAnswerLimit - ending.length) + ending;
 }
 
@@ -28,6 +29,12 @@ const clarifierQuestions = {
   "next-step": "Khi cân nhắc bước tiếp theo, hãy để ý gợi ý nào vừa sức với bạn hôm nay.",
   question: "Bạn có thể dùng gợi ý của lá mới để nhìn lại điều còn băn khoăn.",
 };
+
+const questionStarters = [
+  { label: "Hiểu cả lượt trải", question: "Cả lượt trải gợi ý điều gì?" },
+  { label: "Bước tiếp theo", question: "Mình nên bắt đầu từ đâu?" },
+  { label: "Điều cần chú ý", question: "Mình cần chú ý điều gì trong tình huống này?" },
+];
 
 function ClarifierResult({ card, anchor, intent }: { card: DrawnCard; anchor: DrawnCard; intent: Clarification }) {
   const reversed = card.orientation === "REVERSED";
@@ -61,6 +68,7 @@ export function ReadingFollowUp({ reading, concern, selected, remoteFollowUpAvai
   onCheckpointChange: (checkpoint: ReadingCheckpoint) => void;
 }) {
   const questionDraft = useRef<HTMLTextAreaElement>(null);
+  const insertedQuestion = useRef("");
   const questionHeading = useRef<HTMLHeadingElement>(null);
   const resultHeading = useRef<HTMLHeadingElement>(null);
   const focusNextQuestion = useRef(false);
@@ -71,12 +79,14 @@ export function ReadingFollowUp({ reading, concern, selected, remoteFollowUpAvai
   const [completed, setCompleted] = useState<{ answer: FollowUpAnswer; result: FollowUpResult } | null>(null);
   const [clarifier, setClarifier] = useState<ClarifierState>({ step: "idle" });
   const [replying, setReplying] = useState(false);
+  const [questionNotice, setQuestionNotice] = useState("");
   const showForm = checkpoint === "followUp";
 
   useEffect(() => {
     const draft = questionDraft.current;
     function clearConversation() {
       if (draft) draft.value = "";
+      insertedQuestion.current = "";
       conversation.current = [];
       pendingFollowUp.current?.abort();
       pendingFollowUp.current = null;
@@ -85,6 +95,7 @@ export function ReadingFollowUp({ reading, concern, selected, remoteFollowUpAvai
       clearConversation();
       setCompleted(null);
       setReplying(false);
+      setQuestionNotice("");
     }
     window.addEventListener("pagehide", leavePage);
     return () => {
@@ -127,6 +138,8 @@ export function ReadingFollowUp({ reading, concern, selected, remoteFollowUpAvai
       return;
     }
     draft.value = "";
+    insertedQuestion.current = "";
+    setQuestionNotice("");
 
     const openedCard = clarifier.step === "drawn" ? clarifier.card : undefined;
     const fallback = answerFollowUp(question, reading, concern, selected, completed?.answer, openedCard);
@@ -179,6 +192,28 @@ export function ReadingFollowUp({ reading, concern, selected, remoteFollowUpAvai
     event.currentTarget.form?.requestSubmit();
   }
 
+  function fillQuestion(question: string) {
+    const draft = questionDraft.current;
+    if (!draft || draft.readOnly) return;
+
+    const previousLength = draft.value.endsWith(insertedQuestion.current) ? insertedQuestion.current.length : 0;
+    const draftText = draft.value.slice(0, draft.value.length - previousLength).trimEnd();
+    const value = draftText ? `${draftText}\n${question}` : question;
+
+    if (draft.maxLength >= 0 && value.length > draft.maxLength) {
+      setQuestionNotice("Bạn có thể rút ngắn câu hỏi hiện tại để chèn gợi ý.");
+      draft.focus();
+      return;
+    }
+
+    draft.value = value;
+    insertedQuestion.current = question;
+    draft.setCustomValidity("");
+    setQuestionNotice("");
+    draft.focus();
+    draft.setSelectionRange(value.length, value.length);
+  }
+
   async function revealClarifier(intent: Clarification) {
     if (pending.current || clarifier.step === "drawn" || clarifier.step === "expired") return;
 
@@ -200,6 +235,7 @@ export function ReadingFollowUp({ reading, concern, selected, remoteFollowUpAvai
   const offer = clarifier.step === "idle" ? completed?.answer.clarification : clarifier.intent;
   const resultIncludesClarifier = clarifier.step === "drawn"
     && completed?.result.cards.some(({ id }) => id === clarifier.card.id);
+  const openedCards = clarifier.step === "drawn" ? [...reading.cards, clarifier.card] : reading.cards;
 
   function continueConversation() {
     focusNextQuestion.current = true;
@@ -211,10 +247,10 @@ export function ReadingFollowUp({ reading, concern, selected, remoteFollowUpAvai
       <div aria-live="polite" aria-atomic="true">
         {clarifier.step === "drawn" && (
           <ClarifierResult card={clarifier.card} intent={clarifier.intent}
-            anchor={reading.cards.find(({ id }) => id === offer.anchorId) ?? reading.cards[2]} />
+            anchor={reading.cards.find(({ id }) => id === offer.anchorId) ?? reading.cards.at(-1) ?? reading.cards[0]} />
         )}
         {clarifier.step === "failed" && <p className="form-note">Mình chưa kết nối được với bàn bài. Bạn có thể thử lại.</p>}
-        {clarifier.step === "expired" && <p className="form-note">Lượt này đã hết hiệu lực để rút thêm. Bạn vẫn có thể hỏi về ba lá đã lật.</p>}
+        {clarifier.step === "expired" && <p className="form-note">Lượt này đã hết hiệu lực để rút thêm. Bạn vẫn có thể hỏi về lượt trải.</p>}
       </div>
       {clarifier.step === "idle" && <p className="form-note">Nếu vẫn còn một điểm chưa rõ, bạn có thể rút thêm một lá cho câu vừa hỏi.</p>}
       {clarifier.step !== "drawn" && clarifier.step !== "expired" && (
@@ -229,39 +265,102 @@ export function ReadingFollowUp({ reading, concern, selected, remoteFollowUpAvai
   return (
     <>
       <div className={showForm ? "reading-checkpoint-arrival" : undefined} hidden={!showForm}>
-          <button className="exit-button follow-up-back" type="button" onClick={() => onCheckpointChange("summary")}>
-            <span aria-hidden="true">←</span> Quay lại tổng kết
-          </button>
-        <section className="reading-surface follow-up-result-surface" aria-labelledby="follow-up-title">
-          <h1 className="display-title" id="follow-up-title" tabIndex={-1} ref={questionHeading}>Hỏi tiếp về lượt trải</h1>
-          <form className="follow-up-form" onSubmit={submit} autoComplete="off">
-            <label className="form-label" htmlFor="follow-up-question">Bạn muốn hỏi thêm điều gì?</label>
-            <textarea
-              className="reading-question-input"
-              id="follow-up-question"
-              ref={questionDraft}
-              rows={2}
-              required
-              readOnly={replying}
-              maxLength={remoteFollowUpAvailable ? followUpQuestionLimit : undefined}
-              autoComplete="off"
-              autoCorrect="off"
-              spellCheck={false}
-              enterKeyHint="send"
-              onKeyDown={sendWithEnter}
-              onInput={(event) => event.currentTarget.setCustomValidity("")}
-            />
-            <div className="follow-up-form-actions">
-              <button className="button button-outline" type="submit" disabled={replying}>
-                Xem câu trả lời
-              </button>
-              {completed && !replying && (
-                <button className="exit-button" type="button" onClick={() => onCheckpointChange("answer")}>Xem lại gợi ý</button>
-              )}
-            </div>
-          </form>
-          {showForm && clarification}
-        </section>
+        <button className="exit-button follow-up-back" type="button" onClick={() => onCheckpointChange("summary")}>
+          <span aria-hidden="true">←</span> Quay lại tổng kết
+        </button>
+        <div className="follow-up-composition">
+          <section className="reading-surface follow-up-compose" aria-labelledby="follow-up-title">
+            <header className="follow-up-compose-heading">
+              <span className="brand-mark" aria-hidden="true"><span>✦</span></span>
+              <h1 className="display-title" id="follow-up-title" tabIndex={-1} ref={questionHeading}>Hỏi tiếp về lượt trải</h1>
+              <p>Bạn có thể hỏi về ý nghĩa của một lá hoặc cách áp dụng lời giải vào chuyện của mình.</p>
+            </header>
+            <form className="follow-up-form" onSubmit={submit} autoComplete="off">
+              <div>
+                <label className="form-label" htmlFor="follow-up-question">Bạn muốn hỏi thêm điều gì?</label>
+                <textarea
+                  className="reading-question-input"
+                  id="follow-up-question"
+                  ref={questionDraft}
+                  rows={3}
+                  required
+                  readOnly={replying}
+                  maxLength={remoteFollowUpAvailable ? followUpQuestionLimit : undefined}
+                  autoComplete="off"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  enterKeyHint="send"
+                  onKeyDown={sendWithEnter}
+                  onInput={(event) => {
+                    insertedQuestion.current = "";
+                    setQuestionNotice("");
+                    event.currentTarget.setCustomValidity("");
+                  }}
+                />
+                <p className="follow-up-question-notice" role="status">{questionNotice}</p>
+              </div>
+              <fieldset className="follow-up-starters" disabled={replying}>
+                <legend>Gợi ý câu hỏi</legend>
+                <div className="follow-up-starter-options">
+                  {questionStarters.map(({ label, question }) => (
+                    <button className="follow-up-starter" key={question} type="button" onClick={() => fillQuestion(question)}>
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+              <div className="follow-up-form-actions">
+                <button className="button button-gold" type="submit" disabled={replying}>
+                  Xem câu trả lời <span className="button-arrow" aria-hidden="true">→</span>
+                </button>
+                {completed && !replying && (
+                  <button className="exit-button" type="button" onClick={() => onCheckpointChange("answer")}>Xem lại gợi ý</button>
+                )}
+              </div>
+            </form>
+            {showForm && clarification}
+          </section>
+          {showForm && (
+            <aside className="reading-surface follow-up-card-panel" aria-labelledby="follow-up-spread-title">
+              <div className="follow-up-card-panel-heading">
+                <h2 id="follow-up-spread-title">Các lá đã lật</h2>
+                <p>{readingSpreads[reading.spread].name} · {topicLabels[reading.topic]}</p>
+              </div>
+              <p className="follow-up-card-panel-hint">Chọn một lá để điền câu hỏi về lá đó.</p>
+              <ul className="follow-up-spread-cards">
+                {openedCards.map((card) => {
+                  const reversed = card.orientation === "REVERSED";
+                  const direction = reversed ? "Chiều ngược" : "Chiều xuôi";
+                  const question = clarifier.step === "drawn" && clarifier.card.id === card.id
+                    ? "Lá làm rõ có ý nghĩa gì trong lượt trải này?"
+                    : `Lá ${card.nameVi} ở vị trí ${card.position.toLowerCase()} có ý nghĩa gì?`;
+                  return (
+                    <li key={card.id}>
+                      <button
+                        className="follow-up-spread-card"
+                        type="button"
+                        disabled={replying}
+                        aria-label={`Hỏi về ${card.nameVi}, ${card.position}, ${direction}`}
+                        onClick={() => fillQuestion(question)}
+                      >
+                        <span className="follow-up-spread-art" aria-hidden="true">
+                          <Image src={card.imagePath} alt="" fill unoptimized
+                            className={reversed ? "card-art card-art-reversed" : "card-art"} />
+                        </span>
+                        <span className="follow-up-spread-card-copy" aria-hidden="true">
+                          <span className="follow-up-spread-position">{card.position}</span>
+                          <span className="follow-up-spread-name">{card.nameVi}</span>
+                          <span className="follow-up-spread-direction">{direction}</span>
+                        </span>
+                        <span className="follow-up-spread-arrow" aria-hidden="true">↖</span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </aside>
+          )}
+        </div>
       </div>
       {checkpoint === "answer" && (
         <div className="reading-checkpoint-arrival">
@@ -273,13 +372,13 @@ export function ReadingFollowUp({ reading, concern, selected, remoteFollowUpAvai
             {replying || !completed ? (
               <div role="status">
                 <p className="sr-only">Đang tải lời gợi ý.</p>
-                <div className="follow-up-loader" aria-hidden="true">
+                <div className="follow-up-loader" data-card-count={reading.cards.length} aria-hidden="true">
                   {reading.cards.map((card) => (
                     <span className="follow-up-loader-card" key={card.id}>
                       <span className="card-float">
                         <span className="card-inner">
                           <span className="card-side card-back">
-                            <Image src="/cards/back.webp" alt="" fill unoptimized loading="eager" />
+                            <Image src={readingCardBack} alt="" fill unoptimized loading="eager" />
                           </span>
                           <span className="card-side card-front">
                             <Image src={card.imagePath} alt="" fill unoptimized loading="eager"

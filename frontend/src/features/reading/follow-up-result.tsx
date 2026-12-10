@@ -8,6 +8,7 @@ type ResultCard = Pick<DrawnCard, "id" | "nameVi" | "position" | "orientation" |
 
 export type FollowUpResult = {
   reply: string;
+  explanation?: string[];
   cards: ResultCard[];
   connection?: string;
   steps?: string[];
@@ -30,7 +31,8 @@ export function makeFollowUpResult(
       ?? card.interpretation.split("\n\n")[0];
     return { id, nameVi, position, orientation, imagePath, meaning };
   });
-  return { reply: answer.reply, cards, connection: answer.connection, steps: answer.steps, reflection: answer.reflection, onDevice };
+  return { reply: answer.reply, explanation: answer.explanation, cards, connection: answer.connection,
+    steps: answer.steps, reflection: answer.reflection, onDevice };
 }
 
 export function FollowUpResultBody({ result }: { result: FollowUpResult }) {
@@ -38,6 +40,12 @@ export function FollowUpResultBody({ result }: { result: FollowUpResult }) {
     <div className="follow-up-result-body">
       {result.onDevice && <p className="follow-up-result-label">Gợi ý từ bộ bài trên thiết bị</p>}
       <p className="follow-up-result-lead">{result.reply}</p>
+      {!!result.explanation?.length && (
+        <section className="follow-up-result-section follow-up-result-explanation" aria-labelledby="follow-up-explanation-title">
+          <h2 id="follow-up-explanation-title">Hiểu rõ hơn chuyện của bạn</h2>
+          {result.explanation.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        </section>
+      )}
       {result.cards.length > 0 && (
         <section className="follow-up-result-section" aria-labelledby="follow-up-cards-title">
           <h2 id="follow-up-cards-title">Các lá đã lật</h2>
@@ -54,8 +62,8 @@ export function FollowUpResultBody({ result }: { result: FollowUpResult }) {
                   <span className="follow-up-result-direction">
                     {card.orientation === "REVERSED" ? "Chiều ngược" : "Chiều xuôi"}
                   </span>
-                  <p className="follow-up-result-meaning">{card.meaning}</p>
                 </div>
+                <p className="follow-up-result-meaning">{card.meaning}</p>
               </li>
             ))}
           </ul>

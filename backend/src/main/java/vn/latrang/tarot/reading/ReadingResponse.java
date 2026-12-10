@@ -8,6 +8,7 @@ import java.util.UUID;
 public record ReadingResponse(
         UUID readingId,
         ReadingTopic topic,
+        ReadingSpread spread,
         List<DrawnCard> cards,
         String summary,
         String guidance,
@@ -17,7 +18,7 @@ public record ReadingResponse(
 
     public record CardFollowUp(String focus, String movingOn) {}
 
-    public record ReadingContext(ReadingTopic topic, List<DrawnCard> cards, DrawnCard clarifier) {}
+    public record ReadingContext(ReadingTopic topic, ReadingSpread spread, List<DrawnCard> cards, DrawnCard clarifier) {}
 
     public record DrawnCard(
             String id,

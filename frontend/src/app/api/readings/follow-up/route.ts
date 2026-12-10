@@ -2,9 +2,9 @@ import { stepForConcern } from "@/features/reading/question-guidance";
 import type { QuestionConcern } from "@/features/reading/question-guidance";
 import { followUpHistoryAnswerLimit, followUpHistoryLimit, followUpQuestionLimit } from "@/lib/follow-up";
 import type { FollowUpTurn } from "@/lib/follow-up";
-import { topicLabels } from "@/lib/readings";
+import { isReadingSpread, topicLabels } from "@/lib/readings";
 import type { DrawnCard, ReadingTopic } from "@/lib/readings";
-import { apiError, fetchReading, isReadingId, publicDrawnCard, readReadingRequest } from "../reading-api";
+import { apiError, fetchReading, isReadingId, publicDrawnCard, publicSpreadCards, readReadingRequest } from "../reading-api";
 import { geminiConfiguration, generateFollowUp } from "./gemini";
 
 export const runtime = "nodejs";
@@ -89,15 +89,16 @@ export async function POST(request: Request) {
     }
     if (!response.ok) throw new Error("Reading context unavailable");
 
-    const { topic, cards, clarifier } = await response.json() as {
+    const { topic, spread, cards, clarifier } = await response.json() as {
       topic: ReadingTopic;
-      cards: DrawnCard[];
+      spread: unknown;
+      cards: unknown;
       clarifier: DrawnCard | null;
     };
-    if (typeof topic !== "string" || !Object.hasOwn(topicLabels, topic) ||
-        !Array.isArray(cards) || cards.length !== 3 || new Set(cards.map(({ id }) => id)).size !== 3) {
+    if (typeof topic !== "string" || !Object.hasOwn(topicLabels, topic) || !isReadingSpread(spread)) {
       throw new Error("Invalid reading context");
     }
+    const spreadCards = publicSpreadCards(cards, spread);
 
     const retryAfter = allowCall(readingId);
     if (retryAfter) {
@@ -107,7 +108,8 @@ export async function POST(request: Request) {
     try {
       const answer = await generateFollowUp({
         topic,
-        cards: cards.map(publicDrawnCard),
+        spread,
+        cards: spreadCards,
         clarifier: payload.clarifierShown && clarifier ? publicDrawnCard(clarifier) : undefined,
         initialHint,
         focusedCardId: payload.focusedCardId,

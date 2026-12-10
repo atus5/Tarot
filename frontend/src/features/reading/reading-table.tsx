@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { topicLabels } from "@/lib/readings";
+import { readingCardBack, readingSpreads, topicLabels } from "@/lib/readings";
 import type { DrawnCard, Reading } from "@/lib/readings";
 import { readingPaths } from "./checkpoints";
 import type { ReadingCheckpoint } from "./checkpoints";
@@ -9,7 +9,8 @@ import type { QuestionConcern } from "./question-guidance";
 import { ReadingFollowUp } from "./reading-follow-up";
 
 type OpenCards = {
-  revealed: number[];
+  revealOrder: number[];
+  simultaneousFrom?: number;
   selected: number | null;
 };
 
@@ -18,54 +19,58 @@ function orientationLabel(card: DrawnCard) {
 }
 
 function CardTile({
-  card, revealed, selected, onChoose, onFlipEnd,
+  card, revealLabel, selected, onChoose, onFlipEnd,
 }: {
   card: DrawnCard;
-  revealed: boolean;
+  revealLabel?: string;
   selected: boolean;
   onChoose: () => void;
   onFlipEnd?: () => void;
 }) {
   const [imageFailed, setImageFailed] = useState(false);
+  const revealed = revealLabel !== undefined;
 
   return (
     <li className="tarot-slot">
       <button
         type="button"
         className="tarot-card"
-        aria-label={revealed ? `${card.position}, ${card.nameVi}, ${orientationLabel(card)}` : card.position}
+        aria-label={revealed ? `${card.position}, ${card.nameVi}, ${orientationLabel(card)}, ${revealLabel}` : card.position}
         aria-pressed={revealed ? selected : undefined}
         aria-controls="reading-result"
         onClick={onChoose}
       >
-        <span className="card-float" aria-hidden="true">
-          <span className={revealed ? "card-inner card-inner-open" : "card-inner"} onTransitionEnd={(event) => {
-            if (event.target === event.currentTarget && event.propertyName === "transform") onFlipEnd?.();
-          }}>
-            <span className="card-side card-back">
-              <Image src="/cards/back.webp" alt="" fill unoptimized loading="eager" />
-            </span>
-            <span className="card-side card-front">
-              {revealed && (
-                imageFailed ? (
-                  <span className="card-fallback">{card.nameVi}</span>
-                ) : (
-                  <Image
-                    src={card.imagePath}
-                    alt=""
-                    fill
-                    unoptimized
-                    loading="eager"
-                    className={card.orientation === "REVERSED" ? "card-art card-art-reversed" : "card-art"}
-                    onError={() => setImageFailed(true)}
-                  />
-                )
-              )}
+        <span className="tarot-card-visual" aria-hidden="true">
+          <span className="card-float">
+            <span className={revealed ? "card-inner card-inner-open" : "card-inner"} onTransitionEnd={(event) => {
+              if (event.target === event.currentTarget && event.propertyName === "transform") onFlipEnd?.();
+            }}>
+              <span className="card-side card-back">
+                <Image src={readingCardBack} alt="" fill unoptimized loading="eager" />
+              </span>
+              <span className="card-side card-front">
+                {revealed && (
+                  imageFailed ? (
+                    <span className="card-fallback">{card.nameVi}</span>
+                  ) : (
+                    <Image
+                      src={card.imagePath}
+                      alt=""
+                      fill
+                      unoptimized
+                      loading="eager"
+                      className={card.orientation === "REVERSED" ? "card-art card-art-reversed" : "card-art"}
+                      onError={() => setImageFailed(true)}
+                    />
+                  )
+                )}
+              </span>
             </span>
           </span>
         </span>
+        <span className="slot-label" aria-hidden="true">{card.position}</span>
+        <span className="reveal-tag" data-open={revealed} aria-hidden="true">{revealLabel ?? "Lật lá"}</span>
       </button>
-      <span className="slot-label" aria-hidden="true">{card.position}</span>
     </li>
   );
 }
@@ -77,10 +82,15 @@ export function ReadingTable({ reading, concern, remoteFollowUpAvailable, checkp
   checkpoint: ReadingCheckpoint;
   onCheckpointChange: (checkpoint: ReadingCheckpoint) => void;
 }) {
-  const [{ revealed, selected }, setOpen] = useState<OpenCards>({ revealed: [], selected: null });
+  const [{ revealOrder, simultaneousFrom, selected }, setOpen] = useState<OpenCards>({ revealOrder: [], selected: null });
   const [flip, setFlip] = useState<"revealing" | "turning" | "finished">("revealing");
   const screenHeading = useRef<HTMLHeadingElement>(null);
-  const allOpen = revealed.length === reading.cards.length;
+  const { count, name, tableTitle } = readingSpreads[reading.spread];
+  const allOpen = revealOrder.length === count;
+  const revealLabels = new Map(revealOrder.map((slot, index) => {
+    const simultaneous = simultaneousFrom !== undefined && index >= simultaneousFrom;
+    return [slot, count === 1 ? "Đã lật" : simultaneous ? "Lật cùng lúc" : `Lật thứ ${index + 1}`];
+  }));
   const showCards = checkpoint === "cards";
   const lastCardFlipping = showCards && allOpen && flip === "revealing";
   const turning = showCards && flip === "turning";
@@ -114,17 +124,34 @@ export function ReadingTable({ reading, concern, remoteFollowUpAvailable, checkp
   }, [checkpoint]);
 
   function choose(index: number) {
-    setOpen((previous) => ({
-      revealed: previous.revealed.includes(index) ? previous.revealed : [...previous.revealed, index],
-      selected: index,
-    }));
+    setOpen((previous) => {
+      if (previous.selected === index) return previous;
+      return {
+        ...previous,
+        revealOrder: previous.revealOrder.includes(index) ? previous.revealOrder : [...previous.revealOrder, index],
+        selected: index,
+      };
+    });
   }
 
   function revealNext() {
     setOpen((previous) => {
-      const nextIndex = reading.cards.findIndex((_, index) => !previous.revealed.includes(index));
+      const nextIndex = reading.cards.findIndex((_, index) => !previous.revealOrder.includes(index));
       if (nextIndex < 0) return previous;
-      return { revealed: [...previous.revealed, nextIndex], selected: nextIndex };
+      return { revealOrder: [...previous.revealOrder, nextIndex], selected: nextIndex };
+    });
+  }
+
+  function revealAll() {
+    setOpen((previous) => {
+      const hidden = reading.cards.map((_, index) => index).filter((index) => !previous.revealOrder.includes(index));
+      const lastHiddenIndex = hidden.at(-1);
+      if (lastHiddenIndex === undefined) return previous;
+      return {
+        revealOrder: [...previous.revealOrder, ...hidden],
+        simultaneousFrom: hidden.length > 1 ? previous.revealOrder.length : undefined,
+        selected: lastHiddenIndex,
+      };
     });
   }
 
@@ -137,23 +164,26 @@ export function ReadingTable({ reading, concern, remoteFollowUpAvailable, checkp
       <header className="reading-intro">
         <p className="eyebrow inline-flex items-center gap-3">
           <span aria-hidden="true">✦</span>
-          {topicLabels[reading.topic]}
+          {reading.spread === "THREE" ? topicLabels[reading.topic] : `${name} · ${topicLabels[reading.topic]}`}
           <span aria-hidden="true">✦</span>
         </p>
         <h1 className="display-title reading-title" id="reading-title" tabIndex={-1} ref={screenHeading}>
-          Ba lá dành cho bạn
+          {tableTitle}
         </h1>
-        <p>{allOpen ? "Chọn một lá để xem lại lời giải." : "Chọn một lá bất kỳ hoặc lật lần lượt."}</p>
+        <p id="reading-table-instructions">
+          {allOpen ? "Chọn lá để xem lại lời giải." : count === 1 ? "Chọn lá úp để xem lời giải."
+            : "Bài đã được chia sẵn. Chọn các lá úp theo thứ tự bạn muốn."}
+        </p>
       </header>
-      <ol className="tarot-grid">
+      <ol className="tarot-grid" data-card-count={count} aria-describedby="reading-table-instructions">
         {reading.cards.map((card, index) => (
           <CardTile
             key={card.id}
             card={card}
-            revealed={revealed.includes(index)}
+            revealLabel={revealLabels.get(index)}
             selected={selected === index}
             onChoose={() => choose(index)}
-            onFlipEnd={lastCardFlipping && index === revealed.at(-1) ? () => setFlip("turning") : undefined}
+            onFlipEnd={lastCardFlipping && index === revealOrder.at(-1) ? () => setFlip("turning") : undefined}
           />
         ))}
       </ol>
@@ -164,30 +194,34 @@ export function ReadingTable({ reading, concern, remoteFollowUpAvailable, checkp
             Về tổng kết <span aria-hidden="true">→</span>
           </button>
         ) : (
-          <button
-            type="button"
-            className="button button-gold flip-button"
-            onClick={revealNext}
-            aria-controls="reading-result"
-            aria-disabled={allOpen}
-          >
-            <span aria-hidden="true" className="button-star">✦</span>
-            {allOpen ? "Đã lật đủ 3 lá" : revealed.length ? "Lật lá tiếp theo" : "Lật lá đầu tiên"}
-          </button>
+          <div className="table-reveal-actions">
+            <button type="button" className={`button ${count === 1 ? "button-gold" : "button-outline"} flip-button`}
+              onClick={revealNext} aria-controls="reading-result" aria-disabled={allOpen}>
+              {count === 1 && <span aria-hidden="true" className="button-star">✦</span>}
+              {allOpen ? `Đã lật ${count}/${count} lá` : count === 1 ? "Lật lá bài"
+                : revealOrder.length ? "Lật lá tiếp theo" : "Lật lá đầu tiên"}
+            </button>
+            {count > 1 && (
+              <button type="button" className="button button-outline" onClick={revealAll}
+                aria-controls="reading-result" aria-disabled={allOpen}>
+                Lật tất cả
+              </button>
+            )}
+          </div>
         )}
         <p className="flip-progress">
           <span aria-hidden="true" className="progress-dots">
             {reading.cards.map((card, index) => (
-              <span key={card.id} data-revealed={revealed.includes(index)} />
+              <span key={card.id} data-revealed={revealLabels.has(index)} />
             ))}
           </span>
-          <span>{revealed.length}/{reading.cards.length} lá đã lật</span>
+          <span>{revealOrder.length}/{count} lá đã lật</span>
         </p>
       </div>
 
       <p role="status" className="sr-only">
-        {active ? `${revealed.length} lá đã lật. ${active.position}, ${active.nameVi}, ${orientationLabel(active)}.` : ""}
-        {(lastCardFlipping || turning) && " Đang mở tổng kết ba lá."}
+        {active ? `${revealOrder.length} lá đã lật. ${active.position}, ${active.nameVi}, ${orientationLabel(active)}.` : ""}
+        {(lastCardFlipping || turning) && " Đang mở tổng kết lượt trải."}
       </p>
       <section className="reading-surface reading-result" id="reading-result" aria-labelledby="result-title">
         {active && <p className="eyebrow result-position">{active.position}</p>}
@@ -215,13 +249,13 @@ export function ReadingTable({ reading, concern, remoteFollowUpAvailable, checkp
       {showSummary && (
         <div className="reading-checkpoint-arrival">
           <button className="exit-button follow-up-back" type="button" onClick={() => onCheckpointChange("cards")}>
-            <span aria-hidden="true">←</span> Xem lại ba lá
+            <span aria-hidden="true">←</span> {count === 1 ? "Xem lại lá bài" : count === 3 ? "Xem lại ba lá" : `Xem lại ${count} lá`}
           </button>
           <section className="reading-surface reading-result" aria-labelledby="reading-title">
             <h1 className="display-title reading-summary-title" id="reading-title" tabIndex={-1} ref={screenHeading}>
-              Tổng kết ba lá
+              {reading.spread === "THREE" ? "Tổng kết ba lá" : `Tổng kết · ${name}`}
             </h1>
-            <ol className="reading-summary">
+            <ol className="reading-summary" data-card-count={count}>
               {reading.cards.map((card, index) => (
                 <li key={card.id}>
                   <div className="reading-summary-card">
@@ -229,9 +263,12 @@ export function ReadingTable({ reading, concern, remoteFollowUpAvailable, checkp
                       <Image src={card.imagePath} alt="" fill unoptimized
                         className={card.orientation === "REVERSED" ? "card-art card-art-reversed" : "card-art"} />
                     </div>
-                    <p className="reading-summary-position">{card.position}</p>
-                    <h3>{card.nameVi}</h3>
-                    <p className="reading-summary-direction">{orientationLabel(card)}</p>
+                    <div>
+                      <p className="reading-summary-position">{card.position}</p>
+                      <h3>{card.nameVi}</h3>
+                      <p className="reading-summary-direction">{orientationLabel(card)}</p>
+                      {count > 1 && <span className="reveal-tag" data-open="true">{revealLabels.get(index)}</span>}
+                    </div>
                     <p className="reading-summary-takeaway">
                       {takeaways[index] ?? card.interpretation.split("\n\n")[0]}
                     </p>
