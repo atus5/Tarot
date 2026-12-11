@@ -77,6 +77,10 @@ export type ReadingClarifier = {
   card: DrawnCard;
 };
 
+export const clarifierFanSize = 5;
+export const maxClarifiers = 3;
+export type PickedClarifiers = { readingId: string; cards: DrawnCard[] };
+
 export async function drawReading(topic: ReadingTopic, spread: ReadingSpread, signal: AbortSignal): Promise<Reading> {
   const response = await fetch("/api/readings", {
     method: "POST",
@@ -91,16 +95,18 @@ export async function drawReading(topic: ReadingTopic, spread: ReadingSpread, si
   return response.json() as Promise<Reading>;
 }
 
-export async function drawClarifier(readingId: string, signal: AbortSignal): Promise<DrawnCard | null> {
+export async function pickClarifiers(readingId: string, slots: number[], signal: AbortSignal) {
   const response = await fetch("/api/readings/clarifier", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ readingId }),
+    body: JSON.stringify({ readingId, slots }),
     cache: "no-store",
     signal,
   });
-  if (response.status === 404) return null;
+  if (response.status === 404) return { status: "expired" } as const;
+  if (response.status === 409) return { status: "conflict" } as const;
   if (!response.ok) throw new Error("Lá làm rõ chưa sẵn sàng");
-  const clarifier: ReadingClarifier = await response.json();
-  return clarifier.card;
+  const result: PickedClarifiers = await response.json();
+  if (result.readingId !== readingId || result.cards.length !== slots.length) throw new Error("Invalid selection");
+  return { status: "ok", cards: result.cards } as const;
 }

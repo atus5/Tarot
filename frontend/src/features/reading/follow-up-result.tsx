@@ -19,14 +19,14 @@ export type FollowUpResult = {
 export function makeFollowUpResult(
   answer: FollowUpAnswer,
   reading: Reading,
-  clarifier: DrawnCard | undefined,
+  clarifiers: DrawnCard[],
   onDevice: boolean,
 ): FollowUpResult {
   // An empty list from the answer explicitly leaves the cards out of an urgent support reply.
-  const opened = clarifier ? [...reading.cards, clarifier] : reading.cards;
+  const opened = [...reading.cards, ...clarifiers];
   const cards = answer.cardNotes?.length === 0 ? [] : opened.map((card) => {
     const { id, nameVi, position, orientation, imagePath } = card;
-    const note = answer.cardNotes?.find((entry) => entry.id === id) ?? (clarifier?.id === id ? answer.clarifierNote : undefined);
+    const note = answer.cardNotes?.find((entry) => entry.id === id);
     const meaning = note?.text ?? (answer.concern === "moving-on" ? card.followUp?.movingOn : undefined)
       ?? card.interpretation.split("\n\n")[0];
     return { id, nameVi, position, orientation, imagePath, meaning };

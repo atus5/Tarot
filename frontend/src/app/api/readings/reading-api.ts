@@ -102,7 +102,7 @@ function backendReadingUrl(path: ReadingPath) {
   return new URL(path, origin);
 }
 
-export function fetchReading(request: Request, path: ReadingPath, data: Record<string, string>) {
+export function fetchReading(request: Request, path: ReadingPath, data: Record<string, string | number[]>) {
   return fetch(backendReadingUrl(path), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -116,7 +116,7 @@ export function fetchReading(request: Request, path: ReadingPath, data: Record<s
 export async function forwardReading(
   request: Request,
   path: ReadingPath,
-  data: Record<string, string>,
+  data: Record<string, string | number[]>,
   toPublicResponse: (payload: unknown) => unknown,
 ) {
   const retryAfter = reserveRequest();
@@ -128,6 +128,12 @@ export async function forwardReading(
     const response = await fetchReading(request, path, data);
     if (path === "/api/readings/clarifier" && response.status === 404) {
       return apiError(404, "READING_EXPIRED", "Lượt này đã hết hiệu lực để rút thêm lá.");
+    }
+    if (path === "/api/readings/clarifier" && response.status === 409) {
+      const { code } = await response.json();
+      return code === "CLARIFIER_LIMIT"
+        ? apiError(409, "CLARIFIER_LIMIT", "Số lá bạn chọn vượt quá giới hạn của lượt trải.")
+        : apiError(409, "CLARIFIER_SELECTION", "Các lá đã bốc trong lượt này đã được ghi nhận.");
     }
     if (!response.ok) throw new Error("Reading request failed");
     return Response.json(toPublicResponse(await response.json()), { headers: noStore });

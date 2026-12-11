@@ -1,9 +1,9 @@
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
-import type { FormEvent, KeyboardEvent } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { CSSProperties, FormEvent, KeyboardEvent } from "react";
 import { followUpHistoryAnswerLimit, followUpHistoryLimit, followUpQuestionLimit, requestFollowUp } from "@/lib/follow-up";
 import type { FollowUpTurn } from "@/lib/follow-up";
-import { drawClarifier, readingCardBack, readingSpreads, topicLabels } from "@/lib/readings";
+import { maxClarifiers, pickClarifiers, readingCardBack, readingSpreads, topicLabels } from "@/lib/readings";
 import type { DrawnCard, Reading } from "@/lib/readings";
 import type { ReadingCheckpoint } from "./checkpoints";
 import { answerFollowUp, withGeneratedAnswer } from "./follow-up-answer";
@@ -11,11 +11,9 @@ import type { Clarification, FollowUpAnswer } from "./follow-up-answer";
 import { FollowUpResultBody, makeFollowUpResult } from "./follow-up-result";
 import type { FollowUpResult } from "./follow-up-result";
 import type { QuestionConcern } from "./question-guidance";
-
-type ClarifierState =
-  | { step: "idle" }
-  | { step: "drawing" | "failed" | "expired"; intent: Clarification }
-  | { step: "drawn"; intent: Clarification; card: DrawnCard };
+import { ClarifierPicker, ClarifierReveal } from "./clarifier-picker";
+import type { PickRound } from "./clarifier-picker";
+import { checkClarifierCount, requestedClarifiers } from "./clarifier-request";
 
 function previousAnswerText(answer: FollowUpAnswer) {
   const ending = answer.reflection ? "\n" + answer.reflection : "";
@@ -24,40 +22,11 @@ function previousAnswerText(answer: FollowUpAnswer) {
   return main.slice(0, followUpHistoryAnswerLimit - ending.length) + ending;
 }
 
-const clarifierQuestions = {
-  card: "Gợi ý của lá mới có thể giúp bạn hiểu thêm ý nghĩa của lá vừa hỏi.",
-  "next-step": "Khi cân nhắc bước tiếp theo, hãy để ý gợi ý nào vừa sức với bạn hôm nay.",
-  question: "Bạn có thể dùng gợi ý của lá mới để nhìn lại điều còn băn khoăn.",
-};
-
 const questionStarters = [
   { label: "Hiểu cả lượt trải", question: "Cả lượt trải gợi ý điều gì?" },
   { label: "Bước tiếp theo", question: "Mình nên bắt đầu từ đâu?" },
   { label: "Điều cần chú ý", question: "Mình cần chú ý điều gì trong tình huống này?" },
 ];
-
-function ClarifierResult({ card, anchor, intent }: { card: DrawnCard; anchor: DrawnCard; intent: Clarification }) {
-  const reversed = card.orientation === "REVERSED";
-  const [meaning, takeaway] = card.interpretation.split("\n\n");
-  const note = (intent.concern === "moving-on" ? card.followUp?.movingOn : undefined) ?? takeaway;
-  return (
-    <section className="clarifier-result" aria-labelledby="clarifier-title">
-      <h3 id="clarifier-title">Lá làm rõ</h3>
-      <div className="clarifier-card">
-        <Image src={card.imagePath} alt="" width={96} height={144} unoptimized
-          className={reversed ? "clarifier-image card-art-reversed" : "clarifier-image"} />
-        <h4>{card.nameVi} · {reversed ? "chiều ngược" : "chiều xuôi"}</h4>
-        <div>
-          <p>{meaning}</p>
-          {note && <p>{note}</p>}
-        </div>
-      </div>
-      <p className="clarifier-connection">
-        Đọc lá này cùng <strong>{anchor.nameVi}</strong> ở vị trí “{anchor.position}”. {clarifierQuestions[intent.focus]}
-      </p>
-    </section>
-  );
-}
 
 export function ReadingFollowUp({ reading, concern, selected, remoteFollowUpAvailable, checkpoint, onCheckpointChange }: {
   reading: Reading;
@@ -69,39 +38,50 @@ export function ReadingFollowUp({ reading, concern, selected, remoteFollowUpAvai
 }) {
   const questionDraft = useRef<HTMLTextAreaElement>(null);
   const insertedQuestion = useRef("");
+  const awaitingQuantity = useRef(false);
   const questionHeading = useRef<HTMLHeadingElement>(null);
   const resultHeading = useRef<HTMLHeadingElement>(null);
   const focusNextQuestion = useRef(false);
-  const clarifierArea = useRef<HTMLDivElement>(null);
   const pending = useRef<AbortController | null>(null);
   const pendingFollowUp = useRef<AbortController | null>(null);
   const conversation = useRef<FollowUpTurn[]>([]);
   const [completed, setCompleted] = useState<{ answer: FollowUpAnswer; result: FollowUpResult } | null>(null);
-  const [clarifier, setClarifier] = useState<ClarifierState>({ step: "idle" });
+  const [opened, setOpened] = useState<{ slots: number[]; cards: DrawnCard[] }>({ slots: [], cards: [] });
+  const [round, setRound] = useState<PickRound | null>(null);
+  const [atDeck, setAtDeck] = useState(false);
+  const [deckClosed, setDeckClosed] = useState(false);
   const [replying, setReplying] = useState(false);
   const [questionNotice, setQuestionNotice] = useState("");
   const showForm = checkpoint === "followUp";
+  const limit = Math.min(maxClarifiers, reading.cards.length);
+  const remaining = limit - opened.cards.length;
+  const openedCards = [...reading.cards, ...opened.cards];
 
   useEffect(() => {
     const draft = questionDraft.current;
     function clearConversation() {
       if (draft) draft.value = "";
       insertedQuestion.current = "";
+      awaitingQuantity.current = false;
       conversation.current = [];
       pendingFollowUp.current?.abort();
       pendingFollowUp.current = null;
+      pending.current?.abort();
+      pending.current = null;
     }
     function leavePage() {
       clearConversation();
       setCompleted(null);
       setReplying(false);
       setQuestionNotice("");
+      setOpened({ slots: [], cards: [] });
+      setRound(null);
+      setAtDeck(false);
     }
     window.addEventListener("pagehide", leavePage);
     return () => {
       window.removeEventListener("pagehide", leavePage);
       clearConversation();
-      pending.current?.abort();
     };
   }, []);
 
@@ -110,21 +90,17 @@ export function ReadingFollowUp({ reading, concern, selected, remoteFollowUpAvai
     window.scrollTo({ top: 0, behavior: "instant" });
     if (checkpoint === "answer") {
       resultHeading.current?.focus({ preventScroll: true });
-    } else {
+    } else if (!atDeck) {
       const target = focusNextQuestion.current ? questionDraft.current : questionHeading.current;
       target?.focus();
       focusNextQuestion.current = false;
     }
-  }, [checkpoint]);
-
-  useEffect(() => {
-    if (clarifier.step === "drawn") clarifierArea.current?.scrollIntoView({ block: "nearest" });
-  }, [clarifier.step]);
+  }, [checkpoint, atDeck]);
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const draft = questionDraft.current;
-    if (!draft || pendingFollowUp.current) return;
+    if (!draft || pendingFollowUp.current || pending.current || atDeck) return;
 
     const question = draft.value.trim();
     if (!question) {
@@ -137,27 +113,45 @@ export function ReadingFollowUp({ reading, concern, selected, remoteFollowUpAvai
       draft.reportValidity();
       return;
     }
+    const requested = requestedClarifiers(question, awaitingQuantity.current);
+    awaitingQuantity.current = false;
+    if (requested !== null) {
+      const decision = checkClarifierCount(requested, readingSpreads[reading.spread].name, limit, remaining, deckClosed);
+      if (typeof decision === "string") {
+        setQuestionNotice(decision);
+        awaitingQuantity.current = !deckClosed && remaining > 0;
+        draft.focus();
+        return;
+      }
+      if (round?.phase === "failed") {
+        setQuestionNotice(`Bạn đã chọn ${round.count} lá ở lần trước. Bấm “Mở lại các lá đã chọn” để nhận đúng kết quả đó.`);
+        return;
+      }
+      draft.value = "";
+      insertedQuestion.current = "";
+      beginPick(decision, completed?.answer.clarification);
+      return;
+    }
     draft.value = "";
     insertedQuestion.current = "";
     setQuestionNotice("");
 
-    const openedCard = clarifier.step === "drawn" ? clarifier.card : undefined;
-    const fallback = answerFollowUp(question, reading, concern, selected, completed?.answer, openedCard);
+    const fallback = answerFollowUp(question, reading, concern, selected, completed?.answer, opened.cards);
     onCheckpointChange("answer");
     if (remoteFollowUpAvailable) {
-      void askFollowUp(question, fallback, openedCard);
+      void askFollowUp(question, fallback);
     } else {
-      showAnswer(fallback, openedCard, true);
+      showAnswer(fallback, true);
     }
   }
 
-  function showAnswer(answer: FollowUpAnswer, openedCard: DrawnCard | undefined, onDevice: boolean) {
-    const result = makeFollowUpResult(answer, reading, openedCard, onDevice);
+  function showAnswer(answer: FollowUpAnswer, onDevice: boolean) {
+    const result = makeFollowUpResult(answer, reading, opened.cards, onDevice);
     setCompleted({ answer, result });
     setReplying(false);
   }
 
-  async function askFollowUp(question: string, fallback: FollowUpAnswer, openedCard?: DrawnCard) {
+  async function askFollowUp(question: string, fallback: FollowUpAnswer) {
     const controller = new AbortController();
     pendingFollowUp.current = controller;
     setReplying(true);
@@ -171,10 +165,11 @@ export function ReadingFollowUp({ reading, concern, selected, remoteFollowUpAvai
         history: conversation.current,
         initialConcern: concern,
         focusedCardId: fallback.cardId,
-        clarifierShown: Boolean(openedCard),
+        clarifierShown: opened.cards.length > 0,
+        clarifierCount: opened.cards.length,
         consent: true,
       }, controller.signal);
-      result = withGeneratedAnswer(fallback, generated, reading, openedCard);
+      result = withGeneratedAnswer(fallback, generated, reading, opened.cards);
     } catch {
       onDevice = true;
     } finally {
@@ -183,7 +178,7 @@ export function ReadingFollowUp({ reading, concern, selected, remoteFollowUpAvai
     if (controller.signal.aborted) return;
 
     conversation.current = [...conversation.current, { question, answer: previousAnswerText(result) }].slice(-followUpHistoryLimit);
-    showAnswer(result, openedCard, onDevice);
+    showAnswer(result, onDevice);
   }
 
   function sendWithEnter(event: KeyboardEvent<HTMLTextAreaElement>) {
@@ -214,57 +209,90 @@ export function ReadingFollowUp({ reading, concern, selected, remoteFollowUpAvai
     draft.setSelectionRange(value.length, value.length);
   }
 
-  async function revealClarifier(intent: Clarification) {
-    if (pending.current || clarifier.step === "drawn" || clarifier.step === "expired") return;
+  function beginPick(count: number, intent?: Clarification) {
+    if (pending.current || pendingFollowUp.current || deckClosed || count > remaining) return;
+    awaitingQuantity.current = false;
+    if (round?.phase !== "failed") setRound({ count, slots: [], phase: "choosing", intent });
+    setQuestionNotice("");
+    setAtDeck(true);
+    if (!showForm) onCheckpointChange("followUp");
+  }
 
+  async function confirmPick(batch: PickRound) {
+    if (pending.current || batch.slots.length !== batch.count) return;
     const controller = new AbortController();
     pending.current = controller;
-    setClarifier({ step: "drawing", intent });
+    const slots = [...opened.slots, ...batch.slots];
+    setRound({ ...batch, phase: "saving" });
     try {
-      const card = await drawClarifier(reading.readingId, controller.signal);
+      const result = await pickClarifiers(reading.readingId, slots, controller.signal);
       if (controller.signal.aborted) return;
-      if (card && reading.cards.some(({ id }) => id === card.id)) throw new Error("Duplicate clarifier");
-      setClarifier(card ? { step: "drawn", intent, card } : { step: "expired", intent });
+      if (result.status !== "ok") {
+        setRound({ ...batch, phase: result.status });
+        setDeckClosed(true);
+        return;
+      }
+      const allIds = [...reading.cards, ...result.cards].map((card) => card.id);
+      if (new Set(allIds).size !== allIds.length ||
+          opened.cards.some((card, index) => card.id !== result.cards[index].id)) throw new Error("Inconsistent selection");
+      const cards = result.cards.slice(opened.cards.length);
+      setOpened({ slots, cards: result.cards });
+      setRound({ ...batch, phase: "revealing", cards });
+      conversation.current = [...conversation.current, {
+        question: `Bốc thêm ${batch.count} lá làm rõ.`,
+        answer: "Bạn vừa bốc thêm " + cards.map((card) => card.nameVi +
+          (card.orientation === "REVERSED" ? " (chiều ngược)" : " (chiều xuôi)")).join(", ") + ".",
+      }].slice(-followUpHistoryLimit);
     } catch {
-      if (!controller.signal.aborted) setClarifier({ step: "failed", intent });
+      if (!controller.signal.aborted) setRound({ ...batch, phase: "failed" });
     } finally {
       if (pending.current === controller) pending.current = null;
     }
   }
 
-  const offer = clarifier.step === "idle" ? completed?.answer.clarification : clarifier.intent;
-  const resultIncludesClarifier = clarifier.step === "drawn"
-    && completed?.result.cards.some(({ id }) => id === clarifier.card.id);
-  const openedCards = clarifier.step === "drawn" ? [...reading.cards, clarifier.card] : reading.cards;
-
-  function continueConversation() {
-    focusNextQuestion.current = true;
-    onCheckpointChange("followUp");
+  function chooseSlot(slot: number) {
+    if (pending.current || !round || round.phase !== "choosing" || opened.slots.includes(slot)) return;
+    if (round.slots.includes(slot)) {
+      setRound({ ...round, slots: round.slots.filter((picked) => picked !== slot) });
+      return;
+    }
+    const batch = { ...round, slots: [...round.slots, slot] };
+    if (batch.slots.length === batch.count) void confirmPick(batch);
+    else setRound(batch);
   }
 
-  const clarification = offer && !replying && (
-    <div className="clarifier-area" ref={clarifierArea}>
-      <div aria-live="polite" aria-atomic="true">
-        {clarifier.step === "drawn" && (
-          <ClarifierResult card={clarifier.card} intent={clarifier.intent}
-            anchor={reading.cards.find(({ id }) => id === offer.anchorId) ?? reading.cards.at(-1) ?? reading.cards[0]} />
-        )}
-        {clarifier.step === "failed" && <p className="form-note">Mình chưa kết nối được với bàn bài. Bạn có thể thử lại.</p>}
-        {clarifier.step === "expired" && <p className="form-note">Lượt này đã hết hiệu lực để rút thêm. Bạn vẫn có thể hỏi về lượt trải.</p>}
-      </div>
-      {clarifier.step === "idle" && <p className="form-note">Nếu vẫn còn một điểm chưa rõ, bạn có thể rút thêm một lá cho câu vừa hỏi.</p>}
-      {clarifier.step !== "drawn" && clarifier.step !== "expired" && (
-        <button className="button button-outline" type="button" disabled={clarifier.step === "drawing"}
-          onClick={() => void revealClarifier(offer)}>
-          {clarifier.step === "drawing" ? "Đang rút lá…" : clarifier.step === "failed" ? "Thử rút lại" : "Rút 1 lá làm rõ"}
-        </button>
-      )}
+  const showClarifierDetails = useCallback(() => {
+    setRound((current) => current?.phase === "revealing" ? { ...current, phase: "details" } : current);
+  }, []);
+
+  function continueConversation() {
+    if (round?.phase !== "failed") setRound(null);
+    setAtDeck(false);
+    focusNextQuestion.current = true;
+    if (!showForm) onCheckpointChange("followUp");
+  }
+
+  const offer = completed?.answer.clarification;
+  const clarification = (offer || round?.phase === "failed") && remaining > 0 && !deckClosed && !replying && (
+    <div className="clarifier-area">
+      <button className="button button-outline" type="button"
+        onClick={() => beginPick(1, offer)}>
+        {round?.phase === "failed" ? "Mở lại các lá đã chọn" : "Rút 1 lá làm rõ"}
+      </button>
     </div>
   );
 
   return (
     <>
-      <div className={showForm ? "reading-checkpoint-arrival" : undefined} hidden={!showForm}>
+      {showForm && atDeck && round && round.phase !== "details" && (
+        <ClarifierPicker round={round} used={opened.slots} onPick={chooseSlot}
+          onRetry={() => void confirmPick(round)} onBack={continueConversation} onViewed={showClarifierDetails} />
+      )}
+      {showForm && atDeck && round?.phase === "details" && (
+        <ClarifierReveal cards={round.cards} intent={round.intent}
+          anchor={reading.cards.find((card) => card.id === round.intent?.anchorId)} onContinue={continueConversation} />
+      )}
+      <div className={showForm ? "reading-checkpoint-arrival" : undefined} hidden={!showForm || atDeck}>
         <button className="exit-button follow-up-back" type="button" onClick={() => onCheckpointChange("summary")}>
           <span aria-hidden="true">←</span> Quay lại tổng kết
         </button>
@@ -272,8 +300,9 @@ export function ReadingFollowUp({ reading, concern, selected, remoteFollowUpAvai
           <section className="reading-surface follow-up-compose" aria-labelledby="follow-up-title">
             <header className="follow-up-compose-heading">
               <span className="brand-mark" aria-hidden="true"><span>✦</span></span>
-              <h1 className="display-title" id="follow-up-title" tabIndex={-1} ref={questionHeading}>Hỏi tiếp về lượt trải</h1>
-              <p>Bạn có thể hỏi về ý nghĩa của một lá hoặc cách áp dụng lời giải vào chuyện của mình.</p>
+              <h1 className="display-title" id={atDeck ? undefined : "follow-up-title"} tabIndex={-1} ref={questionHeading}>Hỏi tiếp về lượt trải</h1>
+              <p>Bạn có thể hỏi về các lá đã lật.
+                {remaining > 0 && !deckClosed && ` Để bốc thêm, hãy nhắn “Bốc thêm ${Math.min(2, remaining)} lá”. Bạn còn ${remaining}/${limit} lá làm rõ.`}</p>
             </header>
             <form className="follow-up-form" onSubmit={submit} autoComplete="off">
               <div>
@@ -331,9 +360,7 @@ export function ReadingFollowUp({ reading, concern, selected, remoteFollowUpAvai
                 {openedCards.map((card) => {
                   const reversed = card.orientation === "REVERSED";
                   const direction = reversed ? "Chiều ngược" : "Chiều xuôi";
-                  const question = clarifier.step === "drawn" && clarifier.card.id === card.id
-                    ? "Lá làm rõ có ý nghĩa gì trong lượt trải này?"
-                    : `Lá ${card.nameVi} ở vị trí ${card.position.toLowerCase()} có ý nghĩa gì?`;
+                  const question = `Lá ${card.nameVi} ở vị trí ${card.position.toLowerCase()} có ý nghĩa gì?`;
                   return (
                     <li key={card.id}>
                       <button
@@ -371,10 +398,9 @@ export function ReadingFollowUp({ reading, concern, selected, remoteFollowUpAvai
             <h1 className="display-title" id="follow-up-result-title" tabIndex={-1} ref={resultHeading}>Gợi ý trả lời</h1>
             {replying || !completed ? (
               <div role="status">
-                <p className="sr-only">Đang tải lời gợi ý.</p>
-                <div className="follow-up-loader" data-card-count={reading.cards.length} aria-hidden="true">
-                  {reading.cards.map((card) => (
-                    <span className="follow-up-loader-card" key={card.id}>
+                <div className="follow-up-loader" data-card-count={openedCards.length} aria-hidden="true">
+                  {openedCards.map((card, index) => (
+                    <span className="follow-up-loader-card" key={card.id} style={{ "--card-index": index } as CSSProperties}>
                       <span className="card-float">
                         <span className="card-inner">
                           <span className="card-side card-back">
@@ -389,11 +415,14 @@ export function ReadingFollowUp({ reading, concern, selected, remoteFollowUpAvai
                     </span>
                   ))}
                 </div>
+                <p className="follow-up-loader-count">
+                  <span className="sr-only">Đang tải lời gợi ý. </span>{openedCards.length} lá đã lật
+                </p>
               </div>
             ) : (
               <>
                 <FollowUpResultBody result={completed.result} />
-                {completed.result.cards.length > 0 && !resultIncludesClarifier && clarification}
+                {completed.result.cards.length > 0 && clarification}
                 <div className="follow-up-result-actions">
                   <button className="button button-gold" type="button" onClick={continueConversation}>
                     Trò chuyện tiếp <span aria-hidden="true">→</span>

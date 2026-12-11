@@ -2,14 +2,14 @@ import { stepForConcern } from "@/features/reading/question-guidance";
 import type { QuestionConcern } from "@/features/reading/question-guidance";
 import { followUpHistoryAnswerLimit, followUpHistoryLimit, followUpQuestionLimit } from "@/lib/follow-up";
 import type { FollowUpTurn } from "@/lib/follow-up";
-import { isReadingSpread, topicLabels } from "@/lib/readings";
+import { isReadingSpread, maxClarifiers, topicLabels } from "@/lib/readings";
 import type { DrawnCard, ReadingTopic } from "@/lib/readings";
 import { apiError, fetchReading, isReadingId, publicDrawnCard, publicSpreadCards, readReadingRequest } from "../reading-api";
 import { geminiConfiguration, generateFollowUp } from "./gemini";
 
 export const runtime = "nodejs";
 
-const fields = ["readingId", "question", "history", "initialConcern", "focusedCardId", "clarifierShown", "consent"];
+const fields = ["readingId", "question", "history", "initialConcern", "focusedCardId", "clarifierShown", "clarifierCount", "consent"];
 const invalidMessage = "Nội dung hỏi tiếp chưa hợp lệ.";
 const unavailableMessage = "Tạm thời chưa lấy được gợi ý trả lời.";
 const callsByReading = new Map<string, number>();
@@ -69,9 +69,12 @@ export async function POST(request: Request) {
 
   const question = readText(payload.question, followUpQuestionLimit);
   const history = readHistory(payload.history);
+  const visibleCount = payload.clarifierCount === undefined ? (payload.clarifierShown ? 1 : 0) : payload.clarifierCount;
   const initialHint = typeof payload.initialConcern === "string"
     ? stepForConcern(payload.initialConcern as QuestionConcern) : undefined;
   if (!isReadingId(payload.readingId) || !question || !history || typeof payload.clarifierShown !== "boolean" ||
+      typeof visibleCount !== "number" || !Number.isInteger(visibleCount) || visibleCount < 0 ||
+      visibleCount > maxClarifiers || (visibleCount > 0) !== payload.clarifierShown ||
       (payload.initialConcern !== undefined && !initialHint) ||
       (payload.focusedCardId !== undefined &&
         (typeof payload.focusedCardId !== "string" || !/^[a-z0-9-]{1,48}$/.test(payload.focusedCardId)))) {
@@ -89,16 +92,21 @@ export async function POST(request: Request) {
     }
     if (!response.ok) throw new Error("Reading context unavailable");
 
-    const { topic, spread, cards, clarifier } = await response.json() as {
+    const { topic, spread, cards, clarifier, clarifiers } = await response.json() as {
       topic: ReadingTopic;
       spread: unknown;
       cards: unknown;
       clarifier: DrawnCard | null;
+      clarifiers?: DrawnCard[];
     };
     if (typeof topic !== "string" || !Object.hasOwn(topicLabels, topic) || !isReadingSpread(spread)) {
       throw new Error("Invalid reading context");
     }
     const spreadCards = publicSpreadCards(cards, spread);
+    const opened = clarifiers ?? (clarifier ? [clarifier] : []);
+    if (!Array.isArray(opened) || opened.length > Math.min(maxClarifiers, spreadCards.length) || opened.length < visibleCount) {
+      throw new Error("Invalid clarifiers");
+    }
 
     const retryAfter = allowCall(readingId);
     if (retryAfter) {
@@ -110,7 +118,7 @@ export async function POST(request: Request) {
         topic,
         spread,
         cards: spreadCards,
-        clarifier: payload.clarifierShown && clarifier ? publicDrawnCard(clarifier) : undefined,
+        clarifiers: opened.slice(0, visibleCount).map(publicDrawnCard),
         initialHint,
         focusedCardId: payload.focusedCardId,
         question: redact(question, config.key),

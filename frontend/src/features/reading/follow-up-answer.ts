@@ -38,7 +38,6 @@ export type FollowUpAnswer = {
   cardId?: string;
   clarification?: Clarification;
   context?: FollowUpContext;
-  clarifierNote?: CardNote;
 };
 
 const spreadOpenings = [
@@ -59,18 +58,21 @@ export function withGeneratedAnswer(
   original: FollowUpAnswer,
   generated: GeneratedFollowUp,
   reading: Reading,
-  clarifier?: DrawnCard,
+  clarifiers: DrawnCard[] = [],
 ): FollowUpAnswer {
   const explanation = generated.explanation?.length ? generated.explanation : original.explanation;
   return {
     ...original,
     reply: generated.opening,
     explanation: generated.cardNotes.length ? explanation : undefined,
-    cardNotes: generated.cardNotes.map((note, index) => noteForCard(reading.cards[index], note)),
+    cardNotes: [
+      ...generated.cardNotes.map((note, index) => noteForCard(reading.cards[index], note)),
+      ...(generated.clarifierNotes ?? (generated.clarifierNote ? [generated.clarifierNote] : []))
+        .slice(0, clarifiers.length).map((note, index) => noteForCard(clarifiers[index], note)),
+    ],
     connection: generated.synthesis || undefined,
     steps: generated.steps,
     reflection: generated.nextQuestion || undefined,
-    clarifierNote: clarifier && generated.clarifierNote ? noteForCard(clarifier, generated.clarifierNote) : undefined,
   };
 }
 
@@ -103,10 +105,9 @@ function referencedCard(
   cards: Reading["cards"],
   selected: DrawnCard | null,
   previousCardId?: string,
-  clarifier?: DrawnCard,
+  clarifiers: DrawnCard[] = [],
 ) {
-  if (clarifier && /\bla (?:bai )?(?:lam ro|bo sung)\b/.test(question)) return clarifier;
-  const available = clarifier ? [...cards, clarifier] : cards;
+  const available = [...cards, ...clarifiers];
   const words = " " + question + " ";
   const named = available.find((card) => [card.nameVi, card.id].some((value) => {
     const name = normalizeQuestion(value);
@@ -114,6 +115,11 @@ function referencedCard(
       || words.includes(" la " + name + " ") || words.includes(" la bai " + name + " ");
   }));
   if (named) return named;
+  if (clarifiers.length && /\bla (?:bai )?(?:lam ro|bo sung)\b/.test(question)) {
+    const ordinal = question.replace(/\bla (?:bai )?(?:lam ro|bo sung)\b/, "la");
+    const index = cardPositions.findIndex((pattern) => pattern.test(ordinal));
+    return index === -1 ? clarifiers.at(-1) : clarifiers[index];
+  }
 
   const index = cardPositions.findIndex((pattern) => pattern.test(question));
   if (index !== -1) return available[index];
@@ -127,9 +133,9 @@ function referencedCard(
   if (/\bla (?:bai )?(?:do|ay|vua noi)\b/.test(question)) {
     return available.find(({ id }) => id === previousCardId);
   }
-  const refersToSelection = /\bla (?:bai )?(?:nay|dang xem|vua lat)\b/.test(question)
-    && !/\b(?:2|3|4|hai|ba|bon|cac) la\b/.test(question);
-  return refersToSelection ? selected : null;
+  const refersToSelection = /\bla (?:bai )?(?:nay|dang xem|vua (?:lat|boc|rut)|moi (?:boc|rut))\b/.test(question)
+    && !/\b(?:2|3|4|hai|ba|bon|cac|nhung) la\b/.test(question);
+  return refersToSelection ? (clarifiers.at(-1) ?? selected) : null;
 }
 
 function openingLine(concern: QuestionConcern | undefined, topic: Reading["topic"]) {
@@ -281,7 +287,7 @@ export function answerFollowUp(
   initialConcern?: QuestionConcern,
   selected: DrawnCard | null = null,
   previous?: FollowUpAnswer,
-  clarifier?: DrawnCard,
+  clarifiers: DrawnCard[] = [],
 ): FollowUpAnswer {
   const normalized = normalizeQuestion(question)
     .replace(/\b(?:ko|k|hok|hong)(?= (?:biet|ro|hieu|rep|tra loi|phan hoi|nhan tin)\b)/g, "khong");
@@ -298,7 +304,7 @@ export function answerFollowUp(
     };
   }
 
-  const card = referencedCard(normalized, reading.cards, selected, previous?.cardId, clarifier);
+  const card = referencedCard(normalized, reading.cards, selected, previous?.cardId, clarifiers);
   const concern = identifyQuestionConcern(question);
   const context = concern && !["conversation", "decision", "uncertainty", "overwhelm"].includes(concern)
     ? concern

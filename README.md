@@ -7,12 +7,14 @@ Dùng thử tại [Lá & Trăng trên Render](https://la-va-trang.onrender.com/)
 ## Trải nghiệm
 
 - **Rút 3 lá** bắt đầu lượt Tổng quan theo ba vị trí Quá khứ, Hiện tại và Tương lai.
+- **Nhạc nền** tự phát khi mở trang. Nếu trình duyệt yêu cầu tương tác, nhạc bắt đầu sau lần bấm hoặc chạm đầu tiên. Nút ở đầu trang cho phép tạm dừng và phát tiếp. Lựa chọn tạm dừng được giữ trong tab, và nhạc đang phát tiếp tục qua các bước của lượt trải.
 - **Chọn kiểu trải bài** có ba lựa chọn: **Một lá** gợi điều cần để ý, **Ba lá** đọc theo ba vị trí của chủ đề, **Nhịp tuần** đọc chủ đề của tuần, cơ hội, thử thách và điều nên ưu tiên.
 - **Mình có một câu hỏi** cho phép chọn kiểu trải và chủ đề Tổng quan, Tình cảm hoặc Công việc. Trình duyệt nhận diện mối băn khoăn để điều chỉnh gợi ý và xóa câu hỏi gốc khi bắt đầu trải.
 - Hệ thống chia sẵn các lá úp vào đúng vị trí. Chọn trực tiếp lá muốn lật hoặc dùng nút lật lần lượt hay **Lật tất cả**. Bàn bài và tổng kết hiển thị thứ tự lật bên cạnh thông tin từng lá. Khi lật xong, màn tổng kết hiện ảnh và lời giải theo vị trí trải bài. Các bước chuyển bằng hiệu ứng lật thẻ. Với tùy chọn giảm chuyển động của hệ điều hành, trang đổi màn ngay.
 - Phần **Trải bài** kết nối các lá với mối băn khoăn của người xem. Nút **Xem lại** mở lại đúng những lá đã rút.
 - Trên màn hình nhỏ, nút lật nằm sát bàn bài. Tổng kết và câu trả lời đặt ảnh cạnh tên lá, với lời giải trải hết chiều ngang bên dưới.
-- **Hỏi tiếp về lượt trải** mở ô nhập câu hỏi. **Xem câu trả lời** mở kết quả trong cùng tab. Trong lúc chờ, các lá vừa rút lật qua lại lệch nhịp. Nếu bật giảm chuyển động, các lá đứng yên. Bên dưới lời gợi ý, mục **Hiểu rõ hơn chuyện của bạn** giải thích điều đang vướng bằng từ ngữ đời thường. Ảnh từng lá hiện bên cạnh lời giải. **Trò chuyện tiếp** đưa bạn về ô hỏi và giữ mạch trao đổi. Với câu hỏi cụ thể, khách có thể rút thêm một **lá làm rõ**. Trang dùng gợi ý có sẵn trên thiết bị khi dịch vụ trả lời chưa được cấu hình hoặc không phản hồi.
+- **Hỏi tiếp về lượt trải** mở ô nhập câu hỏi. **Xem câu trả lời** mở kết quả trong cùng tab. Trong lúc chờ, màn hình hiển thị số lá đã lật và lần lượt lật từng lá của lượt này, gồm cả các lá làm rõ. Khi bật giảm chuyển động, các lá hiện mặt trước theo đúng chiều đã rút. Bên dưới lời gợi ý, mục **Hiểu rõ hơn chuyện của bạn** giải thích điều đang vướng bằng từ ngữ đời thường. Ảnh từng lá hiện bên cạnh lời giải. **Trò chuyện tiếp** đưa bạn về ô hỏi và giữ mạch trao đổi. Trang dùng gợi ý có sẵn trên thiết bị khi dịch vụ trả lời chưa được cấu hình hoặc không phản hồi.
+- Nhắn **“Mình muốn bốc thêm hai lá”** để xem bộ bài tráo rồi xòe năm vị trí úp. Khi chọn đủ, các lá lật ra và giữ mặt trước hai giây trước khi mở lời giải. Kiểu **Một lá** cho bốc thêm một lá, **Ba lá** và **Nhịp tuần** cho bốc thêm tối đa ba lá mỗi lượt. Khi yêu cầu vượt phần còn lại, trang báo số lá còn bốc được. Với lệnh bốc thêm, lịch sử hỏi đáp chỉ ghi số lá yêu cầu, tên và chiều những lá đã mở.
 
 ### Đường dẫn của lượt trải
 
@@ -66,11 +68,15 @@ Dockerfile ở thư mục gốc đóng gói Next.js và Spring Boot thành một
 
 Trên Render, dùng môi trường Docker và đường dẫn kiểm tra sức khỏe `/`. Đặt `GEMINI_API_KEY` trong mục **Environment** của web service. Docker build dùng các tệp mã nguồn được liệt kê trong `.dockerignore`. Khóa được nạp vào Next.js khi service chạy. [Triển khai web service trên Render](https://render.com/docs/web-services)
 
+Render Free cho web service ngủ sau 15 phút không có truy cập. Lượt truy cập kế tiếp đánh thức dịch vụ. Vì Spring Boot giữ lượt trải trong RAM, khi tiến trình được khởi động lại, khách cần bắt đầu lượt mới để bốc thêm lá. [Giới hạn Render Free](https://render.com/docs/free)
+
+Với bản dùng thử cần chạy liên tục, Northflank Sandbox có dịch vụ Docker miễn phí luôn bật và yêu cầu phương thức thanh toán để xác minh. Có thể dùng Dockerfile ở thư mục gốc, một instance, cổng HTTP công khai `10000` và đặt `GEMINI_API_KEY` trong biến môi trường lúc chạy. Northflank xếp Sandbox vào gói thử nghiệm. Chi phí sử dụng API Gemini phụ thuộc vào gói của khóa. [Northflank Sandbox](https://northflank.com/pricing) · [Phạm vi gói miễn phí](https://northflank.com/docs/v1/application/billing/pricing-on-northflank) · [Giá Gemini API](https://ai.google.dev/gemini-api/docs/pricing)
+
 ## API và bộ bài
 
 `POST /api/readings` nhận `topic` (`GENERAL`, `LOVE` hoặc `WORK`) và `spread` tùy chọn (`ONE`, `THREE` hoặc `WEEKLY`). Nếu thiếu `spread`, API dùng `THREE`. API trả về `readingId`, `topic`, `spread`, 1, 3 hoặc 4 `cards` theo thứ tự vị trí, `summary` và `guidance`. Lượt `THREE` có thêm `guidanceParts` để trình duyệt điều chỉnh gợi ý theo mối băn khoăn của người xem. Mỗi lá có `id`, `nameVi`, `position`, `orientation`, `imagePath`, `interpretation` và `followUp` với hai trường `focus` và `movingOn` theo chiều đã rút. Chủ đề hoặc kiểu trải sai nhận HTTP 400 với mã `INVALID_TOPIC` hoặc `INVALID_SPREAD`. JSON sai hoặc chứa trường ngoài hợp đồng nhận HTTP 400 với mã `INVALID_REQUEST`. Phản hồi thành công và lỗi dữ liệu đặt `Cache-Control: no-store`.
 
-`POST /api/readings/clarifier` nhận `readingId` và trả về `{ readingId, card }`. Spring Boot dành lá kế tiếp từ cùng bộ bài đã xáo và trả lại đúng lá đó nếu thử lại. Mã lượt nằm trong bộ nhớ tiến trình và có hiệu lực rút thêm tối đa hai giờ. Khi lượt trải đã hết hiệu lực hoặc Spring Boot đã khởi động lại, API trả HTTP 404 với mã `READING_EXPIRED`.
+`POST /api/readings/clarifier` nhận `readingId` và `slots` gồm các vị trí đã chọn từ 1 đến 5, theo thứ tự cộng dồn. Spring Boot giữ năm lá từ phần còn lại của chính bộ bài đã xáo. Phản hồi `{ readingId, cards }` chỉ chứa các lá khách đã chọn. Gửi lại cùng lựa chọn sẽ nhận đúng các lá và chiều cũ. Chọn vượt hạn mức nhận HTTP 409 với mã `CLARIFIER_LIMIT`. Đổi một vị trí đã mở nhận HTTP 409 với mã `CLARIFIER_SELECTION`. Client cũ gửi riêng `readingId` vẫn nhận `{ readingId, card }` cho lá làm rõ đầu tiên. Mã lượt nằm trong bộ nhớ tiến trình và có hiệu lực tối đa hai giờ. Khi hết hạn hoặc sau khi Spring Boot khởi động lại, API trả HTTP 404 với mã `READING_EXPIRED`.
 
 `POST /api/readings/follow-up` của Next.js nhận mã lượt, câu hỏi, bối cảnh hỏi đáp gần đây và trường `consent: true` khi khách gửi biểu mẫu. Next.js lấy các lá của lượt từ Spring Boot, rồi gọi Gemini bằng khóa máy chủ. API trả lời tiếng Việt gồm mở đầu, các đoạn giải thích tình huống trong `explanation` khi phù hợp, diễn giải từng lá, phần tổng hợp, các bước có thể thử và một câu tiếp nối khi cần. Nếu gọi Gemini thất bại, giao diện hiện lời gợi ý biên soạn.
 
@@ -124,13 +130,17 @@ Từ `frontend`, chạy `npm.cmd ci`, sau đó chạy `npm.cmd run typecheck`, `
 
 Mở Network trong Chromium và đi qua cả ba kiểu trải trên mobile và desktop. Bấm đúp nút rút tạo một POST với `topic` và `spread` nếu dùng kiểu khác Ba lá. Thử lật từ phải sang trái và chọn lại lá đã mở. Đối chiếu từng lá với phản hồi của Spring Boot, kiểm tra thứ tự lật và xác nhận vẫn chỉ có một POST rút bài. Thử nút lật lần lượt và **Lật tất cả**. Dùng nút Quay lại, Tiến tới và **Xem lại** từ `/tong-ket` để kiểm tra bàn giữ đúng các lá và thứ tự lật. Thử Enter hoặc Space và chế độ giảm chuyển động. Khi kết thúc rồi rút lại, kiểm tra lượt mới có `readingId` khác và câu hỏi trống.
 
-Khi chạy thiếu khóa API, sau khi lật đủ ba lá, thử tâm sự “Mình vẫn nhớ người ấy quá”, rồi trả lời “mỗi ngày” và “vào buổi tối”. Lời gợi ý bám vào chi tiết mới và đúng chiều của ba lá đã lật. Hỏi “Tối nay mình nên làm gì khi lại muốn nhắn cho người ấy?” để kiểm tra tùy chọn **Rút 1 lá làm rõ**. Network chỉ có thêm một POST với mã lượt trải sau khi bấm rút thêm. Lá làm rõ có mã khác ba lá ban đầu và có thể được hỏi lại trong cùng lượt.
+Khi chạy thiếu khóa API, sau khi lật đủ ba lá, thử tâm sự “Mình vẫn nhớ người ấy quá”, rồi trả lời “mỗi ngày” và “vào buổi tối”. Hỏi “Tối nay mình nên làm gì khi lại muốn nhắn cho người ấy?” để kiểm tra tùy chọn **Rút 1 lá làm rõ**. Cũng có thể nhắn “Bốc thêm hai lá”, chọn hai vị trí rồi đối chiếu ảnh và tên lá với phản hồi. Network có một POST với mã lượt và vị trí khi đã chọn đủ. Sau đó thử yêu cầu hai lá nữa. Trang sẽ báo còn một lá và cho phép hỏi tiếp.
 
 Khi có khóa API, kiểm tra Network lúc nhập câu hỏi và lúc bấm **Xem câu trả lời**. Trình duyệt chỉ gửi câu hỏi tới `/api/readings/follow-up` trên cùng origin khi gửi biểu mẫu. Kết quả hiện trong cùng tab. Đối chiếu hình, chiều và lời giải từng lá rồi bấm **Trò chuyện tiếp** để thử gửi câu hỏi thứ hai trong cùng lượt. Nếu xử lý lỗi hoặc hết thời gian chờ, trang dùng gợi ý có sẵn.
 
 Dùng phản hồi mô phỏng có độ trễ để kiểm tra các lá lật lệch nhịp trong lúc chờ. Bật chế độ giảm chuyển động để kiểm tra các lá đứng yên. Ở cả hai chế độ, phần chờ nhường chỗ cho lời giải khi có phản hồi.
 
 Dừng Spring Boot để kiểm tra trạng thái lỗi. Sau khi chạy lại backend, bấm **Thử lại** để tiếp tục với cùng chủ đề và kiểu trải.
+
+## Nhạc nền
+
+**Crickets** của SpringySpringo là bản piano ambient lấy cảm hứng từ Minecraft. Website phát trực tiếp tệp MP3 128 kb/s tại `frontend/public/audio/crickets.mp3`. [Trang phát hành](https://opengameart.org/content/crickets-general-calm-ambient-music) · [Giấy phép CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 
 ## Hình minh họa
 

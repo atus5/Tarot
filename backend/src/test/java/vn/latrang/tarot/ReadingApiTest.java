@@ -1,6 +1,7 @@
 package vn.latrang.tarot;
 
 import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.JsonNode;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -16,6 +17,7 @@ import vn.latrang.tarot.deck.TarotDeck;
 import vn.latrang.tarot.reading.ReadingTopic;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.UUID;
 
@@ -198,6 +200,51 @@ class ReadingApiTest {
         var retry = api.perform(post("/api/readings/clarifier").contentType(MediaType.APPLICATION_JSON).content(request))
                 .andExpect(status().isOk()).andReturn().getResponse();
         assertThat(mapper.readTree(retry.getContentAsByteArray())).isEqualTo(mapper.readTree(result.getContentAsByteArray()));
+    }
+
+    @Test
+    void picksSeveralSlotsInOrderAndRetriesWithoutSpendingAgain() throws Exception {
+        var start = api.perform(post("/api/readings").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"topic\":\"GENERAL\"}")).andReturn().getResponse();
+        var reading = mapper.readTree(start.getContentAsByteArray());
+        var id = reading.get("readingId").asText();
+        var first = pickSlots(id, "[5]", 200).get("cards").get(0);
+        var batch = pickSlots(id, "[5,1,4]", 200).get("cards");
+        assertThat(batch).hasSize(3);
+        assertThat(batch.get(0)).isEqualTo(first);
+        assertThat(pickSlots(id, "[5,1,4]", 200).get("cards")).isEqualTo(batch);
+        assertThat(pickSlots(id, "[5]", 200).get("cards").get(0)).isEqualTo(first);
+        assertThat(pickSlots(id, "[5,2,4]", 409).get("code").asText()).isEqualTo("CLARIFIER_SELECTION");
+        assertThat(pickSlots(id, "[5,1,4,3]", 409).get("code").asText()).isEqualTo("CLARIFIER_LIMIT");
+
+        var ids = new HashSet<String>();
+        reading.get("cards").forEach(card -> ids.add(card.get("id").asText()));
+        batch.forEach(card -> assertThat(ids.add(card.get("id").asText())).isTrue());
+        var context = api.perform(post("/api/readings/context").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"readingId\":\"" + id + "\"}")).andReturn().getResponse();
+        assertThat(mapper.readTree(context.getContentAsByteArray()).get("clarifiers")).isEqualTo(batch);
+    }
+
+    @Test
+    void singleCardSpreadHasOneExtraAndRejectsInvalidPositionsBeforeOpeningAny() throws Exception {
+        var start = api.perform(post("/api/readings").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"topic\":\"WORK\",\"spread\":\"ONE\"}")).andReturn().getResponse();
+        var id = mapper.readTree(start.getContentAsByteArray()).get("readingId").asText();
+        for (var invalid : List.of("[]", "[0]", "[6]", "[1,1]", "[2.5]", "[\"2\"]", "[null]")) {
+            pickSlots(id, invalid, 400);
+        }
+        pickSlots(id, "[2,3]", 409);
+        assertThat(pickSlots(id, "[4]", 200).get("cards")).hasSize(1);
+        pickSlots(id, "[4,2]", 409);
+        pickSlots(id, "[1]", 409);
+    }
+
+    private JsonNode pickSlots(String id, String slots, int expected) throws Exception {
+        var result = api.perform(post("/api/readings/clarifier").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"readingId\":\"" + id + "\",\"slots\":" + slots + "}"))
+                .andExpect(status().is(expected)).andExpect(header().string(HttpHeaders.CACHE_CONTROL, "no-store"))
+                .andReturn().getResponse();
+        return mapper.readTree(result.getContentAsByteArray());
     }
 
     @Test

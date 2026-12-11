@@ -18,7 +18,8 @@ public record ReadingResponse(
 
     public record CardFollowUp(String focus, String movingOn) {}
 
-    public record ReadingContext(ReadingTopic topic, ReadingSpread spread, List<DrawnCard> cards, DrawnCard clarifier) {}
+    public record ReadingContext(ReadingTopic topic, ReadingSpread spread, List<DrawnCard> cards,
+                                 DrawnCard clarifier, List<DrawnCard> clarifiers) {}
 
     public record DrawnCard(
             String id,

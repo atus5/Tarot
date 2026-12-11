@@ -7,7 +7,9 @@ import "@fontsource/be-vietnam-pro/600.css";
 import "@fontsource/playfair-display/500.css";
 import "@fontsource/playfair-display/500-italic.css";
 import "./globals.css";
-import "./home-christmas.css";
+import "./christmas.css";
+import { ChristmasSnowfall } from "./christmas-snowfall";
+import { ThemeMusic } from "./theme-music";
 
 export const metadata: Metadata = {
   title: {
@@ -19,9 +21,11 @@ export const metadata: Metadata = {
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   await connection();
+
   return (
     <html lang="vi">
-      <body className="flex min-h-dvh flex-col">
+      <body className="christmas-theme flex min-h-dvh flex-col">
+        <ChristmasSnowfall />
         <a className="skip-link" href="#noi-dung">Đến nội dung chính</a>
         <header className="site-header">
           <div className="site-header-inner flex items-center justify-between">
@@ -30,7 +34,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
               <span className="brand-mark" aria-hidden="true"><span>✦</span></span>
               Lá &amp; Trăng
             </a>
-            <span aria-hidden="true" className="header-star">✧</span>
+            <ThemeMusic src="/audio/crickets.mp3" />
           </div>
         </header>
         {children}

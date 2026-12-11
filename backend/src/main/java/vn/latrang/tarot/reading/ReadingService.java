@@ -22,6 +22,8 @@ import java.util.concurrent.ThreadLocalRandom;
 
 @Service
 public class ReadingService {
+    static final int FAN_SIZE = 5;
+    static final int MAX_CLARIFIERS = 3;
     private static final long READING_TTL = Duration.ofHours(2).toNanos();
     private static final int RECENT_READING_LIMIT = 8192;
 
@@ -65,31 +67,42 @@ public class ReadingService {
                             cards.get(2).nameVi(), guidance.get(2).focus(), action, cards.getLast().nameVi());
         };
         var readingId = UUID.randomUUID();
-        var clarifierDirection = random.nextBoolean() ? Orientation.UPRIGHT : Orientation.REVERSED;
-        var nextCard = shuffled.get(cards.size());
-        var nextMeaning = nextCard.meanings().get(clarifierDirection);
-        var clarifier = describe(nextCard, "Lá làm rõ", clarifierDirection, nextMeaning, nextMeaning.takeaway());
         var reading = new ReadingResponse(readingId, topic, spread, List.copyOf(cards), String.join("\n\n", takeaways),
                 paragraph, parts);
-        rememberReading(reading, clarifier);
+        rememberReading(reading, List.copyOf(shuffled.subList(cards.size(), cards.size() + FAN_SIZE)));
         return reading;
     }
 
-    public synchronized Optional<ClarifierResponse> clarify(UUID readingId) {
+    public synchronized Optional<List<DrawnCard>> clarify(UUID readingId, List<Integer> selection) {
         var recent = findRecentReading(readingId);
         if (recent == null) return Optional.empty();
-        if (!recent.clarifierOpened()) {
-            recentReadings.put(readingId, new RecentReading(recent.reading(), recent.clarifier(), recent.drawnAt(), true));
+        var opened = recent.opened();
+        var previous = List.copyOf(opened.keySet());
+        // Older clients ask for the first clarifier with only a reading ID.
+        var slots = selection == null ? List.of(previous.isEmpty() ? 1 : previous.getFirst()) : selection;
+        if (slots.size() > Math.min(MAX_CLARIFIERS, recent.reading().cards().size())) throw new ClarifierLimit();
+        int common = Math.min(previous.size(), slots.size());
+        if (!previous.subList(0, common).equals(slots.subList(0, common))) throw new DifferentSelection();
+        for (int index = previous.size(); index < slots.size(); index++) {
+            var slot = slots.get(index);
+            var card = recent.fan().get(slot - 1);
+            var orientation = ThreadLocalRandom.current().nextBoolean() ? Orientation.UPRIGHT : Orientation.REVERSED;
+            var meaning = card.meanings().get(orientation);
+            opened.put(slot, describe(card, "Lá làm rõ", orientation, meaning, meaning.takeaway()));
         }
-        return Optional.of(new ClarifierResponse(readingId, recent.clarifier()));
+        return Optional.of(slots.stream().map(opened::get).toList());
     }
+
+    static class ClarifierLimit extends RuntimeException {}
+    static class DifferentSelection extends RuntimeException {}
 
     public synchronized Optional<ReadingContext> context(UUID readingId) {
         var recent = findRecentReading(readingId);
         if (recent == null) return Optional.empty();
         var reading = recent.reading();
+        var opened = List.copyOf(recent.opened().values());
         return Optional.of(new ReadingContext(reading.topic(), reading.spread(), reading.cards(),
-                recent.clarifierOpened() ? recent.clarifier() : null));
+                opened.isEmpty() ? null : opened.getFirst(), opened));
     }
 
     private static DrawnCard describe(TarotCard card, String position, Orientation orientation,
@@ -100,14 +113,13 @@ public class ReadingService {
                 new CardFollowUp(guidance.focus(), guidance.movingOn()));
     }
 
-    private synchronized void rememberReading(ReadingResponse reading, DrawnCard clarifier) {
+    private synchronized void rememberReading(ReadingResponse reading, List<TarotCard> fan) {
         var now = System.nanoTime();
         while (!recentReadings.isEmpty() && (recentReadings.size() >= RECENT_READING_LIMIT
                 || recentReadings.firstEntry().getValue().expiredAt(now))) {
             recentReadings.pollFirstEntry();
         }
-        // Keep the next card from this shuffle so retries return the same result.
-        recentReadings.put(reading.readingId(), new RecentReading(reading, clarifier, now, false));
+        recentReadings.put(reading.readingId(), new RecentReading(reading, fan, now, new LinkedHashMap<>()));
     }
 
     private RecentReading findRecentReading(UUID readingId) {
@@ -119,7 +131,8 @@ public class ReadingService {
         return recent;
     }
 
-    private record RecentReading(ReadingResponse reading, DrawnCard clarifier, long drawnAt, boolean clarifierOpened) {
+    private record RecentReading(ReadingResponse reading, List<TarotCard> fan, long drawnAt,
+                                 LinkedHashMap<Integer, DrawnCard> opened) {
         boolean expiredAt(long now) {
             return now - drawnAt >= READING_TTL;
         }

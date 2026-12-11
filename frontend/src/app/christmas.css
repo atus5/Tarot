@@ -1,0 +1,486 @@
+.christmas-theme {
+  --background: #132738;
+  --text: #edf3f5;
+  --muted: #c8d9e7;
+  --gold: #e0c590;
+  --line: #92acc779;
+  --noel-ice: #badbea;
+  --noel-glass: #19344dd4;
+  --noel-panel: #162c42c7;
+  --noel-panel-hover: #294760;
+  --noel-rim: #9bbfda87;
+  --noel-sheen: inset 0 1px 0 #e8f5ff26;
+  isolation: isolate;
+  color-scheme: dark;
+  background: var(--background);
+}
+
+.christmas-theme::before {
+  --noel-lake-veil: linear-gradient(180deg, #13273814, #13273838 60%, var(--background));
+  --noel-lake-shade: radial-gradient(
+    ellipse var(--noel-shade-width, 62%) 58% at 50% 44%,
+    #101f32b8 28%, #101f3299 66%, transparent
+  );
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background:
+    var(--noel-lake-veil),
+    var(--noel-lake-shade),
+    url("/art/noel-blue-ice-lake.webp") var(--noel-lake-position, center top) / cover no-repeat;
+  content: "";
+  pointer-events: none;
+}
+
+.christmas-theme:has(.home-christmas) {
+  position: relative;
+}
+
+.christmas-theme:has(.home-christmas)::before {
+  --noel-lake-veil: linear-gradient(180deg, #1327382b, transparent 62%, var(--background));
+  --noel-lake-shade: linear-gradient(95deg, #102437c2, #14294085 39%, #14294026 67%, transparent);
+  position: absolute;
+  inset: 0 0 auto;
+  block-size: clamp(43rem, 60vw, 67rem);
+}
+
+.christmas-theme .site-header {
+  background: #152a3dc2;
+}
+
+.christmas-theme :is(.site-header, .follow-up-compose-heading) .brand-mark {
+  border-color: #8eacc58f;
+  background: #1d374d;
+}
+
+.christmas-theme :focus-visible {
+  outline-color: var(--gold);
+}
+
+.home-christmas .hero-text {
+  --hero-ink: var(--text);
+  --hero-gold: var(--gold);
+  z-index: 2;
+}
+
+.home-christmas .hero-text::before {
+  background: radial-gradient(ellipse closest-side, #8ca8c42b, transparent);
+}
+
+.home-christmas .hero-eyebrow {
+  flex-wrap: wrap;
+  color: var(--noel-ice);
+}
+
+.home-christmas .hero-eyebrow::before {
+  background: var(--gold);
+}
+
+.hero-season {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  border-inline-start: 1px solid var(--line);
+  padding-inline-start: 0.65rem;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+}
+
+.noel-pixel-flake {
+  display: inline-block;
+  flex: none;
+  inline-size: 0.72rem;
+  aspect-ratio: 1;
+  background: currentColor;
+  clip-path: polygon(
+    40% 0, 60% 0, 60% 20%, 80% 20%, 80% 40%, 100% 40%,
+    100% 60%, 80% 60%, 80% 80%, 60% 80%, 60% 100%, 40% 100%,
+    40% 80%, 20% 80%, 20% 60%, 0 60%, 0 40%, 20% 40%, 20% 20%, 40% 20%
+  );
+}
+
+.home-christmas .hero-celestial {
+  color: var(--gold);
+}
+
+.home-christmas .hero-description {
+  color: var(--muted);
+}
+
+.home-christmas .hero-actions .button {
+  gap: 0.65rem;
+  border-radius: 999px;
+  padding-inline: 1.4rem;
+  backdrop-filter: blur(6px);
+}
+
+.home-christmas .hero-actions .button-gold {
+  border-color: #d9effbc9;
+  background: linear-gradient(130deg, #cce8efe8, #a6cde3d9 60%, #95b5d6db);
+  box-shadow: inset 0 1px 0 #f0fbffa3, 0 0.3rem 0.9rem #0a1d3480;
+  color: #102e46;
+}
+
+.home-draw-icon {
+  display: grid;
+  width: 0.86rem;
+  height: 1.13rem;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 0.17rem;
+  box-shadow: -2px 2px #accfe1, -3px 3px currentColor;
+  transform: rotate(8deg);
+  font-size: 0.65rem;
+  line-height: 1;
+}
+
+.home-question-icon {
+  display: grid;
+  width: 1.12rem;
+  height: 0.88rem;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 0.42rem 0.42rem 0.42rem 0.08rem;
+  color: var(--noel-ice);
+}
+
+.home-question-icon::before {
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: -4px 0 currentColor, 4px 0 currentColor;
+  content: "";
+}
+
+.christmas-theme .theme-music-toggle,
+.christmas-theme .button-outline:where(:not([aria-disabled="true"], :disabled)) {
+  border-color: var(--noel-rim);
+  background: linear-gradient(145deg, #6285ab38, transparent 75%), var(--noel-glass);
+  box-shadow: var(--noel-sheen), 0 0.25rem 0.75rem #081a303d;
+  color: var(--text);
+}
+
+.christmas-theme .theme-music-toggle > span {
+  color: var(--noel-ice);
+}
+
+.christmas-theme .theme-music-toggle[aria-pressed="true"] {
+  border-color: #a7c9e1;
+  background-color: #375b77;
+}
+
+.christmas-theme .theme-music-toggle[aria-pressed="true"] > span {
+  color: var(--gold);
+}
+
+.home-christmas .deck-frame {
+  border-color: #496880;
+  border-radius: 1.05rem;
+  background: linear-gradient(154deg, #416078, #293e53 72%);
+  box-shadow: 0 1.15rem 2.9rem #0c1b2a7d;
+}
+
+.home-christmas .deck-frame::after {
+  border-color: #95b6ce7a;
+}
+
+.home-christmas .deck-card {
+  top: 49%;
+  width: 23%;
+}
+
+.home-christmas .deck-card-art {
+  filter: drop-shadow(0 0.5rem 0.55rem #24364b66);
+}
+
+.noel-pet {
+  --pet-duration: 22s;
+  --pet-delay: -5.5s;
+  position: absolute;
+  z-index: 4;
+  inset-block-start: 88%;
+  inset-inline-start: 50%;
+  width: clamp(2.05rem, 10%, 4.25rem);
+  transform: translate(-50%, -96%);
+  transform-origin: 50% 96%;
+  pointer-events: none;
+}
+
+.noel-pet-facing::before {
+  position: absolute;
+  inset-inline: 12%;
+  inset-block-end: -1%;
+  height: 10%;
+  border-radius: 50%;
+  background: #243d4e59;
+  content: "";
+}
+
+.noel-pet-facing,
+.noel-pet-art {
+  position: relative;
+  display: block;
+  transform-origin: 50% 96%;
+}
+
+.noel-pet-art {
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+@supports (offset-path: ellipse(35% 24% at 50% 64%)) {
+  .noel-pet {
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    transform: none;
+    offset-path: ellipse(35% 24% at 50% 64%);
+    offset-distance: 25%;
+    offset-rotate: 0deg;
+    offset-anchor: 50% 96%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .noel-pet {
+      animation: noel-pet-walk var(--pet-duration) linear var(--pet-delay) infinite;
+    }
+
+    .noel-pet-facing {
+      animation: noel-pet-turn var(--pet-duration) step-end var(--pet-delay) infinite,
+        noel-pet-depth var(--pet-duration) linear var(--pet-delay) infinite;
+    }
+
+    .noel-pet-art {
+      animation: noel-pet-step 540ms step-end infinite;
+    }
+  }
+}
+
+@keyframes noel-pet-walk {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+  0%, 48%, 100% { z-index: 4; }
+  52%, 96% { z-index: 0; }
+}
+
+@keyframes noel-pet-turn {
+  from { transform: scaleX(-1); }
+  50%, to { transform: scaleX(1); }
+}
+
+@keyframes noel-pet-depth {
+  0%, 50%, 100% { scale: 0.88; }
+  25% { scale: 1.04; }
+  75% { scale: 0.76; }
+}
+
+@keyframes noel-pet-step {
+  0%, 100% { transform: rotate(-3deg); }
+  25% { transform: translateY(-5%) rotate(-1deg); }
+  50% { transform: rotate(3deg); }
+  75% { transform: translateY(-5%) rotate(1deg); }
+}
+
+.home-christmas .home-spread-option {
+  --lake-position: 50%;
+  border-color: #7796b280;
+  background:
+    linear-gradient(18deg, #102234 8%, #142c43f2 42%, #1d36549e 72%, #29446540),
+    url("/art/noel-blue-ice-lake.webp") var(--lake-position) 58% / 285% auto no-repeat,
+    var(--background);
+  box-shadow: var(--noel-sheen), 0 0.4rem 1rem #07172742;
+}
+
+.home-christmas .home-spread-option:first-child {
+  --lake-position: 0%;
+}
+
+.home-christmas .home-spread-option:last-child {
+  --lake-position: 100%;
+}
+
+.home-christmas .home-spread-count {
+  border-color: #b3cee255;
+  background: var(--noel-glass);
+  color: #d0e5f3;
+}
+
+.home-christmas .home-spread-description {
+  border-color: #a7c3d832;
+  color: #d6e4ee;
+}
+
+.home-christmas .home-spread-option:focus-visible {
+  border-color: var(--noel-ice);
+}
+
+.christmas-theme .reading-surface {
+  border-color: var(--noel-rim);
+  background: linear-gradient(145deg, #233c55f2, #152a3ff7);
+  box-shadow: var(--noel-sheen), 0 0.8rem 2rem #0b1d2d69;
+}
+
+.christmas-theme .reading-question-input {
+  border-color: var(--noel-rim);
+  background: #112437;
+}
+
+.christmas-theme .reading-question-input::placeholder {
+  color: #a6b9cb;
+}
+
+.christmas-theme :is(.reading-summary-card, .follow-up-result-card, .follow-up-result-explanation,
+  .follow-up-spread-card, .follow-up-starter) {
+  background: var(--noel-panel);
+}
+
+.christmas-theme :is(.reading-summary-art, .follow-up-result-art) {
+  background: var(--background);
+}
+
+.christmas-theme .reveal-tag {
+  background: #1c3650;
+}
+
+.christmas-theme .reveal-tag[data-open="true"] {
+  background: var(--background);
+}
+
+.christmas-theme .button:is(:disabled, [aria-disabled="true"]) {
+  background: #243b50;
+}
+
+.christmas-snowfall {
+  display: none;
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.christmas-flake {
+  position: absolute;
+  inset-block-start: -2rem;
+  inset-inline-start: var(--snow-left);
+  inline-size: var(--snow-size);
+  aspect-ratio: 1;
+  background: #a9c8e0;
+}
+
+.christmas-flake.noel-pixel-flake {
+  background: #d6e7f4;
+}
+
+@media (max-width: 899px) {
+  .christmas-theme::before {
+    --noel-shade-width: 115%;
+    --noel-lake-position: 81% -1.25rem;
+  }
+
+  .christmas-theme:has(.home-christmas)::before {
+    --noel-lake-veil: linear-gradient(180deg, #13273838, #13273fa6 18% 58%, transparent 82%, var(--background));
+    --noel-lake-position: 70% top;
+    block-size: clamp(45rem, 110vw, 63rem);
+  }
+}
+
+@media (max-width: 459px) {
+  .home-christmas .hero-eyebrow {
+    gap: 0.5rem;
+    padding-inline-end: 1.8rem;
+    font-size: 0.67rem;
+    letter-spacing: 0.12em;
+  }
+
+  .home-christmas .hero-eyebrow::before {
+    width: 1rem;
+  }
+
+  .hero-season {
+    padding-inline-start: 0.5rem;
+  }
+
+  .christmas-flake:is(:nth-child(4n + 2), :nth-child(4n + 3)) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .christmas-snowfall {
+    display: block;
+  }
+
+  .christmas-flake {
+    animation: christmas-fall var(--snow-duration) linear var(--snow-delay) infinite;
+  }
+}
+
+@keyframes christmas-fall {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+
+  12%, 86% {
+    opacity: 0.84;
+  }
+
+  50% {
+    transform: translate3d(var(--snow-drift), 51cqh, 0);
+  }
+
+  100% {
+    transform: translate3d(0, calc(100cqh + 2rem), 0);
+    opacity: 0;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-christmas .hero-actions .button-gold:hover {
+    border-color: #ebf6ff;
+    background-color: #c3e2f3;
+    box-shadow: inset 0 1px 0 #fff9, 0 0.45rem 1.05rem #081b337a;
+  }
+
+  .christmas-theme .theme-music-toggle[aria-pressed="false"]:hover,
+  .christmas-theme .button-outline:where(:not([aria-disabled="true"], :disabled)):hover {
+    border-color: var(--noel-ice);
+    background-color: #30516e;
+  }
+
+  .christmas-theme .reading-surface:hover {
+    border-color: var(--noel-rim);
+    box-shadow: var(--noel-sheen), 0 0.95rem 2.5rem #0b1d2d80;
+  }
+
+  .christmas-theme .reading-summary li:hover .reading-summary-card,
+  .christmas-theme :is(.follow-up-starter, .follow-up-spread-card):not(:disabled):hover {
+    border-color: var(--noel-rim);
+    background: var(--noel-panel-hover);
+  }
+
+  .home-christmas .home-spread-option:hover {
+    border-color: #a2c4dbcb;
+    box-shadow: var(--noel-sheen), 0 0.65rem 1.3rem #07172780;
+  }
+
+  .home-christmas .deck-frame:hover {
+    border-color: #698ba4;
+    box-shadow: 0 1.35rem 3.5rem #0c1b2a99;
+  }
+
+  .home-christmas .deck-card:hover .deck-card-art {
+    filter: brightness(1.07) drop-shadow(0 0.6rem 0.7rem #24364b80);
+  }
+}
+
+.christmas-theme .theme-music-toggle:active,
+.christmas-theme .question-back-button:active,
+.home-christmas .hero-actions .button:active,
+.home-christmas .home-spread-option:active {
+  box-shadow: inset 0 2px 5px #091e3859;
+}

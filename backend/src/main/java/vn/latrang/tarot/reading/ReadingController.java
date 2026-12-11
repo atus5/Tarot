@@ -7,6 +7,11 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
+import tools.jackson.databind.JsonNode;
+
+import java.util.HashSet;
+import java.util.List;
+import java.util.UUID;
 
 @RestController
 public class ReadingController {
@@ -38,15 +43,41 @@ public class ReadingController {
     }
 
     @PostMapping(path = "/api/readings/clarifier", consumes = "application/json", produces = "application/json")
-    public ResponseEntity<?> clarify(@RequestBody ReadingIdRequest request) {
+    public ResponseEntity<?> clarify(@RequestBody ClarifierRequest request) {
         if (request.readingId() == null) return invalidRequest();
-
-        var response = readings.clarify(request.readingId());
+        List<Integer> selection = null;
+        if (request.slots() != null) {
+            var slots = request.slots();
+            if (slots.isEmpty() || slots.stream().anyMatch(slot -> slot == null || !slot.isIntegralNumber()
+                    || !slot.canConvertToInt() || slot.intValue() < 1 || slot.intValue() > ReadingService.FAN_SIZE)) {
+                return invalidRequest();
+            }
+            selection = slots.stream().map(JsonNode::intValue).toList();
+            if (new HashSet<>(selection).size() != selection.size()) return invalidRequest();
+        }
+        var response = readings.clarify(request.readingId(), selection);
         if (response.isEmpty()) {
             return ResponseEntity.status(404).cacheControl(CacheControl.noStore())
                     .body(new ApiError("READING_EXPIRED", "Lượt này đã hết hiệu lực để rút thêm lá."));
         }
-        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(response.get());
+        var cards = response.get();
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(selection == null
+                ? new ClarifierResponse(request.readingId(), cards.getFirst()) : new PickedCards(request.readingId(), cards));
+    }
+
+    public record ClarifierRequest(UUID readingId, List<JsonNode> slots) {}
+    public record PickedCards(UUID readingId, List<ReadingResponse.DrawnCard> cards) {}
+
+    @ExceptionHandler(ReadingService.ClarifierLimit.class)
+    ResponseEntity<ApiError> clarifierLimit() {
+        return ResponseEntity.status(409).cacheControl(CacheControl.noStore())
+                .body(new ApiError("CLARIFIER_LIMIT", "Số lá bạn chọn vượt quá giới hạn của lượt trải."));
+    }
+
+    @ExceptionHandler(ReadingService.DifferentSelection.class)
+    ResponseEntity<ApiError> differentSelection() {
+        return ResponseEntity.status(409).cacheControl(CacheControl.noStore())
+                .body(new ApiError("CLARIFIER_SELECTION", "Các lá đã bốc trong lượt này đã được ghi nhận."));
     }
 
     @PostMapping(path = "/api/readings/context", consumes = "application/json", produces = "application/json")

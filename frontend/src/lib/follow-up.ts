@@ -14,6 +14,7 @@ export type FollowUpRequest = {
   initialConcern?: string;
   focusedCardId?: string;
   clarifierShown: boolean;
+  clarifierCount?: number;
   consent: true;
 };
 
@@ -25,6 +26,7 @@ export type GeneratedFollowUp = {
   steps: string[];
   nextQuestion: string;
   clarifierNote?: string;
+  clarifierNotes?: string[];
 };
 
 export async function requestFollowUp(data: FollowUpRequest, signal: AbortSignal): Promise<GeneratedFollowUp> {
